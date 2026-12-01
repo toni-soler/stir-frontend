@@ -877,6 +877,8 @@
   "caseRemedyECONOMIC_REVERSAL": "Reversal of the community-unit exchange",
   "caseEconomicCorrection": "Correction of the community-unit exchange",
   "userManual": "User manual",
+  "platformAdminNotice": "You are signed in with the platform administration account. From here you can look at STIR and manage people and roles, but not take part: to publish, negotiate or set up the community, sign in with your member account.",
+  "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "The platform administration account cannot act inside STIR. Sign in with your member account of this community.",
   "manualLanguage": "en"
  },
  "es": {
@@ -1757,6 +1759,8 @@
   "caseRemedyECONOMIC_REVERSAL": "Reversión del intercambio en la unidad comunitaria",
   "caseEconomicCorrection": "Corrección del intercambio en la unidad comunitaria",
   "userManual": "Manual de usuario",
+  "platformAdminNotice": "Has entrado con la cuenta de administración de la plataforma. Desde aquí puedes ver STIR y gestionar personas y roles, pero no participar: para publicar, negociar o configurar la comunidad, entra con tu cuenta de miembro.",
+  "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "La cuenta de administración de la plataforma no puede actuar dentro de STIR. Entra con tu cuenta de miembro de esta comunidad.",
   "manualLanguage": "es"
  },
  "ca": {
@@ -2637,6 +2641,8 @@
   "caseRemedyECONOMIC_REVERSAL": "Reversió de l'intercanvi en la unitat comunitària",
   "caseEconomicCorrection": "Correcció de l'intercanvi en la unitat comunitària",
   "userManual": "Manual d'usuari",
+  "platformAdminNotice": "Has entrat amb el compte d'administració de la plataforma. Des d'aquí pots veure STIR i gestionar persones i rols, però no participar-hi: per publicar, negociar o configurar la comunitat, entra amb el teu compte de membre.",
+  "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "El compte d'administració de la plataforma no pot actuar dins d'STIR. Entra amb el teu compte de membre d'aquesta comunitat.",
   "manualLanguage": "es"
  },
  "de": {
@@ -3517,6 +3523,8 @@
   "caseRemedyECONOMIC_REVERSAL": "Rückabwicklung des Austauschs in der Gemeinschaftseinheit",
   "caseEconomicCorrection": "Korrektur des Austauschs in der Gemeinschaftseinheit",
   "userManual": "Benutzerhandbuch",
+  "platformAdminNotice": "Du bist mit dem Administrationskonto der Plattform angemeldet. Von hier aus kannst du STIR ansehen und Personen und Rollen verwalten, aber nicht teilnehmen: Um zu veröffentlichen, zu verhandeln oder die Gemeinschaft einzurichten, melde dich mit deinem Mitgliedskonto an.",
+  "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "Das Administrationskonto der Plattform kann in STIR nicht handeln. Melde dich mit deinem Mitgliedskonto dieser Gemeinschaft an.",
   "manualLanguage": "en"
  },
  "fr": {
@@ -4397,6 +4405,8 @@
   "caseRemedyECONOMIC_REVERSAL": "Annulation de l'échange dans l'unité communautaire",
   "caseEconomicCorrection": "Correction de l'échange dans l'unité communautaire",
   "userManual": "Manuel d'utilisation",
+  "platformAdminNotice": "Vous êtes connecté avec le compte d'administration de la plateforme. D'ici vous pouvez consulter STIR et gérer les personnes et les rôles, mais pas participer : pour publier, négocier ou configurer la communauté, connectez-vous avec votre compte de membre.",
+  "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "Le compte d'administration de la plateforme ne peut pas agir dans STIR. Connectez-vous avec votre compte de membre de cette communauté.",
   "manualLanguage": "en"
  },
  "it": {
@@ -5277,6 +5287,8 @@
   "caseRemedyECONOMIC_REVERSAL": "Storno dello scambio nell'unità comunitaria",
   "caseEconomicCorrection": "Correzione dello scambio nell'unità comunitaria",
   "userManual": "Manuale utente",
+  "platformAdminNotice": "Hai effettuato l'accesso con l'account di amministrazione della piattaforma. Da qui puoi vedere STIR e gestire persone e ruoli, ma non partecipare: per pubblicare, negoziare o configurare la comunità, accedi con il tuo account di membro.",
+  "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "L'account di amministrazione della piattaforma non può agire all'interno di STIR. Accedi con il tuo account di membro di questa comunità.",
   "manualLanguage": "en"
  },
  "pt": {
@@ -6157,6 +6169,8 @@
   "caseRemedyECONOMIC_REVERSAL": "Reversão da troca na unidade comunitária",
   "caseEconomicCorrection": "Correção da troca na unidade comunitária",
   "userManual": "Manual do utilizador",
+  "platformAdminNotice": "Entraste com a conta de administração da plataforma. Daqui podes ver o STIR e gerir pessoas e funções, mas não participar: para publicar, negociar ou configurar a comunidade, entra com a tua conta de membro.",
+  "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "A conta de administração da plataforma não pode atuar dentro do STIR. Entra com a tua conta de membro desta comunidade.",
   "manualLanguage": "en"
  },
  "jp": {
@@ -7037,6 +7051,8 @@
   "caseRemedyECONOMIC_REVERSAL": "コミュニティ単位の交換の取消",
   "caseEconomicCorrection": "コミュニティ単位の交換の訂正",
   "userManual": "ユーザーマニュアル",
+  "platformAdminNotice": "プラットフォーム管理アカウントでログインしています。ここでは STIR の閲覧と、ユーザーやロールの管理はできますが、参加はできません。出品、交渉、コミュニティの設定を行うには、メンバーのアカウントでログインしてください。",
+  "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "プラットフォーム管理アカウントは STIR 内で操作できません。このコミュニティのメンバーアカウントでログインしてください。",
   "manualLanguage": "en"
  },
  "eu": {
@@ -7917,6 +7933,8 @@
   "caseRemedyECONOMIC_REVERSAL": "Komunitate-unitateko trukearen itzulketa",
   "caseEconomicCorrection": "Komunitate-unitateko trukearen zuzenketa",
   "userManual": "Erabiltzailearen eskuliburua",
+  "platformAdminNotice": "Plataformaren administrazio-kontuarekin sartu zara. Hemendik STIR ikusi eta pertsonak eta rolak kudea ditzakezu, baina ez parte hartu: argitaratzeko, negoziatzeko edo komunitatea konfiguratzeko, sartu zure kide-kontuarekin.",
+  "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "Plataformaren administrazio-kontuak ezin du STIR barruan jardun. Sartu komunitate honetako zure kide-kontuarekin.",
   "manualLanguage": "es"
  },
  "gl": {
@@ -8797,6 +8815,8 @@
   "caseRemedyECONOMIC_REVERSAL": "Reversión do intercambio na unidade comunitaria",
   "caseEconomicCorrection": "Corrección do intercambio na unidade comunitaria",
   "userManual": "Manual de usuario",
+  "platformAdminNotice": "Entraches coa conta de administración da plataforma. Desde aquí podes ver STIR e xestionar persoas e roles, pero non participar: para publicar, negociar ou configurar a comunidade, entra coa túa conta de membro.",
+  "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "A conta de administración da plataforma non pode actuar dentro de STIR. Entra coa túa conta de membro desta comunidade.",
   "manualLanguage": "es"
  },
  "pt-BR": {
@@ -9677,6 +9697,8 @@
   "caseRemedyECONOMIC_REVERSAL": "Reversão da troca na unidade comunitária",
   "caseEconomicCorrection": "Correção da troca na unidade comunitária",
   "userManual": "Manual do usuário",
+  "platformAdminNotice": "Você entrou com a conta de administração da plataforma. Daqui você pode ver o STIR e gerenciar pessoas e funções, mas não participar: para publicar, negociar ou configurar a comunidade, entre com sua conta de membro.",
+  "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "A conta de administração da plataforma não pode atuar dentro do STIR. Entre com sua conta de membro desta comunidade.",
   "manualLanguage": "en"
  },
  "zh": {
@@ -10557,6 +10579,8 @@
   "caseRemedyECONOMIC_REVERSAL": "社区单位交换冲回",
   "caseEconomicCorrection": "社区单位交换的更正",
   "userManual": "用户手册",
+  "platformAdminNotice": "你正在使用平台管理账户登录。在这里你可以查看 STIR 并管理人员和角色，但不能参与：要发布、协商或设置社区，请使用你的成员账户登录。",
+  "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "平台管理账户不能在 STIR 内操作。请使用你在此社区的成员账户登录。",
   "manualLanguage": "en"
  }
 }

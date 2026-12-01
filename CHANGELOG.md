@@ -1,5 +1,9 @@
 # Changelog
 
+## The platform administrator is told they cannot act inside STIR
+
+A notice under the STIR tabs, shown only to a platform superuser, says they can look and manage people and roles but not take part, and to sign in with a member account. A refused write reads as `errorPLATFORM_ADMIN_NOT_PARTICIPANT` instead of "service unavailable". 12 locales; manual troubleshooting row (es/en); `tests/platform-admin.test.mjs`.
+
 ## Ordinary governance: the electorate comes first
 
 The server enables ordinary governance only once its electorate holds a member, but the panel showed the electorate only after governance was on: no community could turn it on from the browser, and the attempt answered a generic "Revisa los valores del formulario". The electorate is now built while governance is still off, and the switch stays disabled - with the reason (`govEnableNeedsElectorate`, 12 locales) - until someone is on it. The manual's governance chapter says so (es/en). `tests/ordinary-governance-ui.test.mjs` keeps the order.
