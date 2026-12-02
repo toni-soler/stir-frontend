@@ -13,7 +13,9 @@ const MANUALS = { es: read('../src/manual/es/index.html'), en: read('../src/manu
 // Labels that belong to the platform around STIR (the Shell), not to STIR's own bundle.
 const PLATFORM_LABELS = new Set(['Espacio actual', 'Current workspace', 'STIR', 'Usuarios', 'Users', 'Roles',
   'Roles asignados', 'Assigned roles', 'Plantilla de módulo', 'Module template',
-  'Dar los roles de los módulos a los miembros actuales', 'Give module roles to current members']);
+  'Dar los roles de los módulos a los miembros actuales', 'Give module roles to current members',
+  'Mi cuenta', 'My account', 'Activar el acceso en dos pasos', 'Turn on two-step sign-in',
+  'Generar códigos de recuperación nuevos', 'Generate new recovery codes']);
 const decode = (text) => text.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
 
 for (const [language, manual] of Object.entries(MANUALS)) {
@@ -40,7 +42,7 @@ test(`${language}: every button and field the manual names exists in the UI`, ()
 });
 
 test(`${language}: the contents point at real chapters, every picture exists, and nothing runs inline`, () => {
-  const ids = new Set([...manual.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]));
+  const ids = new Set([...manual.matchAll(/<(?:section|h3) id="([^"]+)"/g)].map((m) => m[1]));
   for (const [, target] of manual.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(target), `#${target}`);
   assert.doesNotMatch(manual, /<script>|<style>|\sstyle="|\son[a-z]+="/i, 'inline script or style would break the CSP');
   assert.match(manual, /<script src="\.\.\/manual\.js"><\/script>/);

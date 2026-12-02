@@ -79,11 +79,19 @@
   <h3>Entrar</h3>
   <ol class="steps">
     <li>Abre la dirección de tu comunidad en el navegador e introduce tu correo y tu contraseña.</li>
-    <li>Si tu comunidad exige un segundo paso, introduce el código de 6 cifras de tu aplicación de autenticación. La primera vez te pedirá configurarla y te dará <strong>códigos de recuperación</strong>: guárdalos en un lugar seguro, fuera del navegador. Cada uno sirve una sola vez si pierdes el móvil.</li>
+    <li>Si tu comunidad exige un segundo paso, introduce el código de 6 cifras de tu aplicación de autenticación. La primera vez te pedirá configurarla: escanea el código QR con la aplicación del móvil (o escribe la clave que aparece debajo) e introduce el código que muestre. Después te dará <strong>códigos de recuperación</strong>: guárdalos en un lugar seguro, fuera del navegador. Cada uno sirve una sola vez si pierdes el móvil. Más detalles en <a href="#dos-pasos">El acceso en dos pasos</a>.</li>
     <li>Si perteneces a varias comunidades (espacios), elige la tuya en el selector <span class="ui">Espacio actual</span> de la parte superior.</li>
     <li>Abre la tarjeta <span class="ui">STIR</span>. Llegarás al <span class="ui">Resumen</span>.</li>
   </ol>
   <p>Puedes cambiar el idioma en el selector de idioma de la parte superior. STIR está traducido a doce idiomas.</p>
+  <h3 id="dos-pasos">El acceso en dos pasos</h3>
+  <p>Además de tu contraseña, al entrar se pide un código de una aplicación de autenticación de tu móvil (por ejemplo, la de Google, la de Microsoft o Aegis). Así, aunque alguien consiga tu contraseña, no puede entrar.</p>
+  <ul>
+    <li><strong>Si tu comunidad lo exige</strong>, te lo pedirá configurar la próxima vez que entres.</li>
+    <li><strong>Si no lo exige</strong>, puedes activarlo tú: pulsa el círculo con tu inicial, abajo a la izquierda, para abrir <span class="ui">Mi cuenta</span>, y pulsa <span class="ui">Activar el acceso en dos pasos</span>. Escanea el código QR, escribe el código de la aplicación y guarda los códigos de recuperación.</li>
+    <li><strong>Si pierdes el móvil</strong>, entra con uno de tus códigos de recuperación en lugar del código de la aplicación. Luego, desde <span class="ui">Mi cuenta</span>, desactívalo y vuelve a activarlo con el móvil nuevo, o genera códigos de recuperación nuevos con <span class="ui">Generar códigos de recuperación nuevos</span>.</li>
+    <li><strong>La clave del código QR es secreta.</strong> No la compartas, no la envíes en capturas de pantalla y no la guardes en el navegador. Si alguien la ha visto, desactiva el acceso en dos pasos y vuelve a activarlo: así se genera una clave nueva.</li>
+  </ul>
   <h3>Los tres primeros pasos dentro de STIR</h3>
   <ol class="steps">
     <li><strong>Completa tu perfil</strong> en <span class="ui">Mi perfil</span>: el <span class="ui">Nombre visible</span> es lo que verán las demás personas, y puede ser distinto de tu correo. Ver <a href="#perfil">Tu perfil</a>.</li>
@@ -441,6 +449,9 @@
     <li><strong>Cuando STIR se actualiza</strong> y necesita un permiso nuevo, la plataforma se lo añade a estos roles sola. No quita nunca un permiso que la administración haya añadido.</li>
     <li>Puedes <strong>cambiar el nombre</strong> de estos roles o <strong>desactivarlos</strong> (un rol desactivado no se da a nadie, tampoco a las personas nuevas). No se pueden eliminar, porque la plataforma los volvería a crear.</li>
   </ul>
+  <h3>Exigir el acceso en dos pasos</h3>
+  <p>Quien opera la instalación (no la administración de la comunidad desde STIR) lo habilita para toda la instalación y decide en qué espacios es obligatorio. Desde ese momento, cada persona de ese espacio lo configura la próxima vez que entra (ver <a href="#dos-pasos">El acceso en dos pasos</a>). La cuenta de administración de la plataforma no está obligada: tiene que activarlo ella misma desde <span class="ui">Mi cuenta</span>.</p>
+  <div class="attention"><strong>Para quien opera la instalación: guarda la clave de cifrado fuera del servidor.</strong> Los secretos de cada aplicación de autenticación se guardan cifrados con una clave que está en el servidor, en <code>.local/secrets/mfa_encryption_key</code>. Las copias de seguridad (<code>scripts/backup.py</code>) <strong>no</strong> incluyen la carpeta <code>.local/secrets/</code>. Copia esa carpeta entera a un lugar seguro y separado del servidor, y vuelve a copiarla si cambia. Sin esa clave, al restaurar una copia en otro servidor los códigos de las aplicaciones de autenticación dejan de funcionar. No la regeneres nunca: con una clave distinta pasa lo mismo. Los pasos técnicos están en <code>DEPLOYMENT.md</code> de stir-main.</div>
   <h3>Configurar la comunidad económica</h3>
   <p>Una sola vez por comunidad: en <span class="ui">Activación económica</span>, rellena <span class="ui">Nombre de la comunidad</span>, <span class="ui">Código de la unidad</span> y <span class="ui">Decimales</span>, y pulsa <span class="ui">Configurar comunidad económica</span>.</p>
   <h3>Nombrar a los revisores de casos</h3>
