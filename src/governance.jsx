@@ -271,7 +271,7 @@ function ProposeForm({sdk,t,api,communityId,data,onCreated}) {
   </form></details>;
 }
 
-function ProposalCard({t,api,data,authorityId,canPublish,proposal,onUpdate,onChange}) {
+function ProposalCard({t,api,data,authorityId,canPublish,canActivate,proposal,onUpdate,onChange}) {
   const [error,setError]=useState(''),[busy,setBusy]=useState(false);
   const [guardianSig,setGuardianSig]=useState(''),[possessionSig,setPossessionSig]=useState('');
   const [guardianEnvelopeReady,setGuardianEnvelopeReady]=useState(null),[possessionEnvelopeReady,setPossessionEnvelopeReady]=useState(null);
@@ -344,7 +344,7 @@ function ProposalCard({t,api,data,authorityId,canPublish,proposal,onUpdate,onCha
         </>}
       </div>)}
     </details>}
-    {proposal.state!=='ACTIVATED'&&proposal.signatureCount>=proposal.required&&<details><summary>{t('govActivate')}</summary>
+    {proposal.state!=='ACTIVATED'&&proposal.signatureCount>=proposal.required&&canActivate&&<details><summary>{t('govActivate')}</summary>
       {needsRecovery&&<>
         <p>{t('govGuardianSignature')}{guardianEnvelopeReady||guardianSig?<> · {t('govSignatureReady')}</>:null}</p>
         <div className="stir-actions">
@@ -411,6 +411,11 @@ export function AuthorityDashboard({sdk,t,communityId,data,onChange}) {
   const refApi=useMemo(()=>referenceApi(sdk,sdk.activeTenantId),[sdk.activeTenantId]);
   const [proposals,setProposals]=useState([]),[events,setEvents]=useState([]),[audit,setAudit]=useState(null),[history,setHistory]=useState([]);
   const [canPublish,setCanPublish]=useState(false),[revision,setRevision]=useState(0);
+  // The guardian need not be a publisher: whoever holds the guardian key on this device also gets its panel.
+  const [guardianKeyHere,setGuardianKeyHere]=useState(false);
+  useEffect(()=>{Promise.all([hasGovernanceKey(data.authorityId,'guardian'),recalledCredential(data.authorityId,'guardian')])
+    .then(([key,credential])=>setGuardianKeyHere(Boolean(key||credential))).catch(()=>setGuardianKeyHere(false));},[data.authorityId]);
+  const canActAsGuardian=canPublish||guardianKeyHere;
   useEffect(()=>{Promise.all([api.proposals(communityId),api.events(communityId),api.audit(communityId),api.credentials(communityId)])
     .then(([p,e,a,h])=>{setProposals(p);setEvents(e);setAudit(a);setHistory(h);});refApi.canPublish().then(setCanPublish);},[api,refApi,communityId,revision]);
   const refresh=()=>{onChange();setRevision(n=>n+1);};
@@ -424,9 +429,9 @@ export function AuthorityDashboard({sdk,t,communityId,data,onChange}) {
     <ul>{data.seats.map(s=><li key={s.ordinal}>{t('govSeat')} {s.ordinal}: {s.status} · <CredentialTypeBadge t={t} credentialType={s.credential_type}/> · <code>{s.public_key.slice(0,16)}…</code></li>)}</ul>
     {canPublish?<ProposeForm sdk={sdk} t={t} api={api} communityId={communityId} data={{...data,tenantId:sdk.activeTenantId}} onCreated={refresh}/>:<p>{t('govPublisherRequired')}</p>}
     <h3>{t('govProposals')}</h3>
-    {proposals.length===0?<p>{t('govNoProposals')}</p>:proposals.map(p=><ProposalCard key={p.id} t={t} api={api} data={{...data,tenantId:sdk.activeTenantId}} authorityId={authorityId} canPublish={canPublish} proposal={p} onUpdate={updateProposal} onChange={refresh}/>)}
+    {proposals.length===0?<p>{t('govNoProposals')}</p>:proposals.map(p=><ProposalCard key={p.id} t={t} api={api} data={{...data,tenantId:sdk.activeTenantId}} authorityId={authorityId} canPublish={canPublish} canActivate={canActAsGuardian} proposal={p} onUpdate={updateProposal} onChange={refresh}/>)}
     <h3>{t('govGuardianStatus')}</h3>
-    <GuardianPanel t={t} api={api} communityId={communityId} authorityId={authorityId} data={{...data,tenantId:sdk.activeTenantId}} onChange={refresh}/>
+    {canActAsGuardian&&<GuardianPanel t={t} api={api} communityId={communityId} authorityId={authorityId} data={{...data,tenantId:sdk.activeTenantId}} onChange={refresh}/>}
     <h3>{t('govCredentialHistory')}</h3>
     <ul>{history.map((h,i)=><li key={i}>{t('govSeat')} {h.seat_ordinal} · {h.status} · <CredentialTypeBadge t={t} credentialType={h.credential_type}/> · <code>{h.credential_id}</code></li>)}</ul>
     <h3>{t('govAuditLog')}</h3>
@@ -440,6 +445,10 @@ export function Governance({sdk,t}) {
   const api=useMemo(()=>marketGovernanceApi(sdk,sdk.activeTenantId),[sdk.activeTenantId]);
   const refApi=useMemo(()=>referenceApi(sdk,sdk.activeTenantId),[sdk.activeTenantId]);
   const [phase,setPhase]=useState('loading'),[communityId,setCommunityId]=useState(null),[data,setData]=useState(null),[revision,setRevision]=useState(0);
+  // Only a delegated publisher (stir.references.publish, which POST /bootstrap requires) is offered the ceremony;
+  // every other member sees that the community has no authority yet, read-only.
+  const [canPublish,setCanPublish]=useState(false);
+  useEffect(()=>{refApi.canPublish().then(setCanPublish);},[refApi]);
   useEffect(()=>{
     let live=true;
     // Only show the full-page loading placeholder on the very first fetch. A later revision
@@ -460,6 +469,8 @@ export function Governance({sdk,t}) {
   },[api,refApi,revision]);
   if(phase==='loading')return <p>{t('govLoading')}</p>;
   if(phase==='noCommunity')return <section className="stir-panel"><h2>{t('govTitle')}</h2><p role="alert">{t('govNoCommunity')}</p><p>{t('govNoCommunityHint')}</p></section>;
-  if(phase==='noAuthority')return <BootstrapWizard sdk={sdk} t={t} communityId={communityId} onDone={()=>setRevision(n=>n+1)}/>;
+  if(phase==='noAuthority')return canPublish
+    ?<BootstrapWizard sdk={sdk} t={t} communityId={communityId} onDone={()=>setRevision(n=>n+1)}/>
+    :<section className="stir-panel" data-testid="gov-no-authority-readonly"><h2>{t('govTitle')}</h2><p>{t('govNoAuthorityReadOnly')}</p></section>;
   return <AuthorityDashboard sdk={sdk} t={t} communityId={communityId} data={data} onChange={()=>setRevision(n=>n+1)}/>;
 }

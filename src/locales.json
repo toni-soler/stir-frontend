@@ -879,7 +879,8 @@
   "userManual": "User manual",
   "platformAdminNotice": "You are signed in with the platform administration account. From here you can look at STIR and manage people and roles, but not take part: to publish, negotiate or set up the community, sign in with your member account.",
   "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "The platform administration account cannot act inside STIR. Sign in with your member account of this community.",
-  "manualLanguage": "en"
+  "manualLanguage": "en",
+  "govNoAuthorityReadOnly": "This community has no constitutional authority yet. Its delegated publishers set it up; you will see it here once it exists."
  },
  "es": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -1761,7 +1762,8 @@
   "userManual": "Manual de usuario",
   "platformAdminNotice": "Has entrado con la cuenta de administración de la plataforma. Desde aquí puedes ver STIR y gestionar personas y roles, pero no participar: para publicar, negociar o configurar la comunidad, entra con tu cuenta de miembro.",
   "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "La cuenta de administración de la plataforma no puede actuar dentro de STIR. Entra con tu cuenta de miembro de esta comunidad.",
-  "manualLanguage": "es"
+  "manualLanguage": "es",
+  "govNoAuthorityReadOnly": "Esta comunidad aún no tiene autoridad constitucional. La configuran sus publicadores delegados; cuando exista la verás aquí."
  },
  "ca": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -2643,7 +2645,8 @@
   "userManual": "Manual d'usuari",
   "platformAdminNotice": "Has entrat amb el compte d'administració de la plataforma. Des d'aquí pots veure STIR i gestionar persones i rols, però no participar-hi: per publicar, negociar o configurar la comunitat, entra amb el teu compte de membre.",
   "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "El compte d'administració de la plataforma no pot actuar dins d'STIR. Entra amb el teu compte de membre d'aquesta comunitat.",
-  "manualLanguage": "es"
+  "manualLanguage": "es",
+  "govNoAuthorityReadOnly": "Aquesta comunitat encara no té autoritat constitucional. La configuren els seus publicadors delegats; quan existeixi la veuràs aquí."
  },
  "de": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -3525,7 +3528,8 @@
   "userManual": "Benutzerhandbuch",
   "platformAdminNotice": "Du bist mit dem Administrationskonto der Plattform angemeldet. Von hier aus kannst du STIR ansehen und Personen und Rollen verwalten, aber nicht teilnehmen: Um zu veröffentlichen, zu verhandeln oder die Gemeinschaft einzurichten, melde dich mit deinem Mitgliedskonto an.",
   "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "Das Administrationskonto der Plattform kann in STIR nicht handeln. Melde dich mit deinem Mitgliedskonto dieser Gemeinschaft an.",
-  "manualLanguage": "en"
+  "manualLanguage": "en",
+  "govNoAuthorityReadOnly": "Diese Gemeinschaft hat noch keine Verfassungsautorität. Ihre delegierten Herausgeber richten sie ein; sobald es sie gibt, siehst du sie hier."
  },
  "fr": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -4407,7 +4411,8 @@
   "userManual": "Manuel d'utilisation",
   "platformAdminNotice": "Vous êtes connecté avec le compte d'administration de la plateforme. D'ici vous pouvez consulter STIR et gérer les personnes et les rôles, mais pas participer : pour publier, négocier ou configurer la communauté, connectez-vous avec votre compte de membre.",
   "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "Le compte d'administration de la plateforme ne peut pas agir dans STIR. Connectez-vous avec votre compte de membre de cette communauté.",
-  "manualLanguage": "en"
+  "manualLanguage": "en",
+  "govNoAuthorityReadOnly": "Cette communauté n'a pas encore d'autorité constitutionnelle. Ses éditeurs délégués la mettent en place ; vous la verrez ici dès qu'elle existera."
  },
  "it": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -5289,7 +5294,8 @@
   "userManual": "Manuale utente",
   "platformAdminNotice": "Hai effettuato l'accesso con l'account di amministrazione della piattaforma. Da qui puoi vedere STIR e gestire persone e ruoli, ma non partecipare: per pubblicare, negoziare o configurare la comunità, accedi con il tuo account di membro.",
   "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "L'account di amministrazione della piattaforma non può agire all'interno di STIR. Accedi con il tuo account di membro di questa comunità.",
-  "manualLanguage": "en"
+  "manualLanguage": "en",
+  "govNoAuthorityReadOnly": "Questa comunità non ha ancora un’autorità costituzionale. La configurano i suoi publisher delegati; quando esisterà la vedrai qui."
  },
  "pt": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -6171,7 +6177,8 @@
   "userManual": "Manual do utilizador",
   "platformAdminNotice": "Entraste com a conta de administração da plataforma. Daqui podes ver o STIR e gerir pessoas e funções, mas não participar: para publicar, negociar ou configurar a comunidade, entra com a tua conta de membro.",
   "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "A conta de administração da plataforma não pode atuar dentro do STIR. Entra com a tua conta de membro desta comunidade.",
-  "manualLanguage": "en"
+  "manualLanguage": "en",
+  "govNoAuthorityReadOnly": "Esta comunidade ainda não tem autoridade constitucional. São os seus publicadores delegados que a configuram; quando existir, vê-la-ás aqui."
  },
  "jp": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -7053,7 +7060,8 @@
   "userManual": "ユーザーマニュアル",
   "platformAdminNotice": "プラットフォーム管理アカウントでログインしています。ここでは STIR の閲覧と、ユーザーやロールの管理はできますが、参加はできません。出品、交渉、コミュニティの設定を行うには、メンバーのアカウントでログインしてください。",
   "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "プラットフォーム管理アカウントは STIR 内で操作できません。このコミュニティのメンバーアカウントでログインしてください。",
-  "manualLanguage": "en"
+  "manualLanguage": "en",
+  "govNoAuthorityReadOnly": "このコミュニティにはまだ構成上の権限がありません。委任されたパブリッシャーが設定します。設定されるとここに表示されます。"
  },
  "eu": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -7935,7 +7943,8 @@
   "userManual": "Erabiltzailearen eskuliburua",
   "platformAdminNotice": "Plataformaren administrazio-kontuarekin sartu zara. Hemendik STIR ikusi eta pertsonak eta rolak kudea ditzakezu, baina ez parte hartu: argitaratzeko, negoziatzeko edo komunitatea konfiguratzeko, sartu zure kide-kontuarekin.",
   "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "Plataformaren administrazio-kontuak ezin du STIR barruan jardun. Sartu komunitate honetako zure kide-kontuarekin.",
-  "manualLanguage": "es"
+  "manualLanguage": "es",
+  "govNoAuthorityReadOnly": "Komunitate honek ez du oraindik agintaritza konstituzionalik. Delegatutako argitaratzaileek konfiguratzen dute; sortzen denean hemen ikusiko duzu."
  },
  "gl": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -8817,7 +8826,8 @@
   "userManual": "Manual de usuario",
   "platformAdminNotice": "Entraches coa conta de administración da plataforma. Desde aquí podes ver STIR e xestionar persoas e roles, pero non participar: para publicar, negociar ou configurar a comunidade, entra coa túa conta de membro.",
   "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "A conta de administración da plataforma non pode actuar dentro de STIR. Entra coa túa conta de membro desta comunidade.",
-  "manualLanguage": "es"
+  "manualLanguage": "es",
+  "govNoAuthorityReadOnly": "Esta comunidade aínda non ten autoridade constitucional. Configúrana os seus publicadores delegados; cando exista verala aquí."
  },
  "pt-BR": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -9699,7 +9709,8 @@
   "userManual": "Manual do usuário",
   "platformAdminNotice": "Você entrou com a conta de administração da plataforma. Daqui você pode ver o STIR e gerenciar pessoas e funções, mas não participar: para publicar, negociar ou configurar a comunidade, entre com sua conta de membro.",
   "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "A conta de administração da plataforma não pode atuar dentro do STIR. Entre com sua conta de membro desta comunidade.",
-  "manualLanguage": "en"
+  "manualLanguage": "en",
+  "govNoAuthorityReadOnly": "Esta comunidade ainda não tem autoridade constitucional. Seus publicadores delegados a configuram; quando existir, você a verá aqui."
  },
  "zh": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -10581,6 +10592,7 @@
   "userManual": "用户手册",
   "platformAdminNotice": "你正在使用平台管理账户登录。在这里你可以查看 STIR 并管理人员和角色，但不能参与：要发布、协商或设置社区，请使用你的成员账户登录。",
   "errorPLATFORM_ADMIN_NOT_PARTICIPANT": "平台管理账户不能在 STIR 内操作。请使用你在此社区的成员账户登录。",
-  "manualLanguage": "en"
+  "manualLanguage": "en",
+  "govNoAuthorityReadOnly": "该社区尚无宪章权限。由受权发布者进行设置；设置完成后会在此显示。"
  }
 }
