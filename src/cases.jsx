@@ -110,7 +110,7 @@ export function CaseReviewSettings({ sdk, t }) {
     {view.reviewers.length > 0 && <ul data-testid="case-reviewers">{view.reviewers.map(r => <li key={r.userId}>
       {r.displayName || <code>{String(r.userId).slice(0, 8)}</code>} <small>· {t('caseReviewSince')} {when(r.since)}</small></li>)}</ul>}
     {view.configured && <p><small>{t('caseReviewThreshold')}: {view.signatureThreshold} · {t('caseReviewWindow')}: {view.appealWindowHours} h</small></p>}
-    <details><summary>{t('caseReviewChange')}</summary>
+    {view.youMayConfigure && <details data-testid="case-review-change"><summary>{t('caseReviewChange')}</summary>
       <p><small>{t('caseReviewChangeHelp')}</small></p>
       {error && <p role="alert">{error}</p>}
       <form className="stir-form" data-testid="case-review-form" onSubmit={e => { e.preventDefault();
@@ -120,7 +120,7 @@ export function CaseReviewSettings({ sdk, t }) {
         <label>{t('caseReviewWindow')}<input type="number" min={1} max={720} value={windowHours} onChange={e => setWindowHours(e.target.value)} data-testid="case-review-window" /></label>
         <div className="stir-actions stir-wide"><button type="submit" disabled={busy} data-testid="case-review-save">{t('caseReviewSave')}</button></div>
       </form>
-    </details>
+    </details>}
   </section>;
 }
 
