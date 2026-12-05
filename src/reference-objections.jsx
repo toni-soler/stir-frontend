@@ -29,6 +29,9 @@ export function ObjectionPanel({ sdk, t, definitionId, canAnswer }) {
   const [form, setForm] = useState({ ground: 'BAND', statement: '' });
   const [error, setError] = useState(''); const [notice, setNotice] = useState(''); const [busy, setBusy] = useState(false);
   const [revision, setRevision] = useState(0);
+  // Opened once for the authority when something waits for an answer; afterwards it is the reader's choice.
+  const [expanded, setExpanded] = useState(false), [autoOpened, setAutoOpened] = useState(false);
+  useEffect(() => { if (!autoOpened && canAnswer && items.some(i => i.status === 'OPEN')) { setExpanded(true); setAutoOpened(true); } }, [items, canAnswer]);
   useEffect(() => { api.objections(definitionId).then(setItems).catch(e => setError(t(e.message.replace('stir.', '')))); }, [api, definitionId, revision]);
   const run = async (fn, done) => {
     setBusy(true); setError(''); setNotice('');
@@ -37,7 +40,7 @@ export function ObjectionPanel({ sdk, t, definitionId, canAnswer }) {
     finally { setBusy(false); }
   };
   const open = items.filter(i => i.status === 'OPEN').length;
-  return <details className="stir-panel" data-testid="objection-panel" open={open > 0 && canAnswer}>
+  return <details className="stir-panel" data-testid="objection-panel" open={expanded} onToggle={e => setExpanded(e.currentTarget.open)}>
     <summary>{t('objTitle')}{open > 0 && <> · <strong data-testid="objection-open-count">{t('objOpenCount').replace('{n}', open)}</strong></>}</summary>
     <p>{t('objIntro')}</p>
     {error && <p role="alert">{error}</p>}
