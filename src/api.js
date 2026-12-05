@@ -248,7 +248,13 @@ export function referenceApi(sdk,tenantId) {
     evidenceManifest:id=>request('/'+encodeURIComponent(id)+'/evidence-manifest'),
     policy:(id,r)=>request('/'+encodeURIComponent(id)+'/policies',body('POST',r)),
     independence:userId=>request('/participants/'+encodeURIComponent(userId)+'/independence'),
-    refreshIndependence:userId=>request('/participants/'+encodeURIComponent(userId)+'/independence-refresh',body('POST',{}))};
+    refreshIndependence:userId=>request('/participants/'+encodeURIComponent(userId)+'/independence-refresh',body('POST',{})),
+    // Objections and their reasoned answers (REFERENCE_OBJECTIONS.md).
+    objections:id=>request('/'+encodeURIComponent(id)+'/objections'),
+    objectionSummary:id=>request('/'+encodeURIComponent(id)+'/objections/summary'),
+    object:(id,r)=>request('/'+encodeURIComponent(id)+'/objections',body('POST',r)),
+    withdrawObjection:objectionId=>request('/objections/'+encodeURIComponent(objectionId)+'/withdraw',body('POST',{})),
+    answerObjection:(objectionId,r)=>request('/objections/'+encodeURIComponent(objectionId)+'/answer',body('POST',r))};
 }
 export function integrityApi(sdk,tenantId) {
   const {request}=apiClient(sdk,tenantId,'/references/integrity');

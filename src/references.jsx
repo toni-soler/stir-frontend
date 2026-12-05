@@ -1,3 +1,4 @@
+import { ObjectionPanel } from './reference-objections.jsx';
 import { referenceApi, marketGovernanceApi, integrityApi } from './api.js';
 import { comparison, proposalDeviation } from './reference-comparison.js';
 import { OrdinaryGovernancePanel } from './ordinary-governance.jsx';
@@ -260,7 +261,9 @@ export function AgreementReference({sdk,t,id}) {
 
 export function References({sdk,t}) {
   const api=useMemo(()=>referenceApi(sdk,sdk.activeTenantId),[sdk.activeTenantId]);
-  const [definitions,setDefinitions]=useState([]),[selected,setSelected]=useState(''),[history,setHistory]=useState([]),[proposals,setProposals]=useState([]);
+  // ?definition=<id> opens one reference directly (a notification about an objection links here).
+  const initial=new URLSearchParams(window.location.search).get('definition')||'';
+  const [definitions,setDefinitions]=useState([]),[selected,setSelected]=useState(initial),[history,setHistory]=useState([]),[proposals,setProposals]=useState([]);
   const [publisher,setPublisher]=useState(false),[error,setError]=useState(''),[revision,setRevision]=useState(0),[busy,setBusy]=useState(false);
   const [view,setView]=useState(null);
   const [d,setD]=useState({name:'',scope:'',quantityBasis:'1',quantityUnit:'',attributes:{}});
@@ -279,6 +282,7 @@ export function References({sdk,t}) {
       <button disabled={busy}>{t('refCreateDefinition')}</button></form></details>
     {selected&&<><ReferencePanel key={selected+revision} sdk={sdk} t={t} definitionId={selected}/>
       <GovernanceSummary key={'governance-'+selected+revision} sdk={sdk} t={t} definitionId={selected}/>
+      <ObjectionPanel key={'objections-'+selected} sdk={sdk} t={t} definitionId={selected} canAnswer={publisher}/>
       <details><summary>{t('refPropose')}</summary><form className="stir-form" onSubmit={e=>{e.preventDefault();run(()=>api.propose(selected,{...p,lowerValue:p.kind==='QUALITATIVE'?null:p.lowerValue,upperValue:p.kind==='QUALITATIVE'?null:p.upperValue}));}}>
         <label>{t('refKind')}<select value={p.kind} onChange={e=>setP({...p,kind:e.target.value})}>{['CONVENTION','QUALITATIVE','VALUE','BAND'].map(k=><option key={k} value={k}>{t('ref'+k)}</option>)}</select></label>
         {p.kind!=='QUALITATIVE'&&['lowerValue','upperValue'].map(k=><label key={k}>{t('refField'+k)}<input type="number" min="0" step="0.01" required value={p[k]} onChange={e=>setP({...p,[k]:e.target.value})}/></label>)}
