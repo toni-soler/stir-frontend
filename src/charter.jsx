@@ -77,6 +77,8 @@ export function CharterPage({ sdk, t, navigate }) {
     <h3>{t('charterKnownProposedPending')}</h3>
     <ul data-testid="charter-kpp">
       <li><strong>{t('charterKnown')}</strong>: {t('charterKnownLine').replace('{references}', view.known.references).replace('{seeds}', view.known.seeds).replace('{definitions}', view.known.definitions)}</li>
+      <li><strong>{t('essTitle')}</strong>: {t('charterEssentialLine').replace('{n}', view.known.essentialCategories ?? 0).replace('{pending}', view.pending.essentialClaims ?? 0)}
+        {' '}<button type="button" className="stir-link" onClick={() => navigate('/stir/essential-needs')} data-testid="charter-essential-link">{t('charterSee')}</button></li>
       <li><strong>{t('charterProposed')}</strong>: {t('charterProposedLine').replace('{proposals}', view.proposed.referenceProposals).replace('{votes}', view.proposed.openVotes)}</li>
       <li><strong>{t('charterPending')}</strong>: {t('charterPendingLine').replace('{objections}', view.pending.openObjections).replace('{approved}', view.pending.approvedNotExecuted)}
         {view.pending.reviews.map(r => <span key={r.what}> · {t('charterReview' + r.what)} {r.reviewBy}{r.overdue && <strong role="alert"> ({t('charterOverdue')})</strong>}</span>)}</li>

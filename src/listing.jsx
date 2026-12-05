@@ -1,4 +1,6 @@
 import { ReferencePanel, ReferenceConsent } from './references.jsx';
+import { EssentialBadge, EssentialClaimForm } from './essential-needs.jsx';
+import { essentialNeedsApi } from './api.js';
 import { createCatalogClient, offerPayload } from './catalog-client.js';
 import { AttachmentImage } from './attachments.jsx';
 import { ReportButton } from './moderation.jsx';
@@ -35,6 +37,13 @@ function OfferForm({ sdk, definitionId, t, busy, error, onSubmit }) {
     {error && <p role="alert">{t(error.replace('stir.', ''))}</p>}
     <div className="stir-actions stir-wide"><button disabled={busy} type="submit">{t(busy ? 'sending' : 'sendOffer')}</button></div>
   </form>;
+}
+
+/** A verified essential need shows as such; a pending or declined claim shows nothing (ESSENTIAL_NEEDS.md). */
+function EssentialStatus({ sdk, t, listingId }) {
+  const [status, setStatus] = React.useState(null);
+  React.useEffect(() => { essentialNeedsApi(sdk, sdk.activeTenantId).status(listingId).then(setStatus).catch(() => setStatus(null)); }, [listingId]);
+  return <EssentialBadge t={t} status={status} />;
 }
 
 export function ListingDetail({ sdk, t, id, navigate }) {
@@ -76,6 +85,8 @@ export function ListingDetail({ sdk, t, id, navigate }) {
     <p className="stir-description">{listing.description}</p>
     {listing.location && <p>⌖ {listing.location}</p>}
     <ListingDetailsView t={t} listing={listing} />
+    <EssentialStatus sdk={sdk} t={t} listingId={listing.id} />
+    {own && listing.direction === 'WANTED' && listing.status === 'ACTIVE' && <EssentialClaimForm sdk={sdk} t={t} listingId={listing.id} />}
     <p>{t('status')}: {t(listing.status)}</p>
     {!own && listing.status === 'ACTIVE' && !offering && <button onClick={() => setOffering(true)}>{t('makeOffer')}</button>}
     {!own && listing.status === 'ACTIVE' && offering && <OfferForm sdk={sdk} definitionId={listing.referenceDefinitionId} t={t} busy={busy} error={error} onSubmit={submitOffer} />}

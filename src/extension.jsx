@@ -1,3 +1,4 @@
+import { EssentialNeedsPage } from './essential-needs.jsx';
 import { CharterPage } from './charter.jsx';
 import { CreditFloorPage } from './credit-floor.jsx';
 import { References, ReferenceSelector } from './references.jsx';
@@ -173,6 +174,7 @@ function PrivacyRoute(){ const [sdk,t]=sdkAndT(); const {useNavigate}=sdk.router
 function TermsRoute(){ const [sdk,t]=sdkAndT(); const {useNavigate}=sdk.router; const navigate=useNavigate(); return withNav(t,navigate,<LegalPage sdk={sdk} kind="terms"/>,sdk); }
 
 function ReferencesRoute(){const [sdk,t]=sdkAndT();const navigate=sdk.router.useNavigate();return withNav(t,navigate,<References sdk={sdk} t={t}/>,sdk);}
+function EssentialNeedsRoute(){const [sdk,t]=sdkAndT();const navigate=sdk.router.useNavigate();return withNav(t,navigate,<EssentialNeedsPage sdk={sdk} t={t} navigate={navigate}/>,sdk);}
 function CharterRoute(){const [sdk,t]=sdkAndT();const navigate=sdk.router.useNavigate();return withNav(t,navigate,<CharterPage sdk={sdk} t={t} navigate={navigate}/>,sdk);}
 function CreditFloorRoute(){const [sdk,t]=sdkAndT();const navigate=sdk.router.useNavigate();return withNav(t,navigate,<CreditFloorPage sdk={sdk} t={t}/>,sdk);}
 function GovernanceRoute(){const [sdk,t]=sdkAndT();const navigate=sdk.router.useNavigate();return withNav(t,navigate,<Governance sdk={sdk} t={t}/>,sdk);}
@@ -186,6 +188,7 @@ function StirRoot() {
     <Route path="/stir/governance" element={<GovernanceRoute/>}/>
     <Route path="/stir/credit-floor" element={<CreditFloorRoute/>}/>
     <Route path="/stir/charter" element={<CharterRoute/>}/>
+    <Route path="/stir/essential-needs" element={<EssentialNeedsRoute/>}/>
     <Route path="/stir/governance/sign" element={<GovernanceSignRoute/>}/>
     <Route path="/stir/listing/:id" element={<ListingDetailRoute/>}/>
     <Route path="/stir/negotiations" element={<NegotiationListRoute/>}/>
