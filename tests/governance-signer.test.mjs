@@ -10,11 +10,12 @@ import { canonicalText, digestOf, sha256Hex, messageForStoredPayload, messageFor
 // is actually attesting to at bootstrap time - the single most safety-critical byte string in
 // the whole ceremony.
 test('INITIAL_CONSTITUTION canonicalizes and digests identically to the Java backend', async () => {
-  const expectedText = '{"concentrationChecksRequired":true,"constitutionalThreshold":7,"guardianMayGovern":false,'
+  const expectedText = '{"concentrationChecksRequired":true,"constitutionalThreshold":7,'
+    + '"creditFloorLowestAllowedMinor":"-100000","creditFloorReviewMaxDays":365,"guardianMayGovern":false,'
     + '"historyImmutable":true,"independenceChecksRequired":true,"maximumParticipantShareCeiling":"0.50",'
-    + '"minimumObservationFloor":5,"minimumParticipantFloor":6,"provenanceRequired":true,"schema":"STIR-MARKET-CONSTITUTION-1"}';
+    + '"minimumObservationFloor":5,"minimumParticipantFloor":6,"provenanceRequired":true,"schema":"STIR-MARKET-CONSTITUTION-2"}';
   assert.equal(canonicalText(INITIAL_CONSTITUTION), expectedText);
-  assert.equal(await digestOf(INITIAL_CONSTITUTION), '8254b12fba01df8b2527a3583302573fe8a47d6ba30696003731e22200c79da5');
+  assert.equal(await digestOf(INITIAL_CONSTITUTION), '7de530bbc47c93a853d784170dd57106c173e96461d4501beffb3110880c1cb6');
 });
 
 test('canonicalization is deterministic and independent of key insertion order', () => {

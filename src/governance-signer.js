@@ -44,7 +44,7 @@ export const BOOTSTRAP_DOMAIN = 'STIR:MARKET:BOOTSTRAP:V1';
 // The fixed floor SevenKeysService.initialConstitution() bootstraps every new authority with.
 // A public, hardcoded protocol constant - not something the client invents or negotiates.
 export const INITIAL_CONSTITUTION = {
-  schema: 'STIR-MARKET-CONSTITUTION-1',
+  schema: 'STIR-MARKET-CONSTITUTION-2',
   provenanceRequired: true,
   historyImmutable: true,
   independenceChecksRequired: true,
@@ -54,6 +54,9 @@ export const INITIAL_CONSTITUTION = {
   maximumParticipantShareCeiling: '0.50',
   guardianMayGovern: false,
   constitutionalThreshold: 7,
+  // Schema 2: the bounds of the governed credit floor (CREDIT_FLOOR_POLICY.md), in minor units.
+  creditFloorLowestAllowedMinor: '-100000',
+  creditFloorReviewMaxDays: 365,
 };
 
 const DB_NAME = 'stir-governance-keys';

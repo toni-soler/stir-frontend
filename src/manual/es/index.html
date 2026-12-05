@@ -245,7 +245,7 @@
     <li>Verás «Tu intercambio económico está activo», con tu <span class="ui">Saldo</span>, tu <span class="ui">Límite de crédito</span> y tu <span class="ui">Capacidad disponible</span>.</li>
   </ol>
   <figure><img src="../img/es/stir-economic.jpg" alt="La página de activación económica con saldo, límite de crédito y capacidad disponible"><figcaption>Saldo, límite de crédito y capacidad disponible, cada uno con su significado.</figcaption></figure>
-  <p>El límite de crédito indica hasta dónde puede bajar tu saldo; hoy se fija al activar la cuenta. La capacidad disponible es tu saldo menos ese límite. <strong>El crédito no es precio</strong>: si un intercambio se rechaza porque superaría tu límite, eso no dice nada sobre si el precio era correcto.</p>
+  <p>El límite de crédito indica hasta dónde puede bajar tu saldo. Lo decide la comunidad, con autor, motivo y fecha de revisión; junto a él verás qué política lo fijó y, con <span class="ui">¿Quién decide mi límite de crédito?</span>, toda su historia (ver <a href="#limite-credito">«El límite de crédito»</a> en el capítulo 17). Mientras la comunidad no lo haya decidido, verás «valor por defecto de la plataforma». La capacidad disponible es tu saldo menos ese límite. <strong>El crédito no es precio</strong>: si un intercambio se rechaza porque superaría tu límite, eso no dice nada sobre si el precio era correcto.</p>
   <p class="muted">Si ves «Este marketplace todavía no está conectado a una comunidad económica», la administración de tu comunidad tiene que configurarla primero (ver <a href="#administracion">capítulo 19</a>).</p>
   <h3>Dispositivos autorizados</h3>
   <p>Tu clave de firma está en el navegador donde activaste los intercambios. En <span class="ui">Dispositivos autorizados</span> ves los dispositivos con los que puedes firmar.</p>
@@ -421,6 +421,36 @@
     <li><strong>Las Siete Llaves</strong>: protegen las reglas del juego (los límites que la gobernanza ordinaria no puede cruzar). Exigen las firmas de los siete asientos constitucionales, cada una desde el dispositivo de su titular. El Guardián puede suspender una credencial en una emergencia, pero nunca gobierna ni vota.</li>
   </ul>
   <p>Ser administrador de la plataforma, Guardián o titular de un asiento no da voto ordinario por sí solo: sólo estar en el censo.</p>
+
+  <h3 id="siete-llaves-que-cambian">Qué pueden cambiar las Siete Llaves</h3>
+  <p>Las Siete Llaves no deciden el día a día: fijan los márgenes dentro de los cuales decide la comunidad. Con <span class="ui">Proponer un cambio</span> se elige una de estas acciones:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Acción</th><th>Qué cambia</th><th>Firmas</th></tr>
+    <tr><td><span class="ui">Enmendar la constitución</span></td><td>Las reglas de las referencias (<span class="ui">Observaciones mínimas</span>, <span class="ui">Participantes mínimos</span>, <span class="ui">Requiere verificaciones de independencia</span>, <span class="ui">Requiere verificaciones de concentración</span>) y los <span class="ui">Márgenes del límite de crédito</span>.</td><td>7 de 7</td></tr>
+    <tr><td><span class="ui">Rotar una credencial</span></td><td>Sustituye la llave perdida o comprometida de un asiento suspendido.</td><td>6 de 7</td></tr>
+    <tr><td><span class="ui">Eliminar al guardián</span></td><td>Retira al Guardián.</td><td>5 de 7</td></tr>
+    <tr><td><span class="ui">Nombrar un guardián</span></td><td>Nombra un Guardián nuevo, después de retirar al anterior.</td><td>7 de 7</td></tr>
+  </table></div>
+  <p>Algunas reglas no se pueden cambiar nunca, ni siquiera con las siete firmas: el umbral de siete llaves, que el Guardián no gobierne, que la historia sea inmutable, que se exija la procedencia y la cuota máxima de un participante (50 %). Las Siete Llaves nunca mueven dinero ni saldos.</p>
+
+  <h3 id="limite-credito">El límite de crédito</h3>
+  <p>El <span class="ui">Límite de crédito</span> es hasta dónde puede bajar de cero una cuenta. Es una política de la comunidad con autor, motivo y fecha de revisión, y se decide en dos niveles:</p>
+  <ol class="steps">
+    <li><strong>Las Siete Llaves fijan los márgenes</strong> (una vez, y rara vez después): el límite más bajo permitido y el tiempo máximo sin revisarlo. Se hace con <span class="ui">Enmendar la constitución</span>. Si tu comunidad activó las Siete Llaves antes de que existieran estos márgenes, pulsa <span class="ui">Añadir los márgenes del límite de crédito (constitución v2)</span>: es una enmienda como cualquier otra y necesita las siete firmas. Mientras no se añadan, valen los valores por defecto (como mucho 1.000 unidades por debajo de cero y una revisión al menos cada 365 días).</li>
+    <li><strong>La comunidad fija el valor</strong> dentro de esos márgenes, desde la pantalla <span class="ui">Límite de crédito</span>:
+      <ul>
+        <li>Mientras la gobernanza ordinaria está desactivada, la autoridad de la comunidad (propietario o administrador) abre <span class="ui">Fijar el límite directamente</span>, rellena <span class="ui">¿Cuánto puede bajar de cero una cuenta?</span>, <span class="ui">Revisar antes del</span> y <span class="ui">Por qué este límite</span>, y pulsa <span class="ui">Aplicar el límite</span>.</li>
+        <li>Con la gobernanza ordinaria activada, quien está en el censo abre <span class="ui">Proponer un nuevo límite</span>, rellena lo mismo y pulsa <span class="ui">Enviar la propuesta</span>. La propuesta aparece en <span class="ui">Propuestas de cambio del límite</span>; el censo vota y, si se aprueba, se aplica con <span class="ui">Ejecutar la decisión aprobada</span>.</li>
+      </ul></li>
+    <li><strong>osTRIS lo aplica</strong> a todas las cuentas de la comunidad y a las que se activen después, y guarda la huella de la decisión que lo fijó.</li>
+  </ol>
+  <p>Qué conviene saber:</p>
+  <ul>
+    <li>Un límite nuevo <strong>nunca mueve el saldo de nadie</strong> y nunca es retroactivo. Si se amplía, el crédito nuevo se puede usar enseguida. Si se reduce, quien ya esté por debajo puede seguir recibiendo; sólo no puede pagar más hasta que su saldo se recupere. Nadie tiene que devolver nada por el cambio.</li>
+    <li>Si la comunidad aprueba dos propuestas a la vez, sólo se puede ejecutar la primera: la otra se votó sobre una política que ya no está vigente y hay que proponerla de nuevo.</li>
+    <li>Cuando pasa la fecha de revisión, la pantalla muestra «Revisión vencida». El límite sigue vigente hasta que la comunidad decida otro.</li>
+    <li>El <span class="ui">Historial</span> guarda todas las versiones: cuánto, cómo se decidió, cuándo, hasta cuándo y por qué. No se puede borrar ni reescribir.</li>
+  </ul>
 </section>
 
 <section id="moderacion">
@@ -505,6 +535,7 @@
     <tr><td>Notificaciones</td><td><code>/stir/notifications</code></td><td>Todos tus avisos.</td></tr>
     <tr><td>Referencia comunitaria</td><td><code>/stir/references</code></td><td>Referencias publicadas y, para quien publica, propuestas, política, evidencia e integridad.</td></tr>
     <tr><td>Gobernanza</td><td><code>/stir/governance</code></td><td>Gobernanza ordinaria y Siete Llaves.</td></tr>
+    <tr><td>Límite de crédito</td><td><code>/stir/credit-floor</code></td><td>El límite de crédito vigente, quién lo decidió y por qué, sus márgenes, las propuestas y el historial.</td></tr>
     <tr><td>Herramienta de firma de gobernanza</td><td><code>/stir/governance/sign</code></td><td>Firmar una tarea de gobernanza recibida, en tu propio dispositivo.</td></tr>
     <tr><td>Cola de moderación</td><td><code>/stir/moderation</code></td><td>Revisar reportes.</td></tr>
     <tr><td>Privacidad</td><td><code>/stir/privacy</code></td><td>Política de privacidad de la comunidad.</td></tr>

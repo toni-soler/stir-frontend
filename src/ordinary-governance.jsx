@@ -9,7 +9,7 @@ const { useState, useEffect, useMemo } = React;
 
 const CHOICES = ['APPROVE', 'REJECT', 'ABSTAIN'];
 
-function ProposalCard({ sdk, t, proposal, onChanged }) {
+export function ProposalCard({ sdk, t, proposal, onChanged }) {
   const api = useMemo(() => ordinaryGovernanceApi(sdk, sdk.activeTenantId), [sdk.activeTenantId]);
   const [detail, setDetail] = useState(proposal);
   const [votes, setVotes] = useState([]);

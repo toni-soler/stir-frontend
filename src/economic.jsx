@@ -1,4 +1,5 @@
-import { economicApi } from './api.js';
+import { economicApi, creditFloorApi } from './api.js';
+import { CreditFloorProvenance } from './credit-floor.jsx';
 import { getSigner, markDeviceRegistered } from './signer.js';
 import { DeviceManagement } from './devices.jsx';
 
@@ -15,8 +16,11 @@ export function formatAmount(minorUnitsString, scale) {
   return (negative ? '-' : '') + whole + fraction;
 }
 
-export function MyEconomicProfile({ sdk, t }) {
+export function MyEconomicProfile({ sdk, t, navigate }) {
   const api = useMemo(() => economicApi(sdk, sdk.activeTenantId), [sdk.activeTenantId]);
+  // The credit floor's provenance (CREDIT_FLOOR_POLICY.md); null if it cannot be read.
+  const [creditFloorView, setCreditFloorView] = useState(null);
+  useEffect(() => { creditFloorApi(sdk, sdk.activeTenantId).view().then(setCreditFloorView).catch(() => setCreditFloorView(null)); }, [sdk.activeTenantId]);
   // marketplace/me: undefined while unresolved (either still in flight, or a load failure that
   // wasn't the recognized "not bound"/"not activated" case), null = confirmed not bound/not
   // activated, object = loaded data. marketplaceSettled/meSettled is what actually distinguishes
@@ -88,7 +92,9 @@ export function MyEconomicProfile({ sdk, t }) {
     {marketplace && me && <>
       <p role="status">{t('activationStatusActive')}</p>
       <p>{t('balance')}: <strong>{formatAmount(me.balanceProjection, marketplace.unitScale)} {marketplace.unitCode}</strong></p>
-      <p>{t('creditFloor')}: {formatAmount(me.creditFloor, marketplace.unitScale)} {marketplace.unitCode} <small>{t('creditFloorOrigin')}</small></p>
+      {creditFloorView ? <CreditFloorProvenance t={t} view={{ ...creditFloorView, creditFloorMinor: me.creditFloor }} compact/>
+        : <p>{t('creditFloor')}: {formatAmount(me.creditFloor, marketplace.unitScale)} {marketplace.unitCode}</p>}
+      {navigate && <p><button type="button" className="stir-link" onClick={() => navigate('/stir/credit-floor')} data-testid="credit-floor-link">{t('creditFloorWhoDecides')}</button></p>}
       {me.availableCapacity != null && <p data-testid="available-capacity">{t('availableCapacity')}: <strong>{formatAmount(me.availableCapacity, marketplace.unitScale)} {marketplace.unitCode}</strong></p>}
       <p><small>{t('creditIsNotPrice')}</small></p>
     </>}
