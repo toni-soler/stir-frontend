@@ -281,6 +281,7 @@ export function ordinaryGovernanceApi(sdk,tenantId) {
     proposePolicyChange:(definitionId,r)=>request('/proposals/'+encodeURIComponent(definitionId)+'/policy',body('POST',r)),
     proposeRetentionPolicyChange:(communityId,r)=>request('/proposals/community/'+encodeURIComponent(communityId)+'/retention-policy',body('POST',r)),
     proposeCommunitySeed:(definitionId,r)=>request('/proposals/'+encodeURIComponent(definitionId)+'/seed',body('POST',r)),
+    proposeCharterChange:(communityId,r)=>request('/proposals/community/'+encodeURIComponent(communityId)+'/charter',body('POST',r)),
     proposeCreditFloorChange:(communityId,r)=>request('/proposals/community/'+encodeURIComponent(communityId)+'/credit-floor',body('POST',r)),
     proposals:communityId=>request('/proposals/community/'+encodeURIComponent(communityId)),
     proposal:proposalId=>request('/proposal/'+encodeURIComponent(proposalId)),
@@ -290,6 +291,11 @@ export function ordinaryGovernanceApi(sdk,tenantId) {
     close:proposalId=>request('/proposal/'+encodeURIComponent(proposalId)+'/close',{method:'POST'}),
     execute:proposalId=>request('/proposal/'+encodeURIComponent(proposalId)+'/execute',{method:'POST'}),
   };
+}
+/** Who decides what and the community's own statement (COMMUNITY_CHARTER.md). */
+export function charterApi(sdk,tenantId) {
+  const {request}=apiClient(sdk,tenantId,'/charter');
+  return { overview:()=>request(''), history:()=>request('/history'), setStatement:r=>request('/statement',body('PUT',r)) };
 }
 /** The governed credit floor (CREDIT_FLOOR_POLICY.md): read by every participant with its provenance;
  * set directly by the community authority only while ordinary governance is off. Amounts in minor units. */
