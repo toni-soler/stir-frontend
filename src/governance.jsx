@@ -192,6 +192,10 @@ export function BootstrapWizard({sdk,t,communityId,onDone}) {
 }
 
 const CONSTITUTION_FIXED=new Set(['schema','provenanceRequired','historyImmutable','guardianMayGovern','maximumParticipantShareCeiling','constitutionalThreshold']);
+// Schema 2 adds the bounds of the governed credit floor (CREDIT_FLOOR_POLICY.md). A schema-1
+// constitution keeps working; the seven keys may amend it to schema 2 (never back).
+const CONSTITUTION_SCHEMA_2='STIR-MARKET-CONSTITUTION-2';
+function withoutCreditBounds(c){const {creditFloorLowestAllowedMinor,creditFloorReviewMaxDays,...rest}=c;return {...rest,schema:'STIR-MARKET-CONSTITUTION-1'};}
 
 function ProposeForm({sdk,t,api,communityId,data,onCreated}) {
   const [action,setAction]=useState('AMEND_CONSTITUTION');
@@ -215,7 +219,9 @@ function ProposeForm({sdk,t,api,communityId,data,onCreated}) {
       const refs=evidenceRefs.split('\n').map(s=>s.trim()).filter(Boolean);
       if(action==='AMEND_CONSTITUTION') {
         after=constitution;
-        affectedFields=Object.keys(data.constitution).filter(k=>String(data.constitution[k])!==String(constitution[k]));
+        // Upgrading schema 1 to 2 adds fields: compare over both key sets.
+        affectedFields=[...new Set([...Object.keys(data.constitution),...Object.keys(constitution)])]
+          .filter(k=>String(data.constitution[k])!==String(constitution[k]));
       } else if(action==='REMOVE_GUARDIAN') {
         after={guardianCredentialId:String(data.guardianCredentialId),status:'REMOVED'};affectedFields=['guardianCredentialId','status'];
       } else if(action==='APPOINT_GUARDIAN') {
@@ -243,6 +249,18 @@ function ProposeForm({sdk,t,api,communityId,data,onCreated}) {
       <label>{t('govMinParticipants')}<input type="number" min={6} value={constitution.minimumParticipantFloor} onChange={e=>setConstitution({...constitution,minimumParticipantFloor:Number(e.target.value)})}/></label>
       <label><input type="checkbox" checked={Boolean(constitution.independenceChecksRequired)} onChange={e=>setConstitution({...constitution,independenceChecksRequired:e.target.checked})}/>{t('govIndependenceChecks')}</label>
       <label><input type="checkbox" checked={Boolean(constitution.concentrationChecksRequired)} onChange={e=>setConstitution({...constitution,concentrationChecksRequired:e.target.checked})}/>{t('govConcentrationChecks')}</label>
+      {constitution.schema===CONSTITUTION_SCHEMA_2 ? <fieldset data-testid="gov-credit-bounds"><legend>{t('govCreditBounds')}</legend>
+        <p><small>{t('govCreditBoundsHint')}</small></p>
+        <label>{t('govCreditFloorLowest')}<input value={constitution.creditFloorLowestAllowedMinor} pattern="0|-[1-9][0-9]{0,29}"
+          onChange={e=>setConstitution({...constitution,creditFloorLowestAllowedMinor:e.target.value.trim()})} data-testid="gov-credit-lowest"/></label>
+        <label>{t('govCreditReviewMaxDays')}<input type="number" min={30} max={1095} value={constitution.creditFloorReviewMaxDays}
+          onChange={e=>setConstitution({...constitution,creditFloorReviewMaxDays:Number(e.target.value)})} data-testid="gov-credit-review-days"/></label>
+        {data.constitution.schema!==CONSTITUTION_SCHEMA_2 && <button type="button" className="secondary"
+          onClick={()=>setConstitution(withoutCreditBounds(constitution))}>{t('govCreditBoundsRemove')}</button>}
+      </fieldset> : <p><button type="button" className="secondary" data-testid="gov-credit-upgrade"
+        onClick={()=>setConstitution({...constitution,schema:CONSTITUTION_SCHEMA_2,creditFloorLowestAllowedMinor:INITIAL_CONSTITUTION.creditFloorLowestAllowedMinor,
+          creditFloorReviewMaxDays:INITIAL_CONSTITUTION.creditFloorReviewMaxDays})}>{t('govCreditBoundsAdd')}</button>
+        <br/><small>{t('govCreditBoundsAddHint')}</small></p>}
       <p><small>{t('govFixedField')}: {[...CONSTITUTION_FIXED].map(k=>`${k}=${data.constitution[k]}`).join(', ')}</small></p>
     </>}
     {action==='APPOINT_GUARDIAN'&&<>

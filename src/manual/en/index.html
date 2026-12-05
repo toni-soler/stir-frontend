@@ -245,7 +245,7 @@
     <li>You will see «Your economic exchange is active», with your <span class="ui">Balance</span>, your <span class="ui">Credit floor</span> and your <span class="ui">Available capacity</span>.</li>
   </ol>
   <figure><img src="../img/en/stir-economic.jpg" alt="The economic activation page with balance, credit floor and available capacity"><figcaption>Balance, credit floor and available capacity, each with its meaning.</figcaption></figure>
-  <p>The credit floor says how low your balance may go; today it is set when the account is activated. Available capacity is your balance minus that floor. <strong>Credit is not price</strong>: if an exchange is refused because it would exceed your floor, that says nothing about whether the price was right.</p>
+  <p>The credit floor says how low your balance may go. The community decides it, with an author, a reason and a review date; next to it you see which policy set it and, with <span class="ui">Who decides my credit limit?</span>, its whole history (see <a href="#credit-limit">«The credit limit»</a> in chapter 17). Until the community has decided it, you see «platform default». Available capacity is your balance minus that floor. <strong>Credit is not price</strong>: if an exchange is refused because it would exceed your floor, that says nothing about whether the price was right.</p>
   <p class="muted">If you see «This marketplace is not yet linked to an economic community», your community's administration has to set it up first (see <a href="#administration">chapter 19</a>).</p>
   <h3>Authorized devices</h3>
   <p>Your signing key is in the browser where you activated exchanges. <span class="ui">Authorized devices</span> lists the devices you can sign with.</p>
@@ -421,6 +421,37 @@
     <li><strong>The Seven Keys</strong>: they protect the rules of the game (the limits ordinary governance cannot cross). They require the signatures of all seven constitutional seats, each from its holder's own device. The Guardian can suspend a credential in an emergency, but never governs or votes.</li>
   </ul>
   <p>Being a platform administrator, the Guardian or a seat holder gives no ordinary vote by itself: only being in the electorate does.</p>
+
+  <h3 id="seven-keys-what-they-change">What the Seven Keys can change</h3>
+  <p>The Seven Keys do not run day-to-day decisions: they set the bounds within which the community decides. With <span class="ui">Propose a change</span> you pick one of these actions:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Action</th><th>What it changes</th><th>Signatures</th></tr>
+    <tr><td><span class="ui">Amend the constitution</span></td><td>The rules for references (<span class="ui">Minimum observations</span>, <span class="ui">Minimum participants</span>, <span class="ui">Independence checks required</span>, <span class="ui">Concentration checks required</span>) and the <span class="ui">Credit limit bounds</span>.</td><td>7 of 7</td></tr>
+    <tr><td><span class="ui">Rotate a credential</span></td><td>Replaces the lost or compromised key of a suspended seat.</td><td>6 of 7</td></tr>
+    <tr><td><span class="ui">Remove the guardian</span></td><td>Removes the Guardian.</td><td>5 of 7</td></tr>
+    <tr><td><span class="ui">Appoint a guardian</span></td><td>Appoints a new Guardian, after the previous one was removed.</td><td>7 of 7</td></tr>
+  </table></div>
+  <p>Some rules can never change, not even with seven signatures: the seven-key threshold, that the Guardian does not govern, that history is immutable, that provenance is required, and the maximum share of one participant (50%). The Seven Keys never move money or balances.</p>
+
+  <h3 id="credit-limit">The credit limit</h3>
+  <p>The <span class="ui">Credit limit</span> is how far below zero an account may go. It is a community policy with an author, a reason and a review date, decided in two levels:</p>
+  <ol class="steps">
+    <li><strong>The Seven Keys set the bounds</strong> (once, and rarely afterwards): the lowest limit allowed and the longest it may go unreviewed. This is done with <span class="ui">Amend the constitution</span>. If your community set up the Seven Keys before these bounds existed, press <span class="ui">Add the credit limit bounds (constitution v2)</span>: it is an amendment like any other and needs all seven signatures. Until they are added, the defaults apply (at most 1,000 units below zero and a review at least every 365 days).</li>
+    <li><strong>The community sets the value</strong> within those bounds, on the <span class="ui">Credit limit</span> screen:
+      <ul>
+        <li>While ordinary governance is off, the community authority (owner or administrator) opens <span class="ui">Set the limit directly</span>, fills in <span class="ui">How far below zero may an account go?</span>, <span class="ui">Review by</span> and <span class="ui">Why this limit</span>, and presses <span class="ui">Apply the limit</span>.</li>
+        <li>With ordinary governance on, a member of the electorate opens <span class="ui">Propose a new limit</span>, fills in the same and presses <span class="ui">Submit the proposal</span>. The proposal appears under <span class="ui">Proposals to change the limit</span>; the electorate votes and, if approved, it is applied with <span class="ui">Execute the approved decision</span>.</li>
+      </ul></li>
+    <li><strong>osTRIS applies it</strong> to every account of the community and to those activated later, and keeps the digest of the decision that set it.</li>
+  </ol>
+  <figure><img src="../img/en/stir-credit-floor.jpg" alt="The Credit limit screen with the limit in force, the policy that set it, its reason, the review date, the bounds and the history"><figcaption>The limit in force, who decided it, why, when it is reviewed, and its history.</figcaption></figure>
+  <p>Good to know:</p>
+  <ul>
+    <li>A new limit <strong>never moves anyone's balance</strong> and is never retroactive. If it is widened, the new credit can be used at once. If it is tightened, someone already below it can still receive; they just cannot pay further until their balance recovers. Nobody has to pay anything back because of the change.</li>
+    <li>If the community approves two proposals at once, only the first can be executed: the other was voted on a policy that is no longer in force and has to be proposed again.</li>
+    <li>Once the review date has passed, the screen shows «Review overdue». The limit stays in force until the community decides another one.</li>
+    <li>The <span class="ui">History</span> keeps every version: how much, how it was decided, when, until when and why. It cannot be deleted or rewritten.</li>
+  </ul>
 </section>
 
 <section id="moderation">
@@ -506,6 +537,7 @@
     <tr><td>Notifications</td><td><code>/stir/notifications</code></td><td>All your notifications.</td></tr>
     <tr><td>Community reference</td><td><code>/stir/references</code></td><td>Published references and, for publishers, proposals, policy, evidence and integrity.</td></tr>
     <tr><td>Governance</td><td><code>/stir/governance</code></td><td>Ordinary governance and the Seven Keys.</td></tr>
+    <tr><td>Credit limit</td><td><code>/stir/credit-floor</code></td><td>The credit limit in force, who decided it and why, its bounds, proposals and history.</td></tr>
     <tr><td>Governance signing tool</td><td><code>/stir/governance/sign</code></td><td>Sign a governance task you received, on your own device.</td></tr>
     <tr><td>Moderation queue</td><td><code>/stir/moderation</code></td><td>Review reports.</td></tr>
     <tr><td>Privacy</td><td><code>/stir/privacy</code></td><td>The community's privacy policy.</td></tr>

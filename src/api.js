@@ -275,6 +275,7 @@ export function ordinaryGovernanceApi(sdk,tenantId) {
     proposePolicyChange:(definitionId,r)=>request('/proposals/'+encodeURIComponent(definitionId)+'/policy',body('POST',r)),
     proposeRetentionPolicyChange:(communityId,r)=>request('/proposals/community/'+encodeURIComponent(communityId)+'/retention-policy',body('POST',r)),
     proposeCommunitySeed:(definitionId,r)=>request('/proposals/'+encodeURIComponent(definitionId)+'/seed',body('POST',r)),
+    proposeCreditFloorChange:(communityId,r)=>request('/proposals/community/'+encodeURIComponent(communityId)+'/credit-floor',body('POST',r)),
     proposals:communityId=>request('/proposals/community/'+encodeURIComponent(communityId)),
     proposal:proposalId=>request('/proposal/'+encodeURIComponent(proposalId)),
     votes:proposalId=>request('/proposal/'+encodeURIComponent(proposalId)+'/votes'),
@@ -282,6 +283,16 @@ export function ordinaryGovernanceApi(sdk,tenantId) {
     vote:(proposalId,choice)=>request('/proposal/'+encodeURIComponent(proposalId)+'/vote',body('POST',{choice})),
     close:proposalId=>request('/proposal/'+encodeURIComponent(proposalId)+'/close',{method:'POST'}),
     execute:proposalId=>request('/proposal/'+encodeURIComponent(proposalId)+'/execute',{method:'POST'}),
+  };
+}
+/** The governed credit floor (CREDIT_FLOOR_POLICY.md): read by every participant with its provenance;
+ * set directly by the community authority only while ordinary governance is off. Amounts in minor units. */
+export function creditFloorApi(sdk,tenantId) {
+  const {request}=apiClient(sdk,tenantId,'/credit-floor');
+  return {
+    view:()=>request(''),
+    history:()=>request('/history'),
+    set:r=>request('',body('PUT',r)),
   };
 }
 /** Purpose-specific consent lifecycle (CONSENT_RETENTION.md): view/withdraw only - grant/decline
