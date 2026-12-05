@@ -281,6 +281,7 @@ export function ordinaryGovernanceApi(sdk,tenantId) {
     proposePolicyChange:(definitionId,r)=>request('/proposals/'+encodeURIComponent(definitionId)+'/policy',body('POST',r)),
     proposeRetentionPolicyChange:(communityId,r)=>request('/proposals/community/'+encodeURIComponent(communityId)+'/retention-policy',body('POST',r)),
     proposeCommunitySeed:(definitionId,r)=>request('/proposals/'+encodeURIComponent(definitionId)+'/seed',body('POST',r)),
+    proposeEssentialNeedsChange:(communityId,r)=>request('/proposals/community/'+encodeURIComponent(communityId)+'/essential-needs',body('POST',r)),
     proposeCharterChange:(communityId,r)=>request('/proposals/community/'+encodeURIComponent(communityId)+'/charter',body('POST',r)),
     proposeCreditFloorChange:(communityId,r)=>request('/proposals/community/'+encodeURIComponent(communityId)+'/credit-floor',body('POST',r)),
     proposals:communityId=>request('/proposals/community/'+encodeURIComponent(communityId)),
@@ -290,6 +291,17 @@ export function ordinaryGovernanceApi(sdk,tenantId) {
     vote:(proposalId,choice)=>request('/proposal/'+encodeURIComponent(proposalId)+'/vote',body('POST',{choice})),
     close:proposalId=>request('/proposal/'+encodeURIComponent(proposalId)+'/close',{method:'POST'}),
     execute:proposalId=>request('/proposal/'+encodeURIComponent(proposalId)+'/execute',{method:'POST'}),
+  };
+}
+/** Essential needs (ESSENTIAL_NEEDS.md): the policy, private claims and their public status. */
+export function essentialNeedsApi(sdk,tenantId) {
+  const {request}=apiClient(sdk,tenantId,'/essential-needs');
+  return {
+    policy:()=>request('/policy'), setPolicy:r=>request('/policy',body('PUT',r)),
+    claim:r=>request('/claims',body('POST',r)), mine:()=>request('/claims/mine'), pending:()=>request('/claims/pending'),
+    withdraw:id=>request('/claims/'+encodeURIComponent(id)+'/withdraw',body('POST',{})),
+    decide:(id,r)=>request('/claims/'+encodeURIComponent(id)+'/decision',body('POST',r)),
+    status:listingId=>request('/listings/'+encodeURIComponent(listingId)),
   };
 }
 /** Who decides what and the community's own statement (COMMUNITY_CHARTER.md). */
