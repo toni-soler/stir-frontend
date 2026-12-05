@@ -19,7 +19,7 @@ export function NotificationBell({ sdk, t, navigate }) {
   </button>;
 }
 
-const REFERENCE_ROUTE = { NEGOTIATION: '/stir/negotiations/', AGREEMENT: '/stir/agreements/' };
+const REFERENCE_ROUTE = { NEGOTIATION: '/stir/negotiations/', AGREEMENT: '/stir/agreements/', REFERENCE: '/stir/references?definition=' };
 
 export function NotificationList({ sdk, t, navigate }) {
   const api = useMemo(() => notificationApi(sdk, sdk.activeTenantId), [sdk.activeTenantId]);
