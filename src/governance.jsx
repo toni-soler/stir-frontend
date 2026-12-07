@@ -60,6 +60,7 @@ const ORDINALS=[1,2,3,4,5,6,7];
 // signer sees it in the signed proposal.
 const REPLACEMENT_NOTICE_DAYS=7;
 const uuid=()=>crypto.randomUUID();
+const UUID_PATTERN=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 async function copy(text) { try{await navigator.clipboard.writeText(text);}catch{/* selectable text remains visible */} }
 
@@ -208,7 +209,9 @@ function ProposeForm({sdk,t,api,communityId,data,onCreated}) {
   const [newCredentialId,setNewCredentialId]=useState(uuid()),[newCredential,setNewCredential]=useState(null);
   const [guardianCredentialId,setGuardianCredentialId]=useState(uuid()),[guardianCredential,setGuardianCredential]=useState(null);
   // REPLACE_CONTROLLER: a different person takes a suspended seat (CREDENTIAL_RECOVERY.md).
-  const [newControllerId,setNewControllerId]=useState('');
+  // The new holder's identifier is generated like the bootstrap controllers': nobody has to invent one.
+  const [newControllerId,setNewControllerId]=useState(uuid());
+  const newControllerValid=UUID_PATTERN.test(newControllerId.trim());
   const [reason,setReason]=useState(''),[evidenceRefs,setEvidenceRefs]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);
   const suspendedSeats=data.seats.filter(s=>s.status==='EMERGENCY_SUSPENDED');
   useEffect(()=>{
@@ -283,6 +286,7 @@ function ProposeForm({sdk,t,api,communityId,data,onCreated}) {
         <p role="alert">{t('govReplaceControllerWarning')}</p>
         {seat&&<p><small>{t('govOldController')}: <code>{String(seat.controller_id)}</code></small></p>}
         <label>{t('govNewControllerId')}<input data-testid="replacement-new-controller" required value={newControllerId} onChange={e=>setNewControllerId(e.target.value)}/></label>
+        <p><small>{newControllerValid?t('govNewControllerIdHint'):<span role="alert" data-testid="replacement-new-controller-invalid">{t('govNewControllerIdInvalid')}</span>}</small></p>
         <p><small>{t('govReplacementEvidenceHint')}</small></p>
       </>}
     </>}
@@ -292,7 +296,7 @@ function ProposeForm({sdk,t,api,communityId,data,onCreated}) {
     <button data-testid="proposal-submit" disabled={busy||
       (action==='APPOINT_GUARDIAN'&&!guardianCredential?.publicKey)||
       ((action==='ROTATE_CREDENTIAL'||action==='REPLACE_CONTROLLER')&&!newCredential?.publicKey)||
-      (action==='REPLACE_CONTROLLER'&&(!newControllerId.trim()||!evidenceRefs.trim()))}>{t('govSubmitProposal')}</button>
+      (action==='REPLACE_CONTROLLER'&&(!newControllerValid||!evidenceRefs.trim()))}>{t('govSubmitProposal')}</button>
   </form></details>;
 }
 
@@ -524,7 +528,8 @@ export function AuthorityDashboard({sdk,t,communityId,data,onChange}) {
     <h3>{t('govGuardianStatus')}</h3>
     {canActAsGuardian&&<GuardianPanel t={t} api={api} communityId={communityId} authorityId={authorityId} data={{...data,tenantId:sdk.activeTenantId}} onChange={refresh}/>}
     <h3>{t('govCredentialHistory')}</h3>
-    <ul>{history.map((h,i)=><li key={i}>{t('govSeat')} {h.seat_ordinal} · {h.status} · <CredentialTypeBadge t={t} credentialType={h.credential_type}/> · <code>{h.credential_id}</code></li>)}</ul>
+    <p><small>{t('govCredentialHistoryHint')}</small></p>
+    <ul data-testid="credential-history">{history.map((h,i)=><li key={i}>#{h.event_sequence} · {t('govSeat')} {h.seat_ordinal} · {h.status} · <CredentialTypeBadge t={t} credentialType={h.credential_type}/> · <code>{h.credential_id}</code></li>)}</ul>
     <h3>{t('govAuditLog')}</h3>
     {audit&&<p>{t('govAuditValid')}: {String(audit.valid)} · {audit.eventCount} · SHA-256: <code>{audit.latestDigest}</code></p>}
     <ul>{events.map(e=><li key={e.sequence}>#{e.sequence} {e.event_type}</li>)}</ul>

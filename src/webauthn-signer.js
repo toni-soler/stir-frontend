@@ -107,6 +107,7 @@ const COSE_ALGORITHMS = [-7, -257, -8];
  * hardware security keys and a device's own built-in authenticator (Windows Hello/TPM, Touch ID/
  * Secure Enclave, Android device-bound) remain possible. */
 export const CUSTODY_AUTHENTICATOR_SELECTION = Object.freeze({ residentKey: 'discouraged', userVerification: 'required' });
+export const CUSTODY_REGISTRATION_HINTS = Object.freeze(['security-key', 'client-device']);
 export async function registerCredential(options) {
   const publicKey = {
     challenge: decodeBase64url(options.challenge),
@@ -119,6 +120,10 @@ export async function registerCredential(options) {
     // check STIR never performs.
     authenticatorSelection: { ...CUSTODY_AUTHENTICATOR_SELECTION },
     attestation: 'none',
+    // Hints (WebAuthn Level 3) only order what the browser offers first: a physical security key,
+    // then this device's own authenticator (Windows Hello/TPM, Touch ID). Without them Chrome opens
+    // with its synced password-manager passkey, which the custody policy refuses anyway.
+    hints: [...CUSTODY_REGISTRATION_HINTS],
     timeout: 120000,
   };
   const credential = await navigator.credentials.create({ publicKey });

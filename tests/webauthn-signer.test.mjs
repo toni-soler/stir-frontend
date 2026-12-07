@@ -62,6 +62,7 @@ test('registration requires user verification, discourages resident keys and doe
     assert.deepEqual(selection, { residentKey: 'discouraged', userVerification: 'required' });
     assert.equal(selection.authenticatorAttachment, undefined);
     assert.deepEqual({ ...CUSTODY_AUTHENTICATOR_SELECTION }, selection);
+    assert.deepEqual(calls.create.publicKey.hints, ['security-key', 'client-device'], 'a physical key first, then this device; never a synced passkey first');
     assert.equal(result.userVerificationRequired, true);
     assert.equal(registerCredential.length, 1, 'no option to turn user verification off');
   }));
