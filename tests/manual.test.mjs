@@ -97,7 +97,7 @@ test('the Seven Keys are explained in plain words, in both languages, with the r
   assert.match(MANUALS.en, /<section id="seven-keys">/);
   const es = text(MANUALS.es), en = text(MANUALS.en);
   for (const phrase of ['no mueven saldos', 'YubiKey', 'No la compartas nunca', 'Firma sólo lo que has leído', '7 de 7', '6 de 7', '5 de 7',
-    'queda congelada', 'Objetar con la llave antigua', '7 días', 'STIR no comprueba la identidad', 'Antes de la ceremonia de llaves']) assert.ok(es.includes(phrase), phrase);
+    'queda congelada', 'Objetar con la llave antigua', 'Nada de llaves sincronizadas', 'distribuidor autorizado', 'Nadie lo hace por ella', '7 días', 'STIR no comprueba la identidad', 'Antes de la ceremonia de llaves']) assert.ok(es.includes(phrase), phrase);
   for (const phrase of ['do not move balances', 'YubiKey', 'Never share it', 'Sign only what you have read', '7 of 7', '6 of 7', '5 of 7',
-    'is frozen', 'Object with the old key', '7 days', "STIR does not check people's identity", 'Before the key ceremony']) assert.ok(en.includes(phrase), phrase);
+    'is frozen', 'Object with the old key', 'No synced keys', 'authorised reseller', 'Nobody does it for them', '7 days', "STIR does not check people's identity", 'Before the key ceremony']) assert.ok(en.includes(phrase), phrase);
 });

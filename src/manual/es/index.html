@@ -512,11 +512,18 @@
 
   <h3 id="que-hace-un-custodio">Lo que debe hacer cada custodio</h3>
   <ul>
-    <li><strong>Guarda tu llave en un lugar seguro.</strong> Lo mejor es una llave de seguridad física, como una YubiKey u otra llave FIDO2 parecida. En la pantalla se registra con <span class="ui">Registrar credencial de hardware</span>. Si no tienes una, la llave puede vivir en este dispositivo (<span class="ui">Firmar con la clave de este dispositivo</span>): entonces cuida ese dispositivo como cuidarías unas llaves de casa.</li>
+    <li><strong>Guarda tu llave en un lugar seguro.</strong> Lo mejor es una llave de seguridad física con PIN o huella, como una YubiKey u otra llave FIDO2 parecida. También vale el autenticador seguro que viene dentro de un dispositivo tuyo (Windows Hello, Touch ID o el de un móvil Android), siempre que pida tu PIN, tu huella o tu cara. En la pantalla se registra con <span class="ui">Registrar credencial de hardware</span>. Si no tienes ninguna de las dos, la llave puede vivir en este dispositivo (<span class="ui">Firmar con la clave de este dispositivo</span>): entonces cuida ese dispositivo como cuidarías unas llaves de casa.</li>
     <li><strong>No la compartas nunca.</strong> Ni con otro custodio, ni con el Guardián, ni con quien administra la plataforma. Nadie de STIR te la pedirá jamás.</li>
     <li><strong>Firma sólo lo que has leído.</strong> Antes de firmar, abre la propuesta en <span class="ui">Firmas</span> y lee qué cambia. Si no lo entiendes, pregunta antes. Tu firma vale para esa propuesta exacta y para nada más.</li>
     <li><strong>Avisa enseguida</strong> si pierdes la llave o crees que alguien la ha usado. Cuanto antes la suspenda el Guardián, mejor.</li>
     <li><strong>Avisa si te vas</strong> de la comunidad. Así se puede preparar con calma tu reemplazo.</li>
+  </ul>
+
+  <h3 id="llave-con-pin">Por qué tu llave tiene que pedir PIN o huella, y quedarse en un solo sitio</h3>
+  <ul>
+    <li><strong>Siempre PIN, huella o cara.</strong> Cada vez que firmas, la llave te pide tu PIN o tu huella. Si alguien te roba la llave física, no le sirve de nada sin ese PIN. STIR rechaza cualquier firma hecha sin él.</li>
+    <li><strong>Nada de llaves sincronizadas.</strong> Las «llaves de acceso» (passkeys) que se guardan en iCloud, en Google o en un gestor de contraseñas se copian solas a tus otros dispositivos, y a veces a los de otra persona. Una llave de las Siete Llaves tiene que estar en un solo sitio, para que sepamos que sólo la tienes tú. Por eso STIR las rechaza a propósito, al registrarlas y también después si un día se empiezan a sincronizar.</li>
+    <li>Si la pantalla dice que la llave está sincronizada o que no pidió tu PIN, usa una llave física o el autenticador propio de tu dispositivo con el PIN activado.</li>
   </ul>
 
   <h3 id="perder-la-llave">Si alguien pierde su llave</h3>
@@ -548,6 +555,10 @@
   <ul>
     <li>Las siete personas y el Guardián son personas distintas, y cada una sabe qué asiento ocupa.</li>
     <li>Cada persona tiene su propia llave de seguridad (por ejemplo una YubiKey) o su propio dispositivo. Ninguna usa el dispositivo de otra.</li>
+    <li>Las llaves físicas se compran sólo al fabricante o a un distribuidor autorizado, y se comprueba que el precinto esté intacto.</li>
+    <li>Cada persona pone su propio PIN en su llave. Nadie más lo conoce.</li>
+    <li>Cada persona registra su llave ella misma durante la ceremonia. Nadie lo hace por ella.</li>
+    <li>Nadie usa una llave de acceso sincronizada (iCloud, Google o un gestor de contraseñas): STIR la rechazaría.</li>
     <li>Cada persona ha leído este capítulo y sabe que su llave no da poder sobre el dinero ni los precios.</li>
     <li>Todas saben que nunca deben compartir su llave y que sólo deben firmar lo que han leído.</li>
     <li>Todas saben a quién avisar si pierden la llave, y que el Guardián la suspenderá.</li>

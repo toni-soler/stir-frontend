@@ -8,8 +8,11 @@ export { listingPayload, offerPayload } from './catalog-client.js';
 // exceeds your credit limit", never "HTTP 422".
 function httpError(status, data) {
   const rawMessage = data && typeof data.message === 'string' ? data.message : '';
-  // osTRIS's approval and ownership refusals arrive as a bare code (no "CODE: detail" form).
-  const match = /^([A-Z_]+): /.exec(rawMessage) || /^((?:OPERATION_APPROVAL|CONTROLLER)_[A-Z_]+)$/.exec(rawMessage);
+  // osTRIS's approval and ownership refusals arrive as a bare code (no "CODE: detail" form), and so do
+  // the Seven Keys custody/replacement refusals (WebAuthn user verification, synced passkeys, the
+  // controller-replacement notice period).
+  const match = /^([A-Z_]+): /.exec(rawMessage)
+    || /^((?:OPERATION_APPROVAL|CONTROLLER|NOTICE_PERIOD)_[A-Z_]+|USER_(?:VERIFICATION|PRESENCE)_REQUIRED|SYNCED_CREDENTIAL_NOT_ALLOWED)$/.exec(rawMessage);
   const error = new Error(match ? `stir.error${match[1]}` : `stir.http${status}`);
   error.status = status;
   error.detail = rawMessage;

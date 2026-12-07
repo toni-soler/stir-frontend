@@ -512,11 +512,18 @@
 
   <h3 id="what-a-keyholder-does">What each keyholder must do</h3>
   <ul>
-    <li><strong>Keep your key somewhere safe.</strong> The best option is a physical security key, such as a YubiKey or a similar FIDO2 key. On screen you register it with <span class="ui">Register hardware credential</span>. If you do not have one, the key can live on this device (<span class="ui">Sign with this device's key</span>): then look after that device as you would look after your house keys.</li>
+    <li><strong>Keep your key somewhere safe.</strong> The best option is a physical security key with a PIN or fingerprint, such as a YubiKey or a similar FIDO2 key. The secure authenticator built into a device of your own (Windows Hello, Touch ID or an Android phone's) also works, as long as it asks for your PIN, fingerprint or face. On screen you register it with <span class="ui">Register hardware credential</span>. If you have neither, the key can live on this device (<span class="ui">Sign with this device's key</span>): then look after that device as you would look after your house keys.</li>
     <li><strong>Never share it.</strong> Not with another keyholder, not with the Guardian, not with whoever runs the platform. Nobody from STIR will ever ask you for it.</li>
     <li><strong>Sign only what you have read.</strong> Before signing, open the proposal under <span class="ui">Signatures</span> and read what it changes. If you do not understand it, ask first. Your signature counts for that exact proposal and nothing else.</li>
     <li><strong>Speak up straight away</strong> if you lose your key or think someone has used it. The sooner the Guardian suspends it, the better.</li>
     <li><strong>Say so if you are leaving</strong> the community. That way your replacement can be prepared calmly.</li>
+  </ul>
+
+  <h3 id="key-with-pin">Why your key must ask for a PIN or fingerprint, and stay in one place</h3>
+  <ul>
+    <li><strong>Always a PIN, fingerprint or face.</strong> Every time you sign, the key asks for your PIN or fingerprint. If someone steals your physical key, it is useless to them without that PIN. STIR refuses any signature made without it.</li>
+    <li><strong>No synced keys.</strong> The "passkeys" kept in iCloud, Google or a password manager copy themselves to your other devices, and sometimes to someone else's. A Seven Keys key must stay in one single place, so we know only you have it. That is why STIR refuses them on purpose, both when they are registered and later if one day they start syncing.</li>
+    <li>If the screen says your key is synced or did not ask for your PIN, use a physical key or your device's own authenticator with its PIN turned on.</li>
   </ul>
 
   <h3 id="losing-a-key">If someone loses their key</h3>
@@ -548,6 +555,10 @@
   <ul>
     <li>The seven people and the Guardian are different people, and each one knows which seat they hold.</li>
     <li>Each person has their own security key (for example a YubiKey) or their own device. Nobody uses someone else's device.</li>
+    <li>Physical keys are bought only from the manufacturer or an authorised reseller, and the seal is checked to be intact.</li>
+    <li>Each person sets their own PIN on their key. Nobody else knows it.</li>
+    <li>Each person registers their key themselves during the ceremony. Nobody does it for them.</li>
+    <li>Nobody uses a synced passkey (iCloud, Google or a password manager): STIR would refuse it.</li>
     <li>Each person has read this chapter and knows their key gives no power over money or prices.</li>
     <li>Everyone knows they must never share their key and must only sign what they have read.</li>
     <li>Everyone knows whom to tell if they lose their key, and that the Guardian will suspend it.</li>

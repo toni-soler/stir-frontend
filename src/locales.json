@@ -1101,7 +1101,14 @@
   "govReplacementObjected": "The current holder objected with their own key. This replacement is cancelled for good; nobody can activate it.",
   "govObjectWithOldKey": "Object with the old key",
   "govObjectHint": "Only the person who holds this seat today can do this, with the key the Guardian suspended. It is the only thing that key can still sign. It cancels this replacement for good.",
-  "govObjectionSubmit": "Send the objection"
+  "govObjectionSubmit": "Send the objection",
+  "errorUSER_VERIFICATION_REQUIRED": "The key did not ask for your PIN or fingerprint. A Seven Keys credential only counts when its own PIN or biometric is used.",
+  "errorUSER_PRESENCE_REQUIRED": "The key was not touched or confirmed in person. Try again and confirm on the key or device.",
+  "errorSYNCED_CREDENTIAL_NOT_ALLOWED": "This is a synced passkey (iCloud, Google or a password manager can copy it to other devices). A Seven Keys credential must stay on one device or one hardware key, so it is refused on purpose.",
+  "errorCONTROLLER_REPLACEMENT_OBJECTED": "This replacement was cancelled: the seat's holder objected with their own key.",
+  "errorNOTICE_PERIOD_NOT_STARTED": "The 7-day notice has not started yet: the Guardian and the new key must sign first.",
+  "errorNOTICE_PERIOD_NOT_ELAPSED": "The 7-day notice is not over yet. The replacement can only be activated after it ends.",
+  "errorNOTICE_PERIOD_ENDED": "The 7-day notice has ended, so it is too late to object."
  },
  "es": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -2205,7 +2212,14 @@
   "govReplacementObjected": "Quien tenía el asiento objetó con su propia llave. Este reemplazo queda cancelado para siempre; nadie puede activarlo.",
   "govObjectWithOldKey": "Objetar con la llave antigua",
   "govObjectHint": "Sólo puede hacerlo quien tiene hoy este asiento, con la llave que el Guardián suspendió. Es lo único que esa llave todavía puede firmar. Cancela este reemplazo para siempre.",
-  "govObjectionSubmit": "Enviar la objeción"
+  "govObjectionSubmit": "Enviar la objeción",
+  "errorUSER_VERIFICATION_REQUIRED": "La llave no pidió tu PIN ni tu huella. Una llave de las Siete Llaves sólo cuenta si se usa con su propio PIN o huella.",
+  "errorUSER_PRESENCE_REQUIRED": "No se tocó ni se confirmó la llave en persona. Vuelve a intentarlo y confirma en la llave o el dispositivo.",
+  "errorSYNCED_CREDENTIAL_NOT_ALLOWED": "Es una llave de acceso sincronizada (iCloud, Google o un gestor de contraseñas pueden copiarla a otros dispositivos). Una llave de las Siete Llaves debe quedarse en un solo dispositivo o en una llave física, así que se rechaza a propósito.",
+  "errorCONTROLLER_REPLACEMENT_OBJECTED": "Este reemplazo se canceló: quien tenía el asiento objetó con su propia llave.",
+  "errorNOTICE_PERIOD_NOT_STARTED": "El aviso de 7 días aún no ha empezado: primero deben firmar el Guardián y la llave nueva.",
+  "errorNOTICE_PERIOD_NOT_ELAPSED": "El aviso de 7 días todavía no ha terminado. El reemplazo sólo se puede activar cuando acabe.",
+  "errorNOTICE_PERIOD_ENDED": "El aviso de 7 días ya terminó, así que es tarde para objetar."
  },
  "ca": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -3309,7 +3323,14 @@
   "govReplacementObjected": "Qui tenia el seient va objectar amb la seva pròpia clau. Aquesta substitució queda cancel·lada per sempre; ningú no la pot activar.",
   "govObjectWithOldKey": "Objectar amb la clau antiga",
   "govObjectHint": "Només ho pot fer qui té avui aquest seient, amb la clau que el Guardià va suspendre. És l'única cosa que aquesta clau encara pot signar. Cancel·la aquesta substitució per sempre.",
-  "govObjectionSubmit": "Enviar l'objecció"
+  "govObjectionSubmit": "Enviar l'objecció",
+  "errorUSER_VERIFICATION_REQUIRED": "La clau no va demanar el teu PIN ni la teva empremta. Una clau de les Set Claus només compta si s'usa amb el seu propi PIN o empremta.",
+  "errorUSER_PRESENCE_REQUIRED": "No es va tocar ni confirmar la clau en persona. Torna-ho a provar i confirma a la clau o al dispositiu.",
+  "errorSYNCED_CREDENTIAL_NOT_ALLOWED": "És una clau d'accés sincronitzada (iCloud, Google o un gestor de contrasenyes la poden copiar a altres dispositius). Una clau de les Set Claus s'ha de quedar en un sol dispositiu o en una clau física, i per això es rebutja expressament.",
+  "errorCONTROLLER_REPLACEMENT_OBJECTED": "Aquesta substitució es va cancel·lar: qui tenia el seient va objectar amb la seva pròpia clau.",
+  "errorNOTICE_PERIOD_NOT_STARTED": "L'avís de 7 dies encara no ha començat: primer han de signar el Guardià i la clau nova.",
+  "errorNOTICE_PERIOD_NOT_ELAPSED": "L'avís de 7 dies encara no ha acabat. La substitució només es pot activar quan acabi.",
+  "errorNOTICE_PERIOD_ENDED": "L'avís de 7 dies ja ha acabat, així que és tard per objectar."
  },
  "de": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -4413,7 +4434,14 @@
   "govReplacementObjected": "Die bisherige Person hat mit ihrem eigenen Schlüssel widersprochen. Dieser Ersatz ist endgültig abgebrochen; niemand kann ihn aktivieren.",
   "govObjectWithOldKey": "Mit dem alten Schlüssel widersprechen",
   "govObjectHint": "Nur die Person, die diesen Sitz heute hält, kann das tun, mit dem Schlüssel, den der Guardian gesperrt hat. Es ist das Einzige, was dieser Schlüssel noch unterschreiben kann. Es bricht diesen Ersatz endgültig ab.",
-  "govObjectionSubmit": "Widerspruch senden"
+  "govObjectionSubmit": "Widerspruch senden",
+  "errorUSER_VERIFICATION_REQUIRED": "Der Schlüssel hat weder PIN noch Fingerabdruck abgefragt. Ein Schlüssel der Sieben Schlüssel zählt nur mit seiner eigenen PIN oder Biometrie.",
+  "errorUSER_PRESENCE_REQUIRED": "Der Schlüssel wurde nicht persönlich berührt oder bestätigt. Versuche es erneut und bestätige am Schlüssel oder Gerät.",
+  "errorSYNCED_CREDENTIAL_NOT_ALLOWED": "Das ist ein synchronisierter Passkey (iCloud, Google oder ein Passwortmanager können ihn auf andere Geräte kopieren). Ein Schlüssel der Sieben Schlüssel muss auf einem Gerät oder einem Hardware-Schlüssel bleiben, daher wird er absichtlich abgelehnt.",
+  "errorCONTROLLER_REPLACEMENT_OBJECTED": "Dieser Ersatz wurde abgebrochen: Die Person auf dem Sitz hat mit ihrem eigenen Schlüssel widersprochen.",
+  "errorNOTICE_PERIOD_NOT_STARTED": "Die 7-Tage-Frist hat noch nicht begonnen: Zuerst müssen der Guardian und der neue Schlüssel unterschreiben.",
+  "errorNOTICE_PERIOD_NOT_ELAPSED": "Die 7-Tage-Frist ist noch nicht vorbei. Der Ersatz kann erst danach aktiviert werden.",
+  "errorNOTICE_PERIOD_ENDED": "Die 7-Tage-Frist ist vorbei, ein Widerspruch ist nicht mehr möglich."
  },
  "fr": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -5517,7 +5545,14 @@
   "govReplacementObjected": "La personne titulaire s'est opposée avec sa propre clé. Ce remplacement est annulé définitivement ; personne ne peut l'activer.",
   "govObjectWithOldKey": "S'opposer avec l'ancienne clé",
   "govObjectHint": "Seule la personne qui occupe ce siège aujourd'hui peut le faire, avec la clé suspendue par le Gardien. C'est la seule chose que cette clé peut encore signer. Cela annule ce remplacement définitivement.",
-  "govObjectionSubmit": "Envoyer l'opposition"
+  "govObjectionSubmit": "Envoyer l'opposition",
+  "errorUSER_VERIFICATION_REQUIRED": "La clé n'a demandé ni votre code PIN ni votre empreinte. Une clé des Sept Clés ne compte qu'avec son propre code PIN ou sa biométrie.",
+  "errorUSER_PRESENCE_REQUIRED": "La clé n'a pas été touchée ni confirmée en personne. Réessayez et confirmez sur la clé ou l'appareil.",
+  "errorSYNCED_CREDENTIAL_NOT_ALLOWED": "C'est une clé d'accès synchronisée (iCloud, Google ou un gestionnaire de mots de passe peuvent la copier sur d'autres appareils). Une clé des Sept Clés doit rester sur un seul appareil ou une clé physique : elle est donc refusée volontairement.",
+  "errorCONTROLLER_REPLACEMENT_OBJECTED": "Ce remplacement a été annulé : la personne titulaire du siège s'y est opposée avec sa propre clé.",
+  "errorNOTICE_PERIOD_NOT_STARTED": "Le préavis de 7 jours n'a pas encore commencé : le Gardien et la nouvelle clé doivent d'abord signer.",
+  "errorNOTICE_PERIOD_NOT_ELAPSED": "Le préavis de 7 jours n'est pas terminé. Le remplacement ne peut être activé qu'ensuite.",
+  "errorNOTICE_PERIOD_ENDED": "Le préavis de 7 jours est terminé : il est trop tard pour s'opposer."
  },
  "it": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -6621,7 +6656,14 @@
   "govReplacementObjected": "Chi occupava il seggio si è opposto con la propria chiave. Questa sostituzione è annullata per sempre; nessuno può attivarla.",
   "govObjectWithOldKey": "Opporsi con la vecchia chiave",
   "govObjectHint": "Può farlo solo chi occupa oggi questo seggio, con la chiave che il Guardiano ha sospeso. È l'unica cosa che quella chiave può ancora firmare. Annulla questa sostituzione per sempre.",
-  "govObjectionSubmit": "Inviare l'opposizione"
+  "govObjectionSubmit": "Inviare l'opposizione",
+  "errorUSER_VERIFICATION_REQUIRED": "La chiave non ha chiesto il tuo PIN né la tua impronta. Una chiave delle Sette Chiavi conta solo se usata con il suo PIN o la biometria.",
+  "errorUSER_PRESENCE_REQUIRED": "La chiave non è stata toccata né confermata di persona. Riprova e conferma sulla chiave o sul dispositivo.",
+  "errorSYNCED_CREDENTIAL_NOT_ALLOWED": "È una passkey sincronizzata (iCloud, Google o un gestore di password possono copiarla su altri dispositivi). Una chiave delle Sette Chiavi deve restare su un solo dispositivo o su una chiave fisica, quindi viene rifiutata di proposito.",
+  "errorCONTROLLER_REPLACEMENT_OBJECTED": "Questa sostituzione è stata annullata: chi occupava il seggio si è opposto con la propria chiave.",
+  "errorNOTICE_PERIOD_NOT_STARTED": "Il preavviso di 7 giorni non è ancora iniziato: prima devono firmare il Guardiano e la nuova chiave.",
+  "errorNOTICE_PERIOD_NOT_ELAPSED": "Il preavviso di 7 giorni non è ancora finito. La sostituzione si può attivare solo dopo.",
+  "errorNOTICE_PERIOD_ENDED": "Il preavviso di 7 giorni è finito: è troppo tardi per opporsi."
  },
  "pt": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -7725,7 +7767,14 @@
   "govReplacementObjected": "Quem tinha o assento opôs-se com a sua própria chave. Esta substituição fica cancelada para sempre; ninguém a pode ativar.",
   "govObjectWithOldKey": "Opor-se com a chave antiga",
   "govObjectHint": "Só o pode fazer quem tem hoje este assento, com a chave que o Guardião suspendeu. É a única coisa que essa chave ainda pode assinar. Cancela esta substituição para sempre.",
-  "govObjectionSubmit": "Enviar a oposição"
+  "govObjectionSubmit": "Enviar a oposição",
+  "errorUSER_VERIFICATION_REQUIRED": "A chave não pediu o teu PIN nem a tua impressão digital. Uma chave das Sete Chaves só conta se for usada com o seu próprio PIN ou biometria.",
+  "errorUSER_PRESENCE_REQUIRED": "A chave não foi tocada nem confirmada em pessoa. Tenta de novo e confirma na chave ou no dispositivo.",
+  "errorSYNCED_CREDENTIAL_NOT_ALLOWED": "É uma chave de acesso sincronizada (o iCloud, a Google ou um gestor de palavras-passe podem copiá-la para outros dispositivos). Uma chave das Sete Chaves tem de ficar num só dispositivo ou numa chave física, por isso é recusada de propósito.",
+  "errorCONTROLLER_REPLACEMENT_OBJECTED": "Esta substituição foi cancelada: quem tinha o assento opôs-se com a sua própria chave.",
+  "errorNOTICE_PERIOD_NOT_STARTED": "O aviso de 7 dias ainda não começou: primeiro têm de assinar o Guardião e a chave nova.",
+  "errorNOTICE_PERIOD_NOT_ELAPSED": "O aviso de 7 dias ainda não terminou. A substituição só pode ser ativada depois.",
+  "errorNOTICE_PERIOD_ENDED": "O aviso de 7 dias já terminou, por isso é tarde para se opor."
  },
  "jp": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -8829,7 +8878,14 @@
   "govReplacementObjected": "現在の保持者が自分の鍵で異議を出しました。この交代は永久に取り消され、誰も有効にできません。",
   "govObjectWithOldKey": "古い鍵で異議を出す",
   "govObjectHint": "今日この席を持っている人だけが、ガーディアンが停止した鍵で行えます。その鍵がまだ署名できる唯一のものです。この交代を永久に取り消します。",
-  "govObjectionSubmit": "異議を送信"
+  "govObjectionSubmit": "異議を送信",
+  "errorUSER_VERIFICATION_REQUIRED": "鍵がPINや指紋を求めませんでした。七つの鍵の資格情報は、それ自身のPINまたは生体認証を使った場合にのみ有効です。",
+  "errorUSER_PRESENCE_REQUIRED": "鍵が本人によってタッチまたは確認されませんでした。もう一度、鍵またはデバイスで確認してください。",
+  "errorSYNCED_CREDENTIAL_NOT_ALLOWED": "これは同期されたパスキーです（iCloud、Google、パスワードマネージャーが他のデバイスにコピーできます）。七つの鍵の資格情報は1台のデバイスまたは1本のハードウェアキーに留まる必要があるため、意図的に拒否されます。",
+  "errorCONTROLLER_REPLACEMENT_OBJECTED": "この交代は取り消されました。席の保持者が自分の鍵で異議を出しました。",
+  "errorNOTICE_PERIOD_NOT_STARTED": "7日間の予告はまだ始まっていません。まずガーディアンと新しい鍵が署名する必要があります。",
+  "errorNOTICE_PERIOD_NOT_ELAPSED": "7日間の予告期間はまだ終わっていません。終了後にのみ交代を有効にできます。",
+  "errorNOTICE_PERIOD_ENDED": "7日間の予告期間が終了したため、異議を出すには遅すぎます。"
  },
  "eu": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -9933,7 +9989,14 @@
   "govReplacementObjected": "Eserlekua zuenak bere giltzarekin objekzioa egin zuen. Ordezkapen hau betiko geratzen da bertan behera; inork ezin du aktibatu.",
   "govObjectWithOldKey": "Giltza zaharrarekin objekzioa egin",
   "govObjectHint": "Gaur eserleku hau duenak bakarrik egin dezake, Zaindariak eten zuen giltzarekin. Giltza horrek oraindik sina dezakeen gauza bakarra da. Ordezkapen hau betiko bertan behera uzten du.",
-  "govObjectionSubmit": "Objekzioa bidali"
+  "govObjectionSubmit": "Objekzioa bidali",
+  "errorUSER_VERIFICATION_REQUIRED": "Giltzak ez dizu PINa edo hatz-marka eskatu. Zazpi Giltzen giltza bat bere PINarekin edo biometriarekin erabiltzen denean bakarrik balio du.",
+  "errorUSER_PRESENCE_REQUIRED": "Giltza ez da pertsonalki ukitu edo berretsi. Saiatu berriro eta berretsi giltzan edo gailuan.",
+  "errorSYNCED_CREDENTIAL_NOT_ALLOWED": "Sinkronizatutako sarbide-gako bat da (iCloud-ek, Google-k edo pasahitz-kudeatzaile batek beste gailu batzuetara kopia dezakete). Zazpi Giltzen giltza batek gailu bakarrean edo giltza fisiko batean egon behar du; horregatik nahita baztertzen da.",
+  "errorCONTROLLER_REPLACEMENT_OBJECTED": "Ordezkapen hau bertan behera geratu da: eserlekua zuenak bere giltzarekin objekzioa egin zuen.",
+  "errorNOTICE_PERIOD_NOT_STARTED": "7 eguneko abisua ez da oraindik hasi: lehenik Zaindariak eta giltza berriak sinatu behar dute.",
+  "errorNOTICE_PERIOD_NOT_ELAPSED": "7 eguneko abisua ez da oraindik amaitu. Ordezkapena amaitu ondoren bakarrik aktiba daiteke.",
+  "errorNOTICE_PERIOD_ENDED": "7 eguneko abisua amaitu da; beranduegi da objekzioa egiteko."
  },
  "gl": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -11037,7 +11100,14 @@
   "govReplacementObjected": "Quen tiña o asento obxectou coa súa propia chave. Esta substitución queda cancelada para sempre; ninguén pode activala.",
   "govObjectWithOldKey": "Obxectar coa chave antiga",
   "govObjectHint": "Só pode facelo quen ten hoxe este asento, coa chave que o Gardián suspendeu. É o único que esa chave aínda pode asinar. Cancela esta substitución para sempre.",
-  "govObjectionSubmit": "Enviar a obxección"
+  "govObjectionSubmit": "Enviar a obxección",
+  "errorUSER_VERIFICATION_REQUIRED": "A chave non pediu o teu PIN nin a túa pegada. Unha chave das Sete Chaves só conta se se usa co seu propio PIN ou pegada.",
+  "errorUSER_PRESENCE_REQUIRED": "Non se tocou nin se confirmou a chave en persoa. Téntao de novo e confirma na chave ou no dispositivo.",
+  "errorSYNCED_CREDENTIAL_NOT_ALLOWED": "É unha chave de acceso sincronizada (iCloud, Google ou un xestor de contrasinais poden copiala a outros dispositivos). Unha chave das Sete Chaves debe quedar nun só dispositivo ou nunha chave física, así que se rexeita a propósito.",
+  "errorCONTROLLER_REPLACEMENT_OBJECTED": "Esta substitución cancelouse: quen tiña o asento obxectou coa súa propia chave.",
+  "errorNOTICE_PERIOD_NOT_STARTED": "O aviso de 7 días aínda non comezou: primeiro deben asinar o Gardián e a chave nova.",
+  "errorNOTICE_PERIOD_NOT_ELAPSED": "O aviso de 7 días aínda non rematou. A substitución só se pode activar cando remate.",
+  "errorNOTICE_PERIOD_ENDED": "O aviso de 7 días xa rematou, así que é tarde para obxectar."
  },
  "pt-BR": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -12141,7 +12211,14 @@
   "govReplacementObjected": "Quem tinha o assento se opôs com a própria chave. Esta substituição fica cancelada para sempre; ninguém pode ativá-la.",
   "govObjectWithOldKey": "Objetar com a chave antiga",
   "govObjectHint": "Só quem tem este assento hoje pode fazer isso, com a chave que o Guardião suspendeu. É a única coisa que essa chave ainda pode assinar. Cancela esta substituição para sempre.",
-  "govObjectionSubmit": "Enviar a objeção"
+  "govObjectionSubmit": "Enviar a objeção",
+  "errorUSER_VERIFICATION_REQUIRED": "A chave não pediu seu PIN nem sua digital. Uma chave das Sete Chaves só conta se for usada com o próprio PIN ou biometria.",
+  "errorUSER_PRESENCE_REQUIRED": "A chave não foi tocada nem confirmada pessoalmente. Tente de novo e confirme na chave ou no dispositivo.",
+  "errorSYNCED_CREDENTIAL_NOT_ALLOWED": "É uma chave de acesso sincronizada (iCloud, Google ou um gerenciador de senhas podem copiá-la para outros dispositivos). Uma chave das Sete Chaves precisa ficar em um só dispositivo ou em uma chave física, por isso é recusada de propósito.",
+  "errorCONTROLLER_REPLACEMENT_OBJECTED": "Esta substituição foi cancelada: quem tinha o assento se opôs com a própria chave.",
+  "errorNOTICE_PERIOD_NOT_STARTED": "O aviso de 7 dias ainda não começou: primeiro precisam assinar o Guardião e a chave nova.",
+  "errorNOTICE_PERIOD_NOT_ELAPSED": "O aviso de 7 dias ainda não terminou. A substituição só pode ser ativada depois.",
+  "errorNOTICE_PERIOD_ENDED": "O aviso de 7 dias já terminou, então é tarde para se opor."
  },
  "zh": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -13245,6 +13322,13 @@
   "govReplacementObjected": "现任持有人已用自己的密钥提出异议。此替换被永久取消，任何人都无法激活。",
   "govObjectWithOldKey": "用旧密钥提出异议",
   "govObjectHint": "只有今天持有此席位的人才能这样做，使用被守护者暂停的密钥。这是该密钥仍能签署的唯一内容。它会永久取消此替换。",
-  "govObjectionSubmit": "发送异议"
+  "govObjectionSubmit": "发送异议",
+  "errorUSER_VERIFICATION_REQUIRED": "该密钥没有要求您的PIN或指纹。七把钥匙的凭据只有在使用其自身的PIN或生物识别时才有效。",
+  "errorUSER_PRESENCE_REQUIRED": "密钥未被本人触碰或确认。请重试，并在密钥或设备上确认。",
+  "errorSYNCED_CREDENTIAL_NOT_ALLOWED": "这是一个已同步的通行密钥（iCloud、Google 或密码管理器可以把它复制到其他设备）。七把钥匙的凭据必须只保存在一台设备或一把硬件密钥上，因此被有意拒绝。",
+  "errorCONTROLLER_REPLACEMENT_OBJECTED": "此替换已取消：席位持有人已用自己的密钥提出异议。",
+  "errorNOTICE_PERIOD_NOT_STARTED": "7天通知期尚未开始：守护者和新密钥必须先签名。",
+  "errorNOTICE_PERIOD_NOT_ELAPSED": "7天通知期尚未结束。只有结束后才能激活替换。",
+  "errorNOTICE_PERIOD_ENDED": "7天通知期已结束，提出异议为时已晚。"
  }
 }

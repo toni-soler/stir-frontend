@@ -98,12 +98,16 @@ const COSE_ALGORITHMS = [-7, -257, -8];
 /** Runs a real navigator.credentials.create() ceremony and returns the wire payload STIR's
  * POST .../webauthn/register/finish endpoint expects. `options` is exactly what the backend's
  * begin-registration call returned (challenge/rpId/rpName/userHandle/userName).
- * `requireUserVerification` defaults to true - a constitutional credential is high-stakes enough
- * that asking the authenticator to require its own PIN/biometric factor whenever available is the
- * right default, not merely a convenience toggle; pass false only if a specific authenticator
- * genuinely has no UV factor and the operator has weighed that tradeoff themselves. */
-export async function registerCredential(options, { requireUserVerification = true } = {}) {
-  const userVerification = requireUserVerification ? 'required' : 'preferred';
+ *
+ * Custody policy for seats and the Guardian (WEBAUTHN_HARDWARE_CUSTODY.md), enforced again by the
+ * backend on every registration and assertion: user verification (PIN/biometric) is always
+ * required - there is no opt-out - and the credential must be device-bound. A synced passkey
+ * (Backup Eligible/Backup State flags) is refused with SYNCED_CREDENTIAL_NOT_ALLOWED. residentKey is
+ * "discouraged" (no discoverable passkey is needed) and no authenticatorAttachment is set, so both
+ * hardware security keys and a device's own built-in authenticator (Windows Hello/TPM, Touch ID/
+ * Secure Enclave, Android device-bound) remain possible. */
+export const CUSTODY_AUTHENTICATOR_SELECTION = Object.freeze({ residentKey: 'discouraged', userVerification: 'required' });
+export async function registerCredential(options) {
   const publicKey = {
     challenge: decodeBase64url(options.challenge),
     rp: { id: options.rpId, name: options.rpName },
@@ -113,7 +117,7 @@ export async function registerCredential(options, { requireUserVerification = tr
     // attestation trust chain (no clear security benefit was shown for requiring it here), so
     // asking the authenticator for anything stronger would only leak authenticator identity for a
     // check STIR never performs.
-    authenticatorSelection: { userVerification },
+    authenticatorSelection: { ...CUSTODY_AUTHENTICATOR_SELECTION },
     attestation: 'none',
     timeout: 120000,
   };
@@ -123,7 +127,7 @@ export async function registerCredential(options, { requireUserVerification = tr
     webauthnCredentialId: base64url(credential.rawId),
     attestationObject: base64url(response.attestationObject),
     clientDataJson: base64url(response.clientDataJSON),
-    userVerificationRequired: requireUserVerification,
+    userVerificationRequired: true,
   };
 }
 
@@ -139,7 +143,7 @@ export async function signAssertion({ challenge, rpId, webauthnCredentialId, alg
     challenge: decodeBase64url(challenge),
     rpId,
     allowCredentials: [{ type: 'public-key', id: decodeBase64url(webauthnCredentialId) }],
-    userVerification: 'preferred',
+    userVerification: 'required',
     timeout: 120000,
   };
   const assertion = await navigator.credentials.get({ publicKey });
