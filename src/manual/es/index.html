@@ -12,7 +12,7 @@
 <header>
   <h1>Manual de usuario de STIR</h1>
   <p>Sistema Transparente de Intercambio de Recursos: publicar, negociar, acordar, intercambiar y cumplir dentro de tu comunidad.</p>
-  <p>Revisión funcional: 18 de noviembre de 2026 · Cubre hasta los casos sobre acuerdos · Guía en español · <a href="../en/">English version</a></p>
+  <p>Revisión funcional: 7 de diciembre de 2026 · Cubre hasta los casos sobre acuerdos · Guía en español · <a href="../en/">English version</a></p>
   <div class="toolbar">
     <button type="button" data-action="print">Imprimir / guardar como PDF</button>
     <a href="#primeros-pasos">Empezar a trabajar</a>
@@ -40,6 +40,7 @@
     <li><a href="#perfil">Tu perfil, tu historia y tus consentimientos</a></li>
     <li><a href="#referencias">Referencias comunitarias</a></li>
     <li><a href="#gobernanza">Gobernanza de la comunidad</a></li>
+    <li><a href="#siete-llaves">Las Siete Llaves y el Guardián</a></li>
     <li><a href="#moderacion">Reportar y moderar</a></li>
     <li><a href="#administracion">Administrar la comunidad</a></li>
     <li><a href="#incidencias">Resolver incidencias</a></li>
@@ -246,7 +247,7 @@
   </ol>
   <figure><img src="../img/es/stir-economic.jpg" alt="La página de activación económica con saldo, límite de crédito y capacidad disponible"><figcaption>Saldo, límite de crédito y capacidad disponible, cada uno con su significado.</figcaption></figure>
   <p>El límite de crédito indica hasta dónde puede bajar tu saldo. Lo decide la comunidad, con autor, motivo y fecha de revisión; junto a él verás qué política lo fijó y, con <span class="ui">¿Quién decide mi límite de crédito?</span>, toda su historia (ver <a href="#limite-credito">«El límite de crédito»</a> en el capítulo 17). Mientras la comunidad no lo haya decidido, verás «valor por defecto de la plataforma». La capacidad disponible es tu saldo menos ese límite. <strong>El crédito no es precio</strong>: si un intercambio se rechaza porque superaría tu límite, eso no dice nada sobre si el precio era correcto.</p>
-  <p class="muted">Si ves «Este marketplace todavía no está conectado a una comunidad económica», la administración de tu comunidad tiene que configurarla primero (ver <a href="#administracion">capítulo 19</a>).</p>
+  <p class="muted">Si ves «Este marketplace todavía no está conectado a una comunidad económica», la administración de tu comunidad tiene que configurarla primero (ver <a href="#administracion">capítulo 20</a>).</p>
   <h3>Dispositivos autorizados</h3>
   <p>Tu clave de firma está en el navegador donde activaste los intercambios. En <span class="ui">Dispositivos autorizados</span> ves los dispositivos con los que puedes firmar.</p>
   <ul>
@@ -427,7 +428,7 @@
   <p>La pestaña <span class="ui">Gobernanza</span> reúne dos niveles distintos:</p>
   <ul>
     <li><strong>Gobernanza ordinaria</strong>: si la comunidad la activa, publicar una referencia o cambiar su política exige una votación aprobada. Hay un <span class="ui">Censo electoral</span> propio de la comunidad y una <span class="ui">Política de votación</span> (quórum, aprobación, ventana y abstenciones). Quien está en el censo puede <span class="ui">Votar a favor</span>, <span class="ui">Votar en contra</span> o <span class="ui">Abstenerse</span>. Al cerrar, una propuesta aprobada se ejecuta con <span class="ui">Ejecutar la decisión aprobada</span>. Para activarla, primero añade al menos una persona al <span class="ui">Censo electoral</span>; hasta entonces el interruptor no se puede marcar.</li>
-    <li><strong>Las Siete Llaves</strong>: protegen las reglas del juego (los límites que la gobernanza ordinaria no puede cruzar). Exigen las firmas de los siete asientos constitucionales, cada una desde el dispositivo de su titular. El Guardián puede suspender una credencial en una emergencia, pero nunca gobierna ni vota.</li>
+    <li><strong>Las Siete Llaves</strong>: protegen las reglas del juego (los límites que la gobernanza ordinaria no puede cruzar). Exigen las firmas de los siete asientos constitucionales, cada una desde el dispositivo de su titular. El Guardián puede suspender una credencial en una emergencia, pero nunca gobierna ni vota. El <a href="#siete-llaves">capítulo 18</a> lo explica en palabras sencillas.</li>
   </ul>
   <p>Ser administrador de la plataforma, Guardián o titular de un asiento no da voto ordinario por sí solo: sólo estar en el censo.</p>
 
@@ -453,6 +454,7 @@
     <tr><th>Acción</th><th>Qué cambia</th><th>Firmas</th></tr>
     <tr><td><span class="ui">Enmendar la constitución</span></td><td>Las reglas de las referencias (<span class="ui">Observaciones mínimas</span>, <span class="ui">Participantes mínimos</span>, <span class="ui">Requiere verificaciones de independencia</span>, <span class="ui">Requiere verificaciones de concentración</span>) y los <span class="ui">Márgenes del límite de crédito</span>.</td><td>7 de 7</td></tr>
     <tr><td><span class="ui">Rotar una credencial</span></td><td>Sustituye la llave perdida o comprometida de un asiento suspendido.</td><td>6 de 7</td></tr>
+    <tr><td><span class="ui">Reemplazar un controlador</span></td><td>Da un asiento suspendido a otra persona cuando quien lo tenía se ha ido. Tiene 7 días de aviso público y la persona que se va puede objetar. Lo explica el <a href="#si-alguien-se-va">capítulo 18</a>.</td><td>6 de 7 + Guardián + 7 días</td></tr>
     <tr><td><span class="ui">Eliminar al guardián</span></td><td>Retira al Guardián.</td><td>5 de 7</td></tr>
     <tr><td><span class="ui">Nombrar un guardián</span></td><td>Nombra un Guardián nuevo, después de retirar al anterior.</td><td>7 de 7</td></tr>
   </table></div>
@@ -479,14 +481,101 @@
   </ul>
 </section>
 
+<section id="siete-llaves">
+  <h2>18. Las Siete Llaves y el Guardián, en palabras sencillas</h2>
+  <p>Este capítulo es para cualquier persona, sepa o no de informática. Explica qué son las Siete Llaves, qué se espera de quien custodia una y qué pasa cuando alguien pierde su llave o se va.</p>
+
+  <h3 id="que-son-las-llaves">Qué son y qué representan</h3>
+  <p>Toda comunidad tiene unas reglas de base: su <strong>constitución</strong>. Por ejemplo, cuántos acuerdos hacen falta para publicar una referencia, o hasta dónde puede bajar de cero una cuenta como máximo.</p>
+  <p>Siete personas de la comunidad custodian una llave cada una. Cada llave es un <strong>asiento</strong>. Juntas, las siete protegen esas reglas de base: nadie puede cambiarlas sin que las siete firmen.</p>
+  <p>Custodiar una llave es un <strong>compromiso</strong>, no un privilegio. Es la promesa de proteger la constitución de la comunidad. No da poder sobre el dinero ni sobre los precios:</p>
+  <ul>
+    <li>Las Siete Llaves <strong>no mueven saldos</strong>. Nadie, ni siquiera con las siete firmas, puede cambiar el saldo de una cuenta.</li>
+    <li>No fijan precios ni deciden intercambios. Eso lo deciden las personas que intercambian, y la comunidad en su día a día.</li>
+    <li>No dan voto en la gobernanza ordinaria. Tener un asiento no te pone en el censo.</li>
+  </ul>
+  <p>El <strong>Guardián</strong> es una octava persona con una llave aparte. No vota y no gobierna nada. Su única tarea es de emergencia: si una llave se pierde o alguien la roba, el Guardián puede <strong>suspenderla</strong> para que nadie la use. Después, firma también la sustitución de esa llave, pero sólo cuando los otros seis asientos ya la han firmado. El Guardián nunca puede elegir él solo quién ocupa un asiento.</p>
+
+  <h3 id="cuantas-firmas">Qué significan «7 de 7», «6 de 7» y «5 de 7»</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Cuántas firmas</th><th>Para qué</th><th>Un ejemplo</th></tr>
+    <tr><td><strong>7 de 7</strong> (todas)</td><td>Cambiar la constitución o nombrar un Guardián nuevo.</td><td>La comunidad quiere exigir más acuerdos antes de publicar una referencia. Las siete personas leen la propuesta y la firman.</td></tr>
+    <tr><td><strong>6 de 7</strong> (todas menos la afectada) <strong>+ el Guardián</strong></td><td>Dar una llave nueva a un asiento suspendido: a la misma persona (<span class="ui">Rotar una credencial</span>) o a otra persona (<span class="ui">Reemplazar un controlador</span>).</td><td>Marta perdió su móvil con la llave. Los otros seis y el Guardián firman para darle una llave nueva.</td></tr>
+    <tr><td><strong>5 de 7</strong></td><td>Retirar al Guardián, sin necesitar su firma.</td><td>El Guardián suspende llaves sin motivo. Cinco asientos firman y deja de ser Guardián.</td></tr>
+  </table></div>
+  <p>Cada asiento cuenta una sola vez. Una llave suspendida no cuenta para nada, salvo para una cosa: objetar a su propio reemplazo (lo verás más abajo).</p>
+
+  <h3 id="unanimidad">La unanimidad: si falta una persona</h3>
+  <p>Los cambios de la constitución necesitan las siete firmas. Si una sola persona no está, o su llave está suspendida, la constitución queda <strong>congelada</strong>: nadie la puede cambiar hasta que vuelvan a estar las siete.</p>
+  <p>Eso es lo único que se congela. El mercado sigue funcionando: se publica, se negocia, se acuerda, se intercambia y la gobernanza ordinaria sigue decidiendo dentro de las reglas que ya hay. Es más lento cambiar las reglas, a cambio de que nadie pueda cambiarlas por su cuenta.</p>
+  <p>No existe un atajo de «6 de 7» para cambiar la constitución, ni una llave maestra, ni un administrador que pueda saltarse las firmas.</p>
+
+  <h3 id="que-hace-un-custodio">Lo que debe hacer cada custodio</h3>
+  <ul>
+    <li><strong>Guarda tu llave en un lugar seguro.</strong> Lo mejor es una llave de seguridad física con PIN o huella, como una YubiKey u otra llave FIDO2 parecida. También vale el autenticador seguro que viene dentro de un dispositivo tuyo (Windows Hello, Touch ID o el de un móvil Android), siempre que pida tu PIN, tu huella o tu cara. En la pantalla se registra con <span class="ui">Registrar credencial de hardware</span>. Si no tienes ninguna de las dos, la llave puede vivir en este dispositivo (<span class="ui">Firmar con la clave de este dispositivo</span>): entonces cuida ese dispositivo como cuidarías unas llaves de casa.</li>
+    <li><strong>No la compartas nunca.</strong> Ni con otro custodio, ni con el Guardián, ni con quien administra la plataforma. Nadie de STIR te la pedirá jamás.</li>
+    <li><strong>Firma sólo lo que has leído.</strong> Antes de firmar, abre la propuesta en <span class="ui">Firmas</span> y lee qué cambia. Si no lo entiendes, pregunta antes. Tu firma vale para esa propuesta exacta y para nada más.</li>
+    <li><strong>Avisa enseguida</strong> si pierdes la llave o crees que alguien la ha usado. Cuanto antes la suspenda el Guardián, mejor.</li>
+    <li><strong>Avisa si te vas</strong> de la comunidad. Así se puede preparar con calma tu reemplazo.</li>
+  </ul>
+
+  <h3 id="llave-con-pin">Por qué tu llave tiene que pedir PIN o huella, y quedarse en un solo sitio</h3>
+  <ul>
+    <li><strong>Siempre PIN, huella o cara.</strong> Cada vez que firmas, la llave te pide tu PIN o tu huella. Si alguien te roba la llave física, no le sirve de nada sin ese PIN. STIR rechaza cualquier firma hecha sin él.</li>
+    <li><strong>Nada de llaves sincronizadas.</strong> Las «llaves de acceso» (passkeys) que se guardan en iCloud, en Google o en un gestor de contraseñas se copian solas a tus otros dispositivos, y a veces a los de otra persona. Una llave de las Siete Llaves tiene que estar en un solo sitio, para que sepamos que sólo la tienes tú. Por eso STIR las rechaza a propósito, al registrarlas y también después si un día se empiezan a sincronizar.</li>
+    <li>Si la pantalla dice que la llave está sincronizada o que no pidió tu PIN, usa una llave física o el autenticador propio de tu dispositivo con el PIN activado.</li>
+  </ul>
+
+  <h3 id="perder-la-llave">Si alguien pierde su llave</h3>
+  <ol class="steps">
+    <li>El Guardián suspende esa llave con <span class="ui">Suspender un asiento de emergencia</span>. Desde ese momento no sirve para firmar nada. La constitución queda congelada.</li>
+    <li>Alguien con permiso abre <span class="ui">Proponer un cambio</span> y elige <span class="ui">Rotar una credencial</span>. La misma persona sigue en el asiento; sólo cambia la llave. La llave nueva se crea en ese momento.</li>
+    <li>Los otros seis asientos leen la propuesta y la firman. El Guardián firma también y la llave nueva demuestra que existe. Se pulsa <span class="ui">Activar</span>.</li>
+    <li>La llave vieja queda anulada para siempre, la nueva entra en vigor y la constitución se descongela.</li>
+  </ol>
+  <p>Sólo puede haber una llave suspendida a la vez. Si se pierden dos llaves al mismo tiempo, no hay forma de recuperarlas desde STIR: es una decisión deliberada para que nadie pueda aprovechar el desorden.</p>
+
+  <h3 id="si-alguien-se-va">Si alguien se va para siempre: el reemplazo</h3>
+  <p>A veces quien custodia un asiento deja la comunidad, o no se le puede localizar. Entonces otra persona puede ocupar su asiento. Como esto cambia quién protege la constitución, tiene más garantías que una rotación:</p>
+  <ol class="steps">
+    <li><strong>Suspensión.</strong> El Guardián suspende la llave de ese asiento, como en el apartado anterior.</li>
+    <li><strong>Propuesta.</strong> En <span class="ui">Proponer un cambio</span> se elige <span class="ui">Reemplazar un controlador</span>. Se indica el asiento, el motivo y al menos una referencia de evidencia (por ejemplo, el acta de la asamblea). La llave de la persona nueva se crea en ese momento. El <span class="ui">Identificador del nuevo titular</span> se genera solo: anótalo en el acta junto al nombre de esa persona. La propuesta dice también quién deja el asiento y que habrá 7 días de aviso.</li>
+    <li><strong>Seis firmas.</strong> Los otros seis asientos leen la propuesta y la firman. Son ellos quienes dan fe de que el cambio es legítimo.</li>
+    <li><strong>Inicio del aviso.</strong> El Guardián firma la misma propuesta y la llave nueva demuestra que existe. Se pulsa <span class="ui">Iniciar el aviso de 7 días</span>. Todavía no se ha reemplazado a nadie.</li>
+    <li><strong>Siete días de aviso público.</strong> La propuesta aparece <span class="ui">En periodo de aviso</span>, con <span class="ui">El aviso termina</span> y el <span class="ui">Tiempo para objetar</span>. Cualquiera de la comunidad la puede ver.</li>
+    <li><strong>Derecho a objetar.</strong> Si la persona que tenía el asiento sigue ahí y no está de acuerdo, abre <span class="ui">Objetar con la llave antigua</span>, firma con la llave que le suspendieron y pulsa <span class="ui">Enviar la objeción</span>. La propuesta pasa a <span class="ui">Cancelada por objeción</span> para siempre: nadie la puede activar. Es lo único que esa llave suspendida puede firmar.</li>
+    <li><strong>Activación.</strong> Si nadie objeta en los 7 días, alguien con permiso (o el Guardián) pulsa <span class="ui">Activar</span>. STIR vuelve a comprobarlo todo, anula la llave antigua, da el asiento a la persona nueva, lo anota para siempre en el registro de auditoría y, si ya están los siete asientos, descongela la constitución.</li>
+  </ol>
+  <div class="example"><strong>Ejemplo.</strong> Joan custodiaba el asiento 4 y se mudó a otro país sin dejar contacto. El Guardián suspende su llave. La asamblea acuerda que Lucía ocupe el asiento. Los otros seis firman, el Guardián inicia el aviso y la comunidad lo ve durante una semana. Joan no aparece, así que el octavo día se activa y Lucía ya custodia el asiento 4. Si Joan hubiera aparecido y no estuviera de acuerdo, le habría bastado su llave antigua para cancelarlo.</div>
+  <div class="attention">STIR no comprueba la identidad de las personas en el mundo real. Quien da fe de que la persona nueva es quien dice ser, y de que el cambio es legítimo, son las seis firmas de los otros asientos. Por eso conviene que cada custodio firme sólo cuando lo ha comprobado por sí mismo.</div>
+  <p>Mientras un reemplazo está en su periodo de aviso no se puede proponer otro. Si el Guardián cambia durante esos días, el reemplazo ya no se puede activar y hay que empezar de nuevo.</p>
+
+  <h3 id="antes-de-la-ceremonia">Antes de la ceremonia de llaves: lista de comprobación</h3>
+  <p>La ceremonia es el momento en que las siete personas y el Guardián crean sus llaves y firman juntas por primera vez. Antes de empezar:</p>
+  <ul>
+    <li>Las siete personas y el Guardián son personas distintas, y cada una sabe qué asiento ocupa.</li>
+    <li>Cada persona tiene su propia llave de seguridad (por ejemplo una YubiKey) o su propio dispositivo. Ninguna usa el dispositivo de otra.</li>
+    <li>Las llaves físicas se compran sólo al fabricante o a un distribuidor autorizado, y se comprueba que el precinto esté intacto.</li>
+    <li>Cada persona pone su propio PIN en su llave. Nadie más lo conoce.</li>
+    <li>Cada persona registra su llave ella misma durante la ceremonia. Nadie lo hace por ella.</li>
+    <li>Nadie usa una llave de acceso sincronizada (iCloud, Google o un gestor de contraseñas): STIR la rechazaría.</li>
+    <li>Cada persona ha leído este capítulo y sabe que su llave no da poder sobre el dinero ni los precios.</li>
+    <li>Todas saben que nunca deben compartir su llave y que sólo deben firmar lo que han leído.</li>
+    <li>Todas saben a quién avisar si pierden la llave, y que el Guardián la suspenderá.</li>
+    <li>Hay un acta o registro de la asamblea que eligió a las siete personas y al Guardián.</li>
+    <li>Si la ceremonia se hace con todas las llaves en un mismo dispositivo, es sólo una prueba: no son siete custodios independientes. La pantalla lo avisa.</li>
+  </ul>
+  <a class="top" href="#como-usar">Volver al principio</a>
+</section>
+
 <section id="moderacion">
-  <h2>18. Reportar y moderar</h2>
+  <h2>19. Reportar y moderar</h2>
   <p>Si una publicación o un perfil incumple las normas de tu comunidad, pulsa <span class="ui">Reportar</span>, indica el <span class="ui">Motivo</span> y pulsa <span class="ui">Enviar reporte</span>.</p>
   <p>Quien modera ve los reportes en <span class="ui">Cola de moderación</span>, con enlace a lo reportado, y puede <span class="ui">Ocultar publicación</span> o <span class="ui">Descartar</span> el reporte. Una publicación oculta muestra a su autor «Esta publicación ha sido ocultada por moderación».</p>
 </section>
 
 <section id="administracion">
-  <h2>19. Administrar la comunidad</h2>
+  <h2>20. Administrar la comunidad</h2>
   <h3>Personas y permisos</h3>
   <p>La administración da de alta a las personas desde la pantalla <span class="ui">Usuarios</span> de la plataforma. Lo que cada persona puede hacer lo deciden sus roles, y cada rol es una lista de permisos.</p>
   <p><strong>No hace falta preparar los roles de STIR a mano.</strong> Cada espacio tiene ya estos roles, que crea y mantiene la propia plataforma; en la pantalla <span class="ui">Roles</span> aparecen con origen <span class="ui">Plantilla de módulo</span>:</p>
@@ -521,13 +610,13 @@
 </section>
 
 <section id="incidencias">
-  <h2>20. Resolver incidencias</h2>
+  <h2>21. Resolver incidencias</h2>
   <div class="table-wrap"><table>
     <tr><th>Mensaje</th><th>Qué significa y qué hacer</th></tr>
     <tr><td>Inicia sesión con una cuenta real y selecciona un tenant para usar STIR.</td><td>Entra con tu cuenta y elige tu comunidad en <span class="ui">Espacio actual</span>.</td></tr>
     <tr><td>Tu sesión ha caducado.</td><td>Vuelve a iniciar sesión.</td></tr>
     <tr><td>La cuenta de administración de la plataforma no puede actuar dentro de STIR.</td><td>Esa cuenta sirve para gestionar espacios, personas y roles, no para participar. Entra con tu cuenta de miembro de la comunidad. Si eres quien administra la comunidad, pide (o créate desde <span class="ui">Usuarios</span>) una cuenta propia de administración del espacio.</td></tr>
-    <tr><td>No tienes permiso para esta operación.</td><td>Tu rol no incluye esa función. Pide a la administración que compruebe que tienes <em>Participante STIR</em> o el rol que corresponda (ver <a href="#administracion">capítulo 19</a>).</td></tr>
+    <tr><td>No tienes permiso para esta operación.</td><td>Tu rol no incluye esa función. Pide a la administración que compruebe que tienes <em>Participante STIR</em> o el rol que corresponda (ver <a href="#administracion">capítulo 20</a>).</td></tr>
     <tr><td>Esto ha cambiado o ya no aplica. Recarga e inténtalo de nuevo.</td><td>Otra persona actuó a la vez (por ejemplo, respondió a la negociación). Recarga la página y revisa el estado nuevo.</td></tr>
     <tr><td>Configura tu perfil de mercado antes de activar los intercambios.</td><td>Completa <span class="ui">Mi perfil</span> primero.</td></tr>
     <tr><td>Este intercambio supera actualmente tu límite de crédito.</td><td>Tu saldo no lo permite ahora. No es un juicio sobre el precio; el acuerdo sigue en pie.</td></tr>
@@ -540,7 +629,7 @@
 </section>
 
 <section id="pantallas">
-  <h2>21. Índice de pantallas</h2>
+  <h2>22. Índice de pantallas</h2>
   <div class="table-wrap"><table>
     <tr><th>Pantalla</th><th>Dirección</th><th>Para qué sirve</th></tr>
     <tr><td>Resumen</td><td><code>/stir/home</code></td><td>Lo pendiente y la actividad reciente.</td></tr>

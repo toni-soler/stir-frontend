@@ -8,8 +8,11 @@ export { listingPayload, offerPayload } from './catalog-client.js';
 // exceeds your credit limit", never "HTTP 422".
 function httpError(status, data) {
   const rawMessage = data && typeof data.message === 'string' ? data.message : '';
-  // osTRIS's approval and ownership refusals arrive as a bare code (no "CODE: detail" form).
-  const match = /^([A-Z_]+): /.exec(rawMessage) || /^((?:OPERATION_APPROVAL|CONTROLLER)_[A-Z_]+)$/.exec(rawMessage);
+  // osTRIS's approval and ownership refusals arrive as a bare code (no "CODE: detail" form), and so do
+  // the Seven Keys custody/replacement refusals (WebAuthn user verification, synced passkeys, the
+  // controller-replacement notice period).
+  const match = /^([A-Z_]+): /.exec(rawMessage)
+    || /^((?:OPERATION_APPROVAL|CONTROLLER|NOTICE_PERIOD)_[A-Z_]+|USER_(?:VERIFICATION|PRESENCE)_REQUIRED|SYNCED_CREDENTIAL_NOT_ALLOWED)$/.exec(rawMessage);
   const error = new Error(match ? `stir.error${match[1]}` : `stir.http${status}`);
   error.status = status;
   error.detail = rawMessage;
@@ -357,6 +360,11 @@ export function marketGovernanceApi(sdk,tenantId) {
     signingPayload:id=>request('/proposals/'+encodeURIComponent(id)+'/signing-payload'),
     sign:(id,r)=>request('/proposals/'+encodeURIComponent(id)+'/signatures',body('POST',r)),
     activate:(id,r)=>request('/proposals/'+encodeURIComponent(id)+'/activate',body('POST',r||{})),
+    // REPLACE_CONTROLLER: the Guardian + new-key signatures start the public notice period; the
+    // replaced seat's own (suspended) key may object during it, which cancels the replacement.
+    startReplacementNotice:(id,r)=>request('/proposals/'+encodeURIComponent(id)+'/replacement-notice',body('POST',r)),
+    objectionPayload:id=>request('/proposals/'+encodeURIComponent(id)+'/objection-payload'),
+    object:(id,r)=>request('/proposals/'+encodeURIComponent(id)+'/objection',body('POST',r)),
     suspend:(community,r)=>request('/'+encodeURIComponent(community)+'/emergency-suspensions',body('POST',r)),
   };
 }

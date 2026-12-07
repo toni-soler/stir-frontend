@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { decodeBase64url, challengeFor, isWebAuthnAvailable } from '../src/webauthn-signer.js';
+import { decodeBase64url, challengeFor, isWebAuthnAvailable, registerCredential, signAssertion, CUSTODY_AUTHENTICATOR_SELECTION } from '../src/webauthn-signer.js';
+import { readFileSync } from 'node:fs';
 import { base64url } from '../src/signer.js';
 
 test('decodeBase64url round-trips through base64url for arbitrary byte lengths', () => {
@@ -38,4 +39,45 @@ test('challengeFor differs for any difference in the domain-separated message - 
 
 test('isWebAuthnAvailable reflects whether the browser API surface is present, never throws', () => {
   assert.equal(typeof isWebAuthnAvailable(), 'boolean');
+});
+
+// Seven Keys custody policy (WEBAUTHN_HARDWARE_CUSTODY.md): every registration and assertion asks for
+// user verification, no discoverable (synced) passkey is requested, and no attachment is forced, so a
+// hardware key and a device's own built-in authenticator both stay possible.
+function withFakeCredentials(fn) {
+  const calls = {};
+  const buffer = (n) => new Uint8Array(n).fill(7).buffer;
+  const saved = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { credentials: {
+    create: async (options) => { calls.create = options; return { rawId: buffer(16), response: { attestationObject: buffer(8), clientDataJSON: buffer(8) } }; },
+    get: async (options) => { calls.get = options; return { response: { signature: buffer(8), clientDataJSON: buffer(8), authenticatorData: buffer(37) } }; },
+  } } });
+  return fn(calls).finally(() => { if (saved) Object.defineProperty(globalThis, 'navigator', saved); else delete globalThis.navigator; });
+}
+
+test('registration requires user verification, discourages resident keys and does not force cross-platform', () =>
+  withFakeCredentials(async (calls) => {
+    const result = await registerCredential({ challenge: 'AAAA', rpId: 'stir.test', rpName: 'STIR', userHandle: 'AAAA', userName: 'seat-1' });
+    const selection = calls.create.publicKey.authenticatorSelection;
+    assert.deepEqual(selection, { residentKey: 'discouraged', userVerification: 'required' });
+    assert.equal(selection.authenticatorAttachment, undefined);
+    assert.deepEqual({ ...CUSTODY_AUTHENTICATOR_SELECTION }, selection);
+    assert.deepEqual(calls.create.publicKey.hints, ['security-key', 'client-device'], 'a physical key first, then this device; never a synced passkey first');
+    assert.equal(result.userVerificationRequired, true);
+    assert.equal(registerCredential.length, 1, 'no option to turn user verification off');
+  }));
+
+test('every assertion requires user verification', () =>
+  withFakeCredentials(async (calls) => {
+    await signAssertion({ challenge: 'AAAA', rpId: 'stir.test', webauthnCredentialId: 'AAAA', algorithm: 'ES256' });
+    assert.equal(calls.get.publicKey.userVerification, 'required');
+  }));
+
+test('custody refusals reach the screen as translated codes, not as a bare HTTP status', () => {
+  const api = readFileSync(new URL('../src/api.js', import.meta.url), 'utf8');
+  assert.match(api, /USER_\(\?:VERIFICATION\|PRESENCE\)_REQUIRED\|SYNCED_CREDENTIAL_NOT_ALLOWED/);
+  const locales = JSON.parse(readFileSync(new URL('../src/locales.json', import.meta.url), 'utf8'));
+  for (const [locale, bundle] of Object.entries(locales))
+    for (const key of ['errorUSER_VERIFICATION_REQUIRED', 'errorSYNCED_CREDENTIAL_NOT_ALLOWED', 'errorUSER_PRESENCE_REQUIRED',
+      'errorNOTICE_PERIOD_NOT_ELAPSED', 'errorCONTROLLER_REPLACEMENT_OBJECTED']) assert.ok(bundle[key]?.trim(), `${locale}: ${key}`);
 });
