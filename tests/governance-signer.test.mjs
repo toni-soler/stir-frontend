@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { canonicalText, digestOf, sha256Hex, messageForStoredPayload, messageForOwnPayload,
-  DOMAIN, GUARDIAN_DOMAIN, POSSESSION_DOMAIN, BOOTSTRAP_DOMAIN, INITIAL_CONSTITUTION } from '../src/governance-signer.js';
+  DOMAIN, GUARDIAN_DOMAIN, POSSESSION_DOMAIN, BOOTSTRAP_DOMAIN, OBJECTION_DOMAIN, INITIAL_CONSTITUTION } from '../src/governance-signer.js';
 
 // Golden vector shared with stir-backend's SevenKeysCryptoTest.initialConstitutionDigestMatchesTheSharedFrontendVector:
 // same fixed constitution object, same RFC 8785 canonical bytes and SHA-256 hex on both sides of
@@ -44,8 +44,9 @@ test('messageForOwnPayload canonicalizes then applies the same domain-separated 
   assert.deepEqual(messageForOwnPayload(GUARDIAN_DOMAIN, value), messageForStoredPayload(GUARDIAN_DOMAIN, canonicalText(value)));
 });
 
-test('the four domains are distinct so a signature can never be replayed across action kinds', () => {
-  const domains = [DOMAIN, GUARDIAN_DOMAIN, POSSESSION_DOMAIN, BOOTSTRAP_DOMAIN];
+test('the five domains are distinct so a signature can never be replayed across action kinds', () => {
+  const domains = [DOMAIN, GUARDIAN_DOMAIN, POSSESSION_DOMAIN, BOOTSTRAP_DOMAIN, OBJECTION_DOMAIN];
+  assert.equal(OBJECTION_DOMAIN, 'STIR:MARKET:OBJECTION:V1');
   assert.equal(new Set(domains).size, domains.length);
   for (const d of domains) assert.match(d, /^STIR:MARKET:[A-Z]+:V1$/);
 });
@@ -55,7 +56,7 @@ test('every gov* key referenced by governance.jsx and extension.jsx exists and i
   const sources = ['../src/governance.jsx', '../src/extension.jsx'].map((p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8')).join('\n');
   const keys = new Set([...sources.matchAll(/t\('(gov[A-Za-z0-9_]+)'\)/g)].map((m) => m[1]));
   for (const action of ['AMEND_CONSTITUTION', 'APPOINT_GUARDIAN', 'REMOVE_GUARDIAN', 'ROTATE_CREDENTIAL', 'REPLACE_CONTROLLER']) keys.add('gov' + action);
-  for (const state of ['ACTIVATED', 'PROPOSED', 'PARTIALLY_SIGNED']) keys.add('govState' + state);
+  for (const state of ['ACTIVATED', 'PROPOSED', 'PARTIALLY_SIGNED', 'NOTICE_PERIOD', 'OBJECTED']) keys.add('govState' + state);
   assert.ok(keys.size > 60, 'sanity check: expected a large gov* key set, found ' + keys.size);
   for (const [locale, bundle] of Object.entries(bundles)) for (const key of keys) assert.ok(bundle[key]?.trim(), locale + ': ' + key);
 });

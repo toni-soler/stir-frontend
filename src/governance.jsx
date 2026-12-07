@@ -1,6 +1,6 @@
 import { marketGovernanceApi, referenceApi } from './api.js';
 import { getGovernanceSigner, hasGovernanceKey, canonicalText, digestOf, messageForStoredPayload,
-  messageForOwnPayload, DOMAIN, GUARDIAN_DOMAIN, POSSESSION_DOMAIN, BOOTSTRAP_DOMAIN,
+  messageForOwnPayload, DOMAIN, GUARDIAN_DOMAIN, POSSESSION_DOMAIN, BOOTSTRAP_DOMAIN, OBJECTION_DOMAIN,
   INITIAL_CONSTITUTION } from './governance-signer.js';
 import { isWebAuthnAvailable, registerCredential, signAssertion, challengeFor, rememberCredential, recalledCredential } from './webauthn-signer.js';
 const React=window.__IDAX_MODULE_SDK__.React;
@@ -56,6 +56,9 @@ function CredentialRegistrar({sdk,t,authorityId,context,credentialId,value,onCha
 }
 
 const ORDINALS=[1,2,3,4,5,6,7];
+// SevenKeysService.CONTROLLER_REPLACEMENT_NOTICE_DAYS: the server refuses any other value, and every
+// signer sees it in the signed proposal.
+const REPLACEMENT_NOTICE_DAYS=7;
 const uuid=()=>crypto.randomUUID();
 
 async function copy(text) { try{await navigator.clipboard.writeText(text);}catch{/* selectable text remains visible */} }
@@ -204,7 +207,8 @@ function ProposeForm({sdk,t,api,communityId,data,onCreated}) {
   const [seatOrdinal,setSeatOrdinal]=useState(1);
   const [newCredentialId,setNewCredentialId]=useState(uuid()),[newCredential,setNewCredential]=useState(null);
   const [guardianCredentialId,setGuardianCredentialId]=useState(uuid()),[guardianCredential,setGuardianCredential]=useState(null);
-  const [finalResolutionId,setFinalResolutionId]=useState(''),[finalResolutionDigest,setFinalResolutionDigest]=useState('');
+  // REPLACE_CONTROLLER: a different person takes a suspended seat (CREDENTIAL_RECOVERY.md).
+  const [newControllerId,setNewControllerId]=useState('');
   const [reason,setReason]=useState(''),[evidenceRefs,setEvidenceRefs]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);
   const suspendedSeats=data.seats.filter(s=>s.status==='EMERGENCY_SUSPENDED');
   useEffect(()=>{
@@ -232,9 +236,10 @@ function ProposeForm({sdk,t,api,communityId,data,onCreated}) {
           controllerId:seat.controller_id,continuityEvidenceRefs:refs,reason,credentialType:newCredential?.credentialType,algorithm:newCredential?.algorithm};
         affectedFields=['affectedSeat','oldCredentialId','newCredentialId','newPublicKey','controllerId','continuityEvidenceRefs','reason'];
       } else {
-        after={affectedSeat:Number(seatOrdinal),oldCredentialId:seat.credential_id,newCredentialId,newPublicKey:newCredential?.publicKey,
-          controllerId:uuid(),finalResolutionId,finalResolutionDigest,reason,credentialType:newCredential?.credentialType,algorithm:newCredential?.algorithm};
-        affectedFields=['affectedSeat','oldCredentialId','newCredentialId','newPublicKey','controllerId','finalResolutionId','finalResolutionDigest','reason'];
+        after={affectedSeat:Number(seatOrdinal),oldControllerId:seat.controller_id,oldCredentialId:seat.credential_id,
+          controllerId:newControllerId.trim(),newCredentialId,newPublicKey:newCredential?.publicKey,replacementEvidenceRefs:refs,reason,
+          noticePeriodDays:REPLACEMENT_NOTICE_DAYS,credentialType:newCredential?.credentialType,algorithm:newCredential?.algorithm};
+        affectedFields=['affectedSeat','oldControllerId','oldCredentialId','controllerId','newCredentialId','newPublicKey','replacementEvidenceRefs','reason','noticePeriodDays'];
       }
       const created=await api.propose(communityId,{proposalId:uuid(),actionType:action,after,affectedFields,reason,evidenceRefs:refs});
       onCreated(created);
@@ -276,8 +281,9 @@ function ProposeForm({sdk,t,api,communityId,data,onCreated}) {
         value={newCredential} onChange={setNewCredential}/>
       {action==='REPLACE_CONTROLLER'&&<>
         <p role="alert">{t('govReplaceControllerWarning')}</p>
-        <label>{t('govFinalResolutionId')}<input value={finalResolutionId} onChange={e=>setFinalResolutionId(e.target.value)}/></label>
-        <label>{t('govFinalResolutionDigest')}<input value={finalResolutionDigest} onChange={e=>setFinalResolutionDigest(e.target.value)}/></label>
+        {seat&&<p><small>{t('govOldController')}: <code>{String(seat.controller_id)}</code></small></p>}
+        <label>{t('govNewControllerId')}<input data-testid="replacement-new-controller" required value={newControllerId} onChange={e=>setNewControllerId(e.target.value)}/></label>
+        <p><small>{t('govReplacementEvidenceHint')}</small></p>
       </>}
     </>}
     <label className="stir-wide">{t('govReason')}<textarea data-testid="proposal-reason" required maxLength={2000} value={reason} onChange={e=>setReason(e.target.value)}/></label>
@@ -285,7 +291,8 @@ function ProposeForm({sdk,t,api,communityId,data,onCreated}) {
     {error&&<p role="alert">{t(error.replace('stir.',''))}</p>}
     <button data-testid="proposal-submit" disabled={busy||
       (action==='APPOINT_GUARDIAN'&&!guardianCredential?.publicKey)||
-      ((action==='ROTATE_CREDENTIAL'||action==='REPLACE_CONTROLLER')&&!newCredential?.publicKey)}>{t('govSubmitProposal')}</button>
+      ((action==='ROTATE_CREDENTIAL'||action==='REPLACE_CONTROLLER')&&!newCredential?.publicKey)||
+      (action==='REPLACE_CONTROLLER'&&(!newControllerId.trim()||!evidenceRefs.trim()))}>{t('govSubmitProposal')}</button>
   </form></details>;
 }
 
@@ -326,7 +333,9 @@ function ProposalCard({t,api,data,authorityId,canPublish,canActivate,proposal,on
     const challenge=await challengeFor(messageForStoredPayload(GUARDIAN_DOMAIN,payloadJson));
     setGuardianEnvelopeReady(await signAssertion({challenge,rpId:local.rpId,webauthnCredentialId:local.webauthnCredentialId,algorithm:local.algorithm}));
   };
-  const newKeyContext=proposal.actionType==='APPOINT_GUARDIAN'?'guardian-incoming':'seat-'+proposal.after?.affectedSeat+'-incoming';
+  const isReplacement=proposal.actionType==='REPLACE_CONTROLLER';
+  const replacement=proposal.replacement||{};
+  const newKeyContext=proposal.actionType==='APPOINT_GUARDIAN'?'guardian-incoming':'seat-'+(proposal.after?.affectedSeat??replacement.affectedSeat)+'-incoming';
   const signPossessionWithDeviceKey=async()=>{const signer=await getGovernanceSigner(authorityId,newKeyContext);setPossessionSig(await signer.sign(messageForStoredPayload(POSSESSION_DOMAIN,payloadJson)));setPossessionEnvelopeReady(null);};
   const signPossessionWithWebauthn=async()=>{
     const local=await recalledCredential(authorityId,newKeyContext);
@@ -334,20 +343,76 @@ function ProposalCard({t,api,data,authorityId,canPublish,canActivate,proposal,on
     const challenge=await challengeFor(messageForStoredPayload(POSSESSION_DOMAIN,payloadJson));
     setPossessionEnvelopeReady(await signAssertion({challenge,rpId:local.rpId,webauthnCredentialId:local.webauthnCredentialId,algorithm:local.algorithm}));
   };
+  const executionSignatures=()=>({
+    guardianSignature:guardianEnvelopeReady?undefined:guardianSig,guardianEnvelope:guardianEnvelopeReady||undefined,
+    newKeyPossessionSignature:possessionEnvelopeReady?undefined:possessionSig,newKeyPossessionEnvelope:possessionEnvelopeReady||undefined});
   const activate=()=>run(async()=>{
     if(!needsRecovery) return api.activate(proposal.id,undefined);
-    return api.activate(proposal.id,{
-      guardianSignature:guardianEnvelopeReady?undefined:guardianSig,guardianEnvelope:guardianEnvelopeReady||undefined,
-      newKeyPossessionSignature:possessionEnvelopeReady?undefined:possessionSig,newKeyPossessionEnvelope:possessionEnvelopeReady||undefined});
+    return api.activate(proposal.id,executionSignatures());
   },{heavy:true});
+  // REPLACE_CONTROLLER (CREDENTIAL_RECOVERY.md): the Guardian and new-key signatures do not activate
+  // the replacement, they start its public notice period. Activation, once that period is over,
+  // takes no signature at all: the server re-checks everything it already holds.
+  const startNotice=()=>run(async()=>api.startReplacementNotice(proposal.id,executionSignatures()));
+  const activateReplacement=()=>run(async()=>api.activate(proposal.id,undefined),{heavy:true});
+  const [now,setNow]=useState(()=>Date.now());
+  useEffect(()=>{
+    if(!isReplacement||proposal.state!=='NOTICE_PERIOD')return undefined;
+    const timer=setInterval(()=>setNow(Date.now()),30000);
+    return ()=>clearInterval(timer);
+  },[isReplacement,proposal.state]);
+  const remaining=replacement.noticeEndsAt?Date.parse(replacement.noticeEndsAt)-now:0;
+  const noticeOver=proposal.state==='NOTICE_PERIOD'&&(replacement.noticeElapsed||remaining<=0);
+  // The replaced holder's objection: signed with the seat's OLD (suspended) key, in its own domain.
+  const oldSeat=data.seats.find(s=>s.ordinal===replacement.affectedSeat);
+  const oldRole='seat-'+replacement.affectedSeat;
+  const [objection,setObjection]=useState(null),[objectionTask,setObjectionTask]=useState('');
+  const objectionOpen=isReplacement&&['PROPOSED','PARTIALLY_SIGNED','NOTICE_PERIOD'].includes(proposal.state)&&!noticeOver&&oldSeat?.status==='EMERGENCY_SUSPENDED';
+  const loadObjectionTask=()=>run(async()=>{const r=await api.objectionPayload(proposal.id);
+    setObjectionTask(JSON.stringify({kind:'SIGN',authorityId,role:oldRole,domain:r.domain,canonicalText:r.payloadJson}));return proposal;});
+  const signObjectionWithDeviceKey=()=>run(async()=>{
+    if(!await hasGovernanceKey(authorityId,oldRole)) throw new Error(t('govNoLocalKeyForRole'));
+    const r=await api.objectionPayload(proposal.id);
+    const signer=await getGovernanceSigner(authorityId,oldRole);
+    setObjection(await signer.sign(messageForStoredPayload(OBJECTION_DOMAIN,r.payloadJson)));return proposal;});
+  const signObjectionWithWebauthn=()=>run(async()=>{
+    const local=await recalledCredential(authorityId,oldRole);
+    if(!local) throw new Error(t('govNoLocalWebauthnCredential'));
+    const r=await api.objectionPayload(proposal.id);
+    const challenge=await challengeFor(messageForStoredPayload(OBJECTION_DOMAIN,r.payloadJson));
+    setObjection(await signAssertion({challenge,rpId:local.rpId,webauthnCredentialId:local.webauthnCredentialId,algorithm:local.algorithm}));return proposal;});
+  const submitObjection=()=>run(async()=>api.object(proposal.id,typeof objection==='string'
+    ?{credentialId:oldSeat.credential_id,signatureBase64url:objection}
+    :{credentialId:oldSeat.credential_id,credentialEnvelope:objection}),{heavy:true});
+  const recoverySigners=<>
+    <p>{t('govGuardianSignature')}{guardianEnvelopeReady||guardianSig?<> · {t('govSignatureReady')}</>:null}</p>
+    <div className="stir-actions">
+      <button type="button" disabled={!payloadJson} onClick={()=>{if(!payloadJson)loadPayload();signGuardianWithDeviceKey();}}>{t('govSignWithDeviceKey')}</button>
+      <button type="button" disabled={!payloadJson} onClick={signGuardianWithWebauthn}>{t('govSignWithWebauthn')}</button>
+    </div>
+    <label>{t('govGuardianSignature')} ({t('govImportSignature')})<input value={guardianSig} onChange={e=>{setGuardianSig(e.target.value);setGuardianEnvelopeReady(null);}}/></label>
+    <p>{t('govPossessionSignature')}{possessionEnvelopeReady||possessionSig?<> · {t('govSignatureReady')}</>:null}</p>
+    <div className="stir-actions">
+      <button type="button" disabled={!payloadJson} onClick={signPossessionWithDeviceKey}>{t('govSignWithDeviceKey')}</button>
+      <button type="button" disabled={!payloadJson} onClick={signPossessionWithWebauthn}>{t('govSignWithWebauthn')}</button>
+    </div>
+    <label>{t('govPossessionSignature')} ({t('govImportSignature')})<input value={possessionSig} onChange={e=>{setPossessionSig(e.target.value);setPossessionEnvelopeReady(null);}}/></label>
+  </>;
   return <article className="stir-panel">
     <p><strong>{t('gov'+proposal.actionType)}</strong> · {t('govState'+proposal.state)} · {proposal.signatureCount}/{proposal.required}</p>
     {proposal.reason&&<p>{proposal.reason}</p>}
     {proposal.affectedFields&&<p><small>{proposal.affectedFields.map(k=>`${k}: ${String(proposal.after?.[k])}`).join(' · ')}</small></p>}
     <p><small>{proposal.beforeDigest} → {proposal.afterDigest}</small></p>
     {error&&<p role="alert">{error}</p>}
-    {proposal.actionType==='REPLACE_CONTROLLER'&&<p role="alert">{t('govReplaceControllerWarning')}</p>}
-    {proposal.state!=='ACTIVATED'&&canPublish&&<details><summary>{t('govSignatures')}</summary>
+    {isReplacement&&<div data-testid="replacement-status">
+      <p><small>{t('govSeatOrdinal')} {replacement.affectedSeat} · {t('govOldController')}: <code>{String(replacement.oldControllerId)}</code> → {t('govNewController')}: <code>{String(replacement.newControllerId)}</code></small></p>
+      {proposal.state!=='ACTIVATED'&&proposal.state!=='OBJECTED'&&<p><small>{t('govReplaceControllerWarning')}</small></p>}
+      {proposal.state==='NOTICE_PERIOD'&&<p data-testid="replacement-countdown">{t('govNoticeEndsAt')}: {new Date(replacement.noticeEndsAt).toLocaleString()} · {noticeOver
+        ?<strong>{t('govNoticeElapsed')}</strong>
+        :<>{t('govNoticeRemaining')}: <strong>{Math.floor(remaining/86400000)} {t('govDaysShort')} {Math.floor(remaining%86400000/3600000)} {t('govHoursShort')}</strong></>}</p>}
+      {proposal.state==='OBJECTED'&&<p role="alert">{t('govReplacementObjected')}</p>}
+    </div>}
+    {proposal.state!=='ACTIVATED'&&proposal.state!=='OBJECTED'&&proposal.state!=='NOTICE_PERIOD'&&canPublish&&<details><summary>{t('govSignatures')}</summary>
       {!payloadJson&&<button disabled={busy} type="button" onClick={loadPayload}>{t('govLoadPayload')}</button>}
       {payloadJson&&data.seats.filter(s=>s.status==='ACTIVE').map(seat=><div key={seat.ordinal}>
         {signedOrdinals.has(seat.ordinal)?<span>{t('govSeat')} {seat.ordinal}: {t('govSignatureReady')}</span>:<>
@@ -362,22 +427,30 @@ function ProposalCard({t,api,data,authorityId,canPublish,canActivate,proposal,on
         </>}
       </div>)}
     </details>}
-    {proposal.state!=='ACTIVATED'&&proposal.signatureCount>=proposal.required&&canActivate&&<details><summary>{t('govActivate')}</summary>
-      {needsRecovery&&<>
-        <p>{t('govGuardianSignature')}{guardianEnvelopeReady||guardianSig?<> · {t('govSignatureReady')}</>:null}</p>
-        <div className="stir-actions">
-          <button type="button" disabled={!payloadJson} onClick={()=>{if(!payloadJson)loadPayload();signGuardianWithDeviceKey();}}>{t('govSignWithDeviceKey')}</button>
-          <button type="button" disabled={!payloadJson} onClick={signGuardianWithWebauthn}>{t('govSignWithWebauthn')}</button>
-        </div>
-        <label>{t('govGuardianSignature')} ({t('govImportSignature')})<input value={guardianSig} onChange={e=>{setGuardianSig(e.target.value);setGuardianEnvelopeReady(null);}}/></label>
-        <p>{t('govPossessionSignature')}{possessionEnvelopeReady||possessionSig?<> · {t('govSignatureReady')}</>:null}</p>
-        <div className="stir-actions">
-          <button type="button" disabled={!payloadJson} onClick={signPossessionWithDeviceKey}>{t('govSignWithDeviceKey')}</button>
-          <button type="button" disabled={!payloadJson} onClick={signPossessionWithWebauthn}>{t('govSignWithWebauthn')}</button>
-        </div>
-        <label>{t('govPossessionSignature')} ({t('govImportSignature')})<input value={possessionSig} onChange={e=>{setPossessionSig(e.target.value);setPossessionEnvelopeReady(null);}}/></label>
-      </>}
+    {!isReplacement&&proposal.state!=='ACTIVATED'&&proposal.signatureCount>=proposal.required&&canActivate&&<details><summary>{t('govActivate')}</summary>
+      {needsRecovery&&recoverySigners}
       <div className="stir-actions"><button disabled={busy} onClick={activate}>{t('govActivate')}</button></div>
+    </details>}
+    {isReplacement&&['PROPOSED','PARTIALLY_SIGNED'].includes(proposal.state)&&proposal.signatureCount>=proposal.required&&canActivate&&<details data-testid="replacement-start-notice"><summary>{t('govStartNotice')}</summary>
+      <p><small>{t('govStartNoticeHint')}</small></p>
+      {!payloadJson&&<button disabled={busy} type="button" onClick={loadPayload}>{t('govLoadPayload')}</button>}
+      {recoverySigners}
+      <div className="stir-actions"><button disabled={busy||!(guardianSig||guardianEnvelopeReady)||!(possessionSig||possessionEnvelopeReady)} onClick={startNotice}>{t('govStartNotice')}</button></div>
+    </details>}
+    {isReplacement&&proposal.state==='NOTICE_PERIOD'&&canActivate&&<div className="stir-actions" data-testid="replacement-activate">
+      <button disabled={busy||!noticeOver} onClick={activateReplacement}>{t('govActivate')}</button></div>}
+    {objectionOpen&&<details data-testid="replacement-objection"><summary>{t('govObjectWithOldKey')}</summary>
+      <p><small>{t('govObjectHint')}</small></p>
+      {objection?<p>{t('govSignatureReady')}</p>:oldSeat.credential_type==='WEBAUTHN'
+        ?<div className="stir-actions"><button disabled={busy} type="button" onClick={signObjectionWithWebauthn}>{t('govSignWithWebauthn')}</button></div>
+        :<>
+          <div className="stir-actions"><button disabled={busy} type="button" onClick={signObjectionWithDeviceKey}>{t('govSignWithDeviceKey')}</button></div>
+          <details><summary>{t('govExportSignTask')}</summary>
+            {!objectionTask&&<button disabled={busy} type="button" onClick={loadObjectionTask}>{t('govLoadPayload')}</button>}
+            {objectionTask&&<><textarea rows={4} readOnly value={objectionTask}/><button type="button" onClick={()=>copy(objectionTask)}>{t('govCopy')}</button></>}</details>
+          <details><summary>{t('govImportSignature')}</summary><textarea rows={4} onBlur={e=>{try{const r=JSON.parse(e.target.value);if(r.kind==='SIGNATURE'&&r.role===oldRole)setObjection(r.signature);}catch{/* ignore */}}}/></details>
+        </>}
+      <div className="stir-actions"><button disabled={busy||!objection} onClick={submitObjection}>{t('govObjectionSubmit')}</button></div>
     </details>}
   </article>;
 }

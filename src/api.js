@@ -357,6 +357,11 @@ export function marketGovernanceApi(sdk,tenantId) {
     signingPayload:id=>request('/proposals/'+encodeURIComponent(id)+'/signing-payload'),
     sign:(id,r)=>request('/proposals/'+encodeURIComponent(id)+'/signatures',body('POST',r)),
     activate:(id,r)=>request('/proposals/'+encodeURIComponent(id)+'/activate',body('POST',r||{})),
+    // REPLACE_CONTROLLER: the Guardian + new-key signatures start the public notice period; the
+    // replaced seat's own (suspended) key may object during it, which cancels the replacement.
+    startReplacementNotice:(id,r)=>request('/proposals/'+encodeURIComponent(id)+'/replacement-notice',body('POST',r)),
+    objectionPayload:id=>request('/proposals/'+encodeURIComponent(id)+'/objection-payload'),
+    object:(id,r)=>request('/proposals/'+encodeURIComponent(id)+'/objection',body('POST',r)),
     suspend:(community,r)=>request('/'+encodeURIComponent(community)+'/emergency-suspensions',body('POST',r)),
   };
 }

@@ -40,6 +40,8 @@ export const DOMAIN = 'STIR:MARKET:CONSTITUTION:V1';
 export const GUARDIAN_DOMAIN = 'STIR:MARKET:GUARDIAN:V1';
 export const POSSESSION_DOMAIN = 'STIR:MARKET:POSSESSION:V1';
 export const BOOTSTRAP_DOMAIN = 'STIR:MARKET:BOOTSTRAP:V1';
+// The one thing a suspended seat key may still sign: an objection to its own replacement.
+export const OBJECTION_DOMAIN = 'STIR:MARKET:OBJECTION:V1';
 
 // The fixed floor SevenKeysService.initialConstitution() bootstraps every new authority with.
 // A public, hardcoded protocol constant - not something the client invents or negotiates.
