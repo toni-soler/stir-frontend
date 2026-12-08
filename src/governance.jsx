@@ -213,6 +213,7 @@ function ProposeForm({sdk,t,api,communityId,data,onCreated}) {
   const [newControllerId,setNewControllerId]=useState(uuid());
   const newControllerValid=UUID_PATTERN.test(newControllerId.trim());
   const [reason,setReason]=useState(''),[evidenceRefs,setEvidenceRefs]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+  const [open,setOpen]=useState(false);
   const suspendedSeats=data.seats.filter(s=>s.status==='EMERGENCY_SUSPENDED');
   useEffect(()=>{
     if((action!=='ROTATE_CREDENTIAL'&&action!=='REPLACE_CONTROLLER')||suspendedSeats.some(s=>s.ordinal===Number(seatOrdinal)))return;
@@ -245,10 +246,14 @@ function ProposeForm({sdk,t,api,communityId,data,onCreated}) {
         affectedFields=['affectedSeat','oldControllerId','oldCredentialId','controllerId','newCredentialId','newPublicKey','replacementEvidenceRefs','reason','noticePeriodDays'];
       }
       const created=await api.propose(communityId,{proposalId:uuid(),actionType:action,after,affectedFields,reason,evidenceRefs:refs});
+      // Sent once: close and clear the form, so a second click cannot send the same proposal again
+      // (the backend refuses a key already offered in an open proposal anyway: CREDENTIAL_ALREADY_PROPOSED).
+      setNewCredential(null);setNewCredentialId(uuid());setGuardianCredential(null);setGuardianCredentialId(uuid());
+      setNewControllerId(uuid());setReason('');setEvidenceRefs('');setOpen(false);
       onCreated(created);
     }catch(e){setError(e.message);}finally{setBusy(false);}
   };
-  return <details><summary>{t('govNewProposal')}</summary><form className="stir-form" onSubmit={submit}>
+  return <details open={open} onToggle={e=>setOpen(e.currentTarget.open)}><summary>{t('govNewProposal')}</summary><form className="stir-form" onSubmit={submit}>
     <label>{t('govActionType')}<select value={action} onChange={e=>setAction(e.target.value)}>
       {['AMEND_CONSTITUTION','APPOINT_GUARDIAN','REMOVE_GUARDIAN','ROTATE_CREDENTIAL','REPLACE_CONTROLLER'].map(a=><option key={a} value={a}>{t('gov'+a)}</option>)}
     </select></label>
