@@ -1111,7 +1111,8 @@
   "errorCONTROLLER_REPLACEMENT_OBJECTED": "This replacement was cancelled: the seat's holder objected with their own key.",
   "errorNOTICE_PERIOD_NOT_STARTED": "The 7-day notice has not started yet: the Guardian and the new key must sign first.",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "The 7-day notice is not over yet. The replacement can only be activated after it ends.",
-  "errorNOTICE_PERIOD_ENDED": "The 7-day notice has ended, so it is too late to object."
+  "errorNOTICE_PERIOD_ENDED": "The 7-day notice has ended, so it is too late to object.",
+  "errorCREDENTIAL_ALREADY_PROPOSED": "This new key is already offered in an open proposal (perhaps it was sent twice). Look for it in the list of proposals."
  },
  "es": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -2225,7 +2226,8 @@
   "errorCONTROLLER_REPLACEMENT_OBJECTED": "Este reemplazo se canceló: quien tenía el asiento objetó con su propia llave.",
   "errorNOTICE_PERIOD_NOT_STARTED": "El aviso de 7 días aún no ha empezado: primero deben firmar el Guardián y la llave nueva.",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "El aviso de 7 días todavía no ha terminado. El reemplazo sólo se puede activar cuando acabe.",
-  "errorNOTICE_PERIOD_ENDED": "El aviso de 7 días ya terminó, así que es tarde para objetar."
+  "errorNOTICE_PERIOD_ENDED": "El aviso de 7 días ya terminó, así que es tarde para objetar.",
+  "errorCREDENTIAL_ALREADY_PROPOSED": "Esta llave nueva ya está en una propuesta abierta (quizá se envió dos veces). Búscala en la lista de propuestas."
  },
  "ca": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -3339,7 +3341,8 @@
   "errorCONTROLLER_REPLACEMENT_OBJECTED": "Aquesta substitució es va cancel·lar: qui tenia el seient va objectar amb la seva pròpia clau.",
   "errorNOTICE_PERIOD_NOT_STARTED": "L'avís de 7 dies encara no ha començat: primer han de signar el Guardià i la clau nova.",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "L'avís de 7 dies encara no ha acabat. La substitució només es pot activar quan acabi.",
-  "errorNOTICE_PERIOD_ENDED": "L'avís de 7 dies ja ha acabat, així que és tard per objectar."
+  "errorNOTICE_PERIOD_ENDED": "L'avís de 7 dies ja ha acabat, així que és tard per objectar.",
+  "errorCREDENTIAL_ALREADY_PROPOSED": "Aquesta clau nova ja és en una proposta oberta (potser es va enviar dues vegades). Cerca-la a la llista de propostes."
  },
  "de": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -4453,7 +4456,8 @@
   "errorCONTROLLER_REPLACEMENT_OBJECTED": "Dieser Ersatz wurde abgebrochen: Die Person auf dem Sitz hat mit ihrem eigenen Schlüssel widersprochen.",
   "errorNOTICE_PERIOD_NOT_STARTED": "Die 7-Tage-Frist hat noch nicht begonnen: Zuerst müssen der Guardian und der neue Schlüssel unterschreiben.",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "Die 7-Tage-Frist ist noch nicht vorbei. Der Ersatz kann erst danach aktiviert werden.",
-  "errorNOTICE_PERIOD_ENDED": "Die 7-Tage-Frist ist vorbei, ein Widerspruch ist nicht mehr möglich."
+  "errorNOTICE_PERIOD_ENDED": "Die 7-Tage-Frist ist vorbei, ein Widerspruch ist nicht mehr möglich.",
+  "errorCREDENTIAL_ALREADY_PROPOSED": "Dieser neue Schlüssel steckt schon in einem offenen Vorschlag (vielleicht wurde er zweimal gesendet). Sieh in der Liste der Vorschläge nach."
  },
  "fr": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -5567,7 +5571,8 @@
   "errorCONTROLLER_REPLACEMENT_OBJECTED": "Ce remplacement a été annulé : la personne titulaire du siège s'y est opposée avec sa propre clé.",
   "errorNOTICE_PERIOD_NOT_STARTED": "Le préavis de 7 jours n'a pas encore commencé : le Gardien et la nouvelle clé doivent d'abord signer.",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "Le préavis de 7 jours n'est pas terminé. Le remplacement ne peut être activé qu'ensuite.",
-  "errorNOTICE_PERIOD_ENDED": "Le préavis de 7 jours est terminé : il est trop tard pour s'opposer."
+  "errorNOTICE_PERIOD_ENDED": "Le préavis de 7 jours est terminé : il est trop tard pour s'opposer.",
+  "errorCREDENTIAL_ALREADY_PROPOSED": "Cette nouvelle clé figure déjà dans une proposition ouverte (peut-être envoyée deux fois). Cherche-la dans la liste des propositions."
  },
  "it": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -6681,7 +6686,8 @@
   "errorCONTROLLER_REPLACEMENT_OBJECTED": "Questa sostituzione è stata annullata: chi occupava il seggio si è opposto con la propria chiave.",
   "errorNOTICE_PERIOD_NOT_STARTED": "Il preavviso di 7 giorni non è ancora iniziato: prima devono firmare il Guardiano e la nuova chiave.",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "Il preavviso di 7 giorni non è ancora finito. La sostituzione si può attivare solo dopo.",
-  "errorNOTICE_PERIOD_ENDED": "Il preavviso di 7 giorni è finito: è troppo tardi per opporsi."
+  "errorNOTICE_PERIOD_ENDED": "Il preavviso di 7 giorni è finito: è troppo tardi per opporsi.",
+  "errorCREDENTIAL_ALREADY_PROPOSED": "Questa nuova chiave è già in una proposta aperta (forse è stata inviata due volte). Cercala nell'elenco delle proposte."
  },
  "pt": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -7795,7 +7801,8 @@
   "errorCONTROLLER_REPLACEMENT_OBJECTED": "Esta substituição foi cancelada: quem tinha o assento opôs-se com a sua própria chave.",
   "errorNOTICE_PERIOD_NOT_STARTED": "O aviso de 7 dias ainda não começou: primeiro têm de assinar o Guardião e a chave nova.",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "O aviso de 7 dias ainda não terminou. A substituição só pode ser ativada depois.",
-  "errorNOTICE_PERIOD_ENDED": "O aviso de 7 dias já terminou, por isso é tarde para se opor."
+  "errorNOTICE_PERIOD_ENDED": "O aviso de 7 dias já terminou, por isso é tarde para se opor.",
+  "errorCREDENTIAL_ALREADY_PROPOSED": "Esta chave nova já está numa proposta aberta (talvez tenha sido enviada duas vezes). Procura-a na lista de propostas."
  },
  "jp": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -8909,7 +8916,8 @@
   "errorCONTROLLER_REPLACEMENT_OBJECTED": "この交代は取り消されました。席の保持者が自分の鍵で異議を出しました。",
   "errorNOTICE_PERIOD_NOT_STARTED": "7日間の予告はまだ始まっていません。まずガーディアンと新しい鍵が署名する必要があります。",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "7日間の予告期間はまだ終わっていません。終了後にのみ交代を有効にできます。",
-  "errorNOTICE_PERIOD_ENDED": "7日間の予告期間が終了したため、異議を出すには遅すぎます。"
+  "errorNOTICE_PERIOD_ENDED": "7日間の予告期間が終了したため、異議を出すには遅すぎます。",
+  "errorCREDENTIAL_ALREADY_PROPOSED": "この新しい鍵はすでに未完了の提案に含まれています（2回送信された可能性があります）。提案の一覧で確認してください。"
  },
  "eu": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -10023,7 +10031,8 @@
   "errorCONTROLLER_REPLACEMENT_OBJECTED": "Ordezkapen hau bertan behera geratu da: eserlekua zuenak bere giltzarekin objekzioa egin zuen.",
   "errorNOTICE_PERIOD_NOT_STARTED": "7 eguneko abisua ez da oraindik hasi: lehenik Zaindariak eta giltza berriak sinatu behar dute.",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "7 eguneko abisua ez da oraindik amaitu. Ordezkapena amaitu ondoren bakarrik aktiba daiteke.",
-  "errorNOTICE_PERIOD_ENDED": "7 eguneko abisua amaitu da; beranduegi da objekzioa egiteko."
+  "errorNOTICE_PERIOD_ENDED": "7 eguneko abisua amaitu da; beranduegi da objekzioa egiteko.",
+  "errorCREDENTIAL_ALREADY_PROPOSED": "Gako berri hau proposamen ireki batean dago jada (agian bi aldiz bidali zen). Bilatu proposamenen zerrendan."
  },
  "gl": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -11137,7 +11146,8 @@
   "errorCONTROLLER_REPLACEMENT_OBJECTED": "Esta substitución cancelouse: quen tiña o asento obxectou coa súa propia chave.",
   "errorNOTICE_PERIOD_NOT_STARTED": "O aviso de 7 días aínda non comezou: primeiro deben asinar o Gardián e a chave nova.",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "O aviso de 7 días aínda non rematou. A substitución só se pode activar cando remate.",
-  "errorNOTICE_PERIOD_ENDED": "O aviso de 7 días xa rematou, así que é tarde para obxectar."
+  "errorNOTICE_PERIOD_ENDED": "O aviso de 7 días xa rematou, así que é tarde para obxectar.",
+  "errorCREDENTIAL_ALREADY_PROPOSED": "Esta chave nova xa está nunha proposta aberta (quizais se enviou dúas veces). Búscaa na lista de propostas."
  },
  "pt-BR": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -12251,7 +12261,8 @@
   "errorCONTROLLER_REPLACEMENT_OBJECTED": "Esta substituição foi cancelada: quem tinha o assento se opôs com a própria chave.",
   "errorNOTICE_PERIOD_NOT_STARTED": "O aviso de 7 dias ainda não começou: primeiro precisam assinar o Guardião e a chave nova.",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "O aviso de 7 dias ainda não terminou. A substituição só pode ser ativada depois.",
-  "errorNOTICE_PERIOD_ENDED": "O aviso de 7 dias já terminou, então é tarde para se opor."
+  "errorNOTICE_PERIOD_ENDED": "O aviso de 7 dias já terminou, então é tarde para se opor.",
+  "errorCREDENTIAL_ALREADY_PROPOSED": "Esta chave nova já está em uma proposta aberta (talvez tenha sido enviada duas vezes). Procure-a na lista de propostas."
  },
  "zh": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -13365,6 +13376,7 @@
   "errorCONTROLLER_REPLACEMENT_OBJECTED": "此替换已取消：席位持有人已用自己的密钥提出异议。",
   "errorNOTICE_PERIOD_NOT_STARTED": "7天通知期尚未开始：守护者和新密钥必须先签名。",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "7天通知期尚未结束。只有结束后才能激活替换。",
-  "errorNOTICE_PERIOD_ENDED": "7天通知期已结束，提出异议为时已晚。"
+  "errorNOTICE_PERIOD_ENDED": "7天通知期已结束，提出异议为时已晚。",
+  "errorCREDENTIAL_ALREADY_PROPOSED": "这把新密钥已在一个未结束的提案中（可能提交了两次）。请在提案列表中查找。"
  }
 }

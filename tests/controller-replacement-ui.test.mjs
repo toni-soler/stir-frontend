@@ -16,6 +16,7 @@ test('the proposal names the old and new holder, evidence and the 7-day notice, 
   assert.match(governance, /after=\{affectedSeat:Number\(seatOrdinal\),oldControllerId:seat\.controller_id,oldCredentialId:seat\.credential_id,\s*controllerId:newControllerId\.trim\(\),newCredentialId,newPublicKey:newCredential\?\.publicKey,replacementEvidenceRefs:refs,reason,\s*noticePeriodDays:REPLACEMENT_NOTICE_DAYS,/);
   assert.doesNotMatch(governance, /finalResolution/);
   assert.match(governance, /action==='REPLACE_CONTROLLER'&&\(!newControllerValid\|\|!evidenceRefs\.trim\(\)\)/, 'no submit without a valid new holder and evidence');
+  assert.match(governance, /setNewControllerId\(uuid\(\)\);setReason\(''\);setEvidenceRefs\(''\);setOpen\(false\);\s*onCreated\(created\);/, 'a sent proposal closes and clears the form');
   assert.match(governance, /useState\(uuid\(\)\);\n  const newControllerValid=UUID_PATTERN\.test\(newControllerId\.trim\(\)\);/, 'the new holder identifier is generated, never invented by a person');
   for (const bundle of Object.values(locales)) assert.equal(bundle.govFinalResolutionId, undefined);
 });
@@ -46,7 +47,7 @@ test('the replaced holder objects with the OLD seat key, in the objection domain
 });
 
 test('every new label is translated in all twelve languages', () => {
-  for (const key of ['govNewControllerId', 'govNewControllerIdHint', 'govNewControllerIdInvalid', 'govCredentialHistoryHint', 'govOldController', 'govNewController', 'govStartNotice', 'govNoticeEndsAt',
+  for (const key of ['govNewControllerId', 'govNewControllerIdHint', 'govNewControllerIdInvalid', 'govCredentialHistoryHint', 'errorCREDENTIAL_ALREADY_PROPOSED', 'govOldController', 'govNewController', 'govStartNotice', 'govNoticeEndsAt',
     'govNoticeRemaining', 'govNoticeElapsed', 'govObjectWithOldKey', 'govObjectHint', 'govObjectionSubmit',
     'govReplacementObjected', 'govStateNOTICE_PERIOD', 'govStateOBJECTED']) {
     for (const [locale, bundle] of Object.entries(locales)) assert.ok(bundle[key]?.trim(), `${locale}: ${key}`);
