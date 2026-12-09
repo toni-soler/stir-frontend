@@ -1112,7 +1112,16 @@
   "errorNOTICE_PERIOD_NOT_STARTED": "The 7-day notice has not started yet: the Guardian and the new key must sign first.",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "The 7-day notice is not over yet. The replacement can only be activated after it ends.",
   "errorNOTICE_PERIOD_ENDED": "The 7-day notice has ended, so it is too late to object.",
-  "errorCREDENTIAL_ALREADY_PROPOSED": "This new key is already offered in an open proposal (perhaps it was sent twice). Look for it in the list of proposals."
+  "errorCREDENTIAL_ALREADY_PROPOSED": "This new key is already offered in an open proposal (perhaps it was sent twice). Look for it in the list of proposals.",
+  "listingLanguages": "Languages",
+  "listingDefaultLanguage": "Language of the title and description above",
+  "listingDefaultLanguageHint": "Readers whose language you do not add will read this text.",
+  "listingLanguageNotStated": "Not stated",
+  "listingTranslationLanguage": "Language",
+  "listingRemoveLanguage": "Remove this language",
+  "listingAddLanguage": "Add another language",
+  "listingNotInYourLanguage": "Not available in your language: shown in {language}.",
+  "listingAlsoIn": "Also in:"
  },
  "es": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -2227,7 +2236,16 @@
   "errorNOTICE_PERIOD_NOT_STARTED": "El aviso de 7 días aún no ha empezado: primero deben firmar el Guardián y la llave nueva.",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "El aviso de 7 días todavía no ha terminado. El reemplazo sólo se puede activar cuando acabe.",
   "errorNOTICE_PERIOD_ENDED": "El aviso de 7 días ya terminó, así que es tarde para objetar.",
-  "errorCREDENTIAL_ALREADY_PROPOSED": "Esta llave nueva ya está en una propuesta abierta (quizá se envió dos veces). Búscala en la lista de propuestas."
+  "errorCREDENTIAL_ALREADY_PROPOSED": "Esta llave nueva ya está en una propuesta abierta (quizá se envió dos veces). Búscala en la lista de propuestas.",
+  "listingLanguages": "Idiomas",
+  "listingDefaultLanguage": "Idioma del título y la descripción de arriba",
+  "listingDefaultLanguageHint": "Quien lea en un idioma que no añadas verá este texto.",
+  "listingLanguageNotStated": "Sin indicar",
+  "listingTranslationLanguage": "Idioma",
+  "listingRemoveLanguage": "Quitar este idioma",
+  "listingAddLanguage": "Añadir otro idioma",
+  "listingNotInYourLanguage": "No está en tu idioma: se muestra en {language}.",
+  "listingAlsoIn": "También en:"
  },
  "ca": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -3342,7 +3360,16 @@
   "errorNOTICE_PERIOD_NOT_STARTED": "L'avís de 7 dies encara no ha començat: primer han de signar el Guardià i la clau nova.",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "L'avís de 7 dies encara no ha acabat. La substitució només es pot activar quan acabi.",
   "errorNOTICE_PERIOD_ENDED": "L'avís de 7 dies ja ha acabat, així que és tard per objectar.",
-  "errorCREDENTIAL_ALREADY_PROPOSED": "Aquesta clau nova ja és en una proposta oberta (potser es va enviar dues vegades). Cerca-la a la llista de propostes."
+  "errorCREDENTIAL_ALREADY_PROPOSED": "Aquesta clau nova ja és en una proposta oberta (potser es va enviar dues vegades). Cerca-la a la llista de propostes.",
+  "listingLanguages": "Idiomes",
+  "listingDefaultLanguage": "Idioma del títol i la descripció de dalt",
+  "listingDefaultLanguageHint": "Qui llegeixi en un idioma que no afegeixis veurà aquest text.",
+  "listingLanguageNotStated": "Sense indicar",
+  "listingTranslationLanguage": "Idioma",
+  "listingRemoveLanguage": "Treure aquest idioma",
+  "listingAddLanguage": "Afegir un altre idioma",
+  "listingNotInYourLanguage": "No està en el teu idioma: es mostra en {language}.",
+  "listingAlsoIn": "També en:"
  },
  "de": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -4457,7 +4484,16 @@
   "errorNOTICE_PERIOD_NOT_STARTED": "Die 7-Tage-Frist hat noch nicht begonnen: Zuerst müssen der Guardian und der neue Schlüssel unterschreiben.",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "Die 7-Tage-Frist ist noch nicht vorbei. Der Ersatz kann erst danach aktiviert werden.",
   "errorNOTICE_PERIOD_ENDED": "Die 7-Tage-Frist ist vorbei, ein Widerspruch ist nicht mehr möglich.",
-  "errorCREDENTIAL_ALREADY_PROPOSED": "Dieser neue Schlüssel steckt schon in einem offenen Vorschlag (vielleicht wurde er zweimal gesendet). Sieh in der Liste der Vorschläge nach."
+  "errorCREDENTIAL_ALREADY_PROPOSED": "Dieser neue Schlüssel steckt schon in einem offenen Vorschlag (vielleicht wurde er zweimal gesendet). Sieh in der Liste der Vorschläge nach.",
+  "listingLanguages": "Sprachen",
+  "listingDefaultLanguage": "Sprache des Titels und der Beschreibung oben",
+  "listingDefaultLanguageHint": "Wer in einer Sprache liest, die du nicht hinzufügst, sieht diesen Text.",
+  "listingLanguageNotStated": "Nicht angegeben",
+  "listingTranslationLanguage": "Sprache",
+  "listingRemoveLanguage": "Diese Sprache entfernen",
+  "listingAddLanguage": "Weitere Sprache hinzufügen",
+  "listingNotInYourLanguage": "Nicht in deiner Sprache verfügbar: angezeigt auf {language}.",
+  "listingAlsoIn": "Auch auf:"
  },
  "fr": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -5572,7 +5608,16 @@
   "errorNOTICE_PERIOD_NOT_STARTED": "Le préavis de 7 jours n'a pas encore commencé : le Gardien et la nouvelle clé doivent d'abord signer.",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "Le préavis de 7 jours n'est pas terminé. Le remplacement ne peut être activé qu'ensuite.",
   "errorNOTICE_PERIOD_ENDED": "Le préavis de 7 jours est terminé : il est trop tard pour s'opposer.",
-  "errorCREDENTIAL_ALREADY_PROPOSED": "Cette nouvelle clé figure déjà dans une proposition ouverte (peut-être envoyée deux fois). Cherche-la dans la liste des propositions."
+  "errorCREDENTIAL_ALREADY_PROPOSED": "Cette nouvelle clé figure déjà dans une proposition ouverte (peut-être envoyée deux fois). Cherche-la dans la liste des propositions.",
+  "listingLanguages": "Langues",
+  "listingDefaultLanguage": "Langue du titre et de la description ci-dessus",
+  "listingDefaultLanguageHint": "Les lecteurs dont vous n’ajoutez pas la langue verront ce texte.",
+  "listingLanguageNotStated": "Non indiquée",
+  "listingTranslationLanguage": "Langue",
+  "listingRemoveLanguage": "Retirer cette langue",
+  "listingAddLanguage": "Ajouter une autre langue",
+  "listingNotInYourLanguage": "Pas disponible dans votre langue : affiché en {language}.",
+  "listingAlsoIn": "Aussi en :"
  },
  "it": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -6687,7 +6732,16 @@
   "errorNOTICE_PERIOD_NOT_STARTED": "Il preavviso di 7 giorni non è ancora iniziato: prima devono firmare il Guardiano e la nuova chiave.",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "Il preavviso di 7 giorni non è ancora finito. La sostituzione si può attivare solo dopo.",
   "errorNOTICE_PERIOD_ENDED": "Il preavviso di 7 giorni è finito: è troppo tardi per opporsi.",
-  "errorCREDENTIAL_ALREADY_PROPOSED": "Questa nuova chiave è già in una proposta aperta (forse è stata inviata due volte). Cercala nell'elenco delle proposte."
+  "errorCREDENTIAL_ALREADY_PROPOSED": "Questa nuova chiave è già in una proposta aperta (forse è stata inviata due volte). Cercala nell'elenco delle proposte.",
+  "listingLanguages": "Lingue",
+  "listingDefaultLanguage": "Lingua del titolo e della descrizione qui sopra",
+  "listingDefaultLanguageHint": "Chi legge in una lingua che non aggiungi vedrà questo testo.",
+  "listingLanguageNotStated": "Non indicata",
+  "listingTranslationLanguage": "Lingua",
+  "listingRemoveLanguage": "Rimuovi questa lingua",
+  "listingAddLanguage": "Aggiungi un’altra lingua",
+  "listingNotInYourLanguage": "Non disponibile nella tua lingua: mostrato in {language}.",
+  "listingAlsoIn": "Anche in:"
  },
  "pt": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -7802,7 +7856,16 @@
   "errorNOTICE_PERIOD_NOT_STARTED": "O aviso de 7 dias ainda não começou: primeiro têm de assinar o Guardião e a chave nova.",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "O aviso de 7 dias ainda não terminou. A substituição só pode ser ativada depois.",
   "errorNOTICE_PERIOD_ENDED": "O aviso de 7 dias já terminou, por isso é tarde para se opor.",
-  "errorCREDENTIAL_ALREADY_PROPOSED": "Esta chave nova já está numa proposta aberta (talvez tenha sido enviada duas vezes). Procura-a na lista de propostas."
+  "errorCREDENTIAL_ALREADY_PROPOSED": "Esta chave nova já está numa proposta aberta (talvez tenha sido enviada duas vezes). Procura-a na lista de propostas.",
+  "listingLanguages": "Idiomas",
+  "listingDefaultLanguage": "Idioma do título e da descrição acima",
+  "listingDefaultLanguageHint": "Quem ler num idioma que não adiciones verá este texto.",
+  "listingLanguageNotStated": "Não indicado",
+  "listingTranslationLanguage": "Idioma",
+  "listingRemoveLanguage": "Remover este idioma",
+  "listingAddLanguage": "Adicionar outro idioma",
+  "listingNotInYourLanguage": "Não está disponível no teu idioma: mostrado em {language}.",
+  "listingAlsoIn": "Também em:"
  },
  "jp": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -8917,7 +8980,16 @@
   "errorNOTICE_PERIOD_NOT_STARTED": "7日間の予告はまだ始まっていません。まずガーディアンと新しい鍵が署名する必要があります。",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "7日間の予告期間はまだ終わっていません。終了後にのみ交代を有効にできます。",
   "errorNOTICE_PERIOD_ENDED": "7日間の予告期間が終了したため、異議を出すには遅すぎます。",
-  "errorCREDENTIAL_ALREADY_PROPOSED": "この新しい鍵はすでに未完了の提案に含まれています（2回送信された可能性があります）。提案の一覧で確認してください。"
+  "errorCREDENTIAL_ALREADY_PROPOSED": "この新しい鍵はすでに未完了の提案に含まれています（2回送信された可能性があります）。提案の一覧で確認してください。",
+  "listingLanguages": "言語",
+  "listingDefaultLanguage": "上のタイトルと説明の言語",
+  "listingDefaultLanguageHint": "追加していない言語の読者にはこのテキストが表示されます。",
+  "listingLanguageNotStated": "未指定",
+  "listingTranslationLanguage": "言語",
+  "listingRemoveLanguage": "この言語を削除",
+  "listingAddLanguage": "別の言語を追加",
+  "listingNotInYourLanguage": "あなたの言語では提供されていません：{language}で表示しています。",
+  "listingAlsoIn": "他の言語："
  },
  "eu": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -10032,7 +10104,16 @@
   "errorNOTICE_PERIOD_NOT_STARTED": "7 eguneko abisua ez da oraindik hasi: lehenik Zaindariak eta giltza berriak sinatu behar dute.",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "7 eguneko abisua ez da oraindik amaitu. Ordezkapena amaitu ondoren bakarrik aktiba daiteke.",
   "errorNOTICE_PERIOD_ENDED": "7 eguneko abisua amaitu da; beranduegi da objekzioa egiteko.",
-  "errorCREDENTIAL_ALREADY_PROPOSED": "Gako berri hau proposamen ireki batean dago jada (agian bi aldiz bidali zen). Bilatu proposamenen zerrendan."
+  "errorCREDENTIAL_ALREADY_PROPOSED": "Gako berri hau proposamen ireki batean dago jada (agian bi aldiz bidali zen). Bilatu proposamenen zerrendan.",
+  "listingLanguages": "Hizkuntzak",
+  "listingDefaultLanguage": "Goiko izenburuaren eta deskribapenaren hizkuntza",
+  "listingDefaultLanguageHint": "Gehitzen ez duzun hizkuntza batean irakurtzen duenak testu hau ikusiko du.",
+  "listingLanguageNotStated": "Adierazi gabe",
+  "listingTranslationLanguage": "Hizkuntza",
+  "listingRemoveLanguage": "Kendu hizkuntza hau",
+  "listingAddLanguage": "Gehitu beste hizkuntza bat",
+  "listingNotInYourLanguage": "Ez dago zure hizkuntzan: {language} hizkuntzan erakusten da.",
+  "listingAlsoIn": "Baita ere:"
  },
  "gl": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -11147,7 +11228,16 @@
   "errorNOTICE_PERIOD_NOT_STARTED": "O aviso de 7 días aínda non comezou: primeiro deben asinar o Gardián e a chave nova.",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "O aviso de 7 días aínda non rematou. A substitución só se pode activar cando remate.",
   "errorNOTICE_PERIOD_ENDED": "O aviso de 7 días xa rematou, así que é tarde para obxectar.",
-  "errorCREDENTIAL_ALREADY_PROPOSED": "Esta chave nova xa está nunha proposta aberta (quizais se enviou dúas veces). Búscaa na lista de propostas."
+  "errorCREDENTIAL_ALREADY_PROPOSED": "Esta chave nova xa está nunha proposta aberta (quizais se enviou dúas veces). Búscaa na lista de propostas.",
+  "listingLanguages": "Idiomas",
+  "listingDefaultLanguage": "Idioma do título e da descrición de enriba",
+  "listingDefaultLanguageHint": "Quen lea nun idioma que non engadas verá este texto.",
+  "listingLanguageNotStated": "Sen indicar",
+  "listingTranslationLanguage": "Idioma",
+  "listingRemoveLanguage": "Quitar este idioma",
+  "listingAddLanguage": "Engadir outro idioma",
+  "listingNotInYourLanguage": "Non está no teu idioma: móstrase en {language}.",
+  "listingAlsoIn": "Tamén en:"
  },
  "pt-BR": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -12262,7 +12352,16 @@
   "errorNOTICE_PERIOD_NOT_STARTED": "O aviso de 7 dias ainda não começou: primeiro precisam assinar o Guardião e a chave nova.",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "O aviso de 7 dias ainda não terminou. A substituição só pode ser ativada depois.",
   "errorNOTICE_PERIOD_ENDED": "O aviso de 7 dias já terminou, então é tarde para se opor.",
-  "errorCREDENTIAL_ALREADY_PROPOSED": "Esta chave nova já está em uma proposta aberta (talvez tenha sido enviada duas vezes). Procure-a na lista de propostas."
+  "errorCREDENTIAL_ALREADY_PROPOSED": "Esta chave nova já está em uma proposta aberta (talvez tenha sido enviada duas vezes). Procure-a na lista de propostas.",
+  "listingLanguages": "Idiomas",
+  "listingDefaultLanguage": "Idioma do título e da descrição acima",
+  "listingDefaultLanguageHint": "Quem ler em um idioma que você não adicionar verá este texto.",
+  "listingLanguageNotStated": "Não informado",
+  "listingTranslationLanguage": "Idioma",
+  "listingRemoveLanguage": "Remover este idioma",
+  "listingAddLanguage": "Adicionar outro idioma",
+  "listingNotInYourLanguage": "Não está disponível no seu idioma: exibido em {language}.",
+  "listingAlsoIn": "Também em:"
  },
  "zh": {
   "tagline": "Sistema Transparente de Intercambio de Recursos",
@@ -13377,6 +13476,15 @@
   "errorNOTICE_PERIOD_NOT_STARTED": "7天通知期尚未开始：守护者和新密钥必须先签名。",
   "errorNOTICE_PERIOD_NOT_ELAPSED": "7天通知期尚未结束。只有结束后才能激活替换。",
   "errorNOTICE_PERIOD_ENDED": "7天通知期已结束，提出异议为时已晚。",
-  "errorCREDENTIAL_ALREADY_PROPOSED": "这把新密钥已在一个未结束的提案中（可能提交了两次）。请在提案列表中查找。"
+  "errorCREDENTIAL_ALREADY_PROPOSED": "这把新密钥已在一个未结束的提案中（可能提交了两次）。请在提案列表中查找。",
+  "listingLanguages": "语言",
+  "listingDefaultLanguage": "上方标题和描述的语言",
+  "listingDefaultLanguageHint": "使用你未添加的语言的读者将看到此文本。",
+  "listingLanguageNotStated": "未指定",
+  "listingTranslationLanguage": "语言",
+  "listingRemoveLanguage": "移除此语言",
+  "listingAddLanguage": "添加其他语言",
+  "listingNotInYourLanguage": "没有你的语言版本：以{language}显示。",
+  "listingAlsoIn": "其他语言："
  }
 }

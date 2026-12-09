@@ -1,5 +1,6 @@
 import { listingApi, negotiationApi, agreementApi, economicApi, notificationApi, participantApi } from './api.js';
 import { ListingThumbnail } from './attachments.jsx';
+import { localizedListing } from './catalog-client.js';
 
 const React = window.__IDAX_MODULE_SDK__.React;
 const { useEffect, useState, useMemo } = React;
@@ -95,7 +96,7 @@ export function Home({ sdk, t, navigate }) {
     <section className="stir-panel">
       <h3>{t('homeMyActiveListings')}</h3>
       {data.mine.content.length === 0 ? <p>{t('empty')}</p> : <section className="stir-grid">
-        {data.mine.content.map((row) => <article className="stir-card" key={row.id}>
+        {data.mine.content.map((stored) => localizedListing(stored, sdk.i18n?.language)).map((row) => <article className="stir-card" key={row.id}>
           <ListingThumbnail sdk={sdk} attachmentId={row.mainPhotoId} alt={row.title} />
           <span className={'stir-badge ' + row.direction}>{t(row.direction)}</span>
           <h4><button type="button" className="stir-link" onClick={() => navigate('/stir/listing/' + row.id)}>{row.title}</button></h4>
@@ -107,7 +108,7 @@ export function Home({ sdk, t, navigate }) {
     <section className="stir-panel">
       <h3>{t('homeExplore')}</h3>
       <section className="stir-grid">
-        {data.recent.content.map((row) => <article className="stir-card" key={row.id}>
+        {data.recent.content.map((stored) => localizedListing(stored, sdk.i18n?.language)).map((row) => <article className="stir-card" key={row.id}>
           <ListingThumbnail sdk={sdk} attachmentId={row.mainPhotoId} alt={row.title} />
           <span className={'stir-badge ' + row.direction}>{t(row.direction)}</span>
           <h4><button type="button" className="stir-link" onClick={() => navigate('/stir/listing/' + row.id)}>{row.title}</button></h4>

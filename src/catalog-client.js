@@ -65,6 +65,42 @@ export function createCatalogClient(sdk, tenantId) {
   });
 }
 
+// Additive, version unchanged (MULTILINGUAL_LISTINGS.md): a listing's title and description in several languages.
+// title/description are in defaultLocale; translations hold the others. Codes are languages, not regions.
+export const LISTING_LANGUAGES = ['en', 'es', 'ca', 'eu', 'gl', 'pt', 'fr', 'it', 'de', 'ja', 'zh'];
+export const MAX_LISTING_TRANSLATIONS = 12;
+
+/** The language a UI locale speaks: pt-BR reads Portuguese, en-GB English; the Shell's jp is Japanese. */
+export function listingLanguage(locale) {
+  const base = String(locale || '').trim().split(/[-_]/)[0].toLowerCase();
+  return base === 'jp' ? 'ja' : base;
+}
+
+/** The listing as a reader of `locale` sees it: their language if the owner wrote it, otherwise the default text.
+ * shownLanguage says which one is shown; missingLanguage is true when the reader's language is not among them. */
+export function localizedListing(listing, locale) {
+  if (!listing) return listing;
+  const want = listingLanguage(locale);
+  const translations = Array.isArray(listing.translations) ? listing.translations : [];
+  const languages = [listing.defaultLocale, ...translations.map((row) => row.locale)].filter(Boolean).map(listingLanguage);
+  const match = want && listingLanguage(listing.defaultLocale) !== want ? translations.find((row) => listingLanguage(row.locale) === want) : null;
+  return { ...listing, ...(match ? { title: match.title, description: match.description } : {}),
+    shownLanguage: match ? listingLanguage(match.locale) : (listing.defaultLocale ? listingLanguage(listing.defaultLocale) : null),
+    languages, missingLanguage: languages.length > 0 && Boolean(want) && !languages.includes(want) };
+}
+
+/** The listing's text in one of its languages, for a reader who chooses another one. */
+export function listingInLanguage(listing, language) {
+  if (!listing || !language || listingLanguage(listing.defaultLocale) === language) return localizedListing(listing, listing?.defaultLocale);
+  return localizedListing(listing, language);
+}
+
+function listingLanguages(value) {
+  const translations = (value.translations || []).filter((row) => row && (present(row.title) || present(row.description)))
+    .map((row) => ({ locale: row.locale, title: String(row.title || '').trim(), description: String(row.description || '').trim() }));
+  return { defaultLocale: value.defaultLocale || null, translations };
+}
+
 export function listingPayload(value, editing) {
   const { direction, title, description, category, resourceKind, location, version } = value;
   return {direction,title,description,category,resourceKind,location:location || null,
@@ -76,7 +112,10 @@ export function listingPayload(value, editing) {
       shareReferenceObservation:Boolean(value.shareReferenceObservation)}:{}),
     // Sent when any detail is set, and always when editing so that clearing one is possible. Omitted,
     // the server keeps an existing listing's details.
-    ...(editing || DETAIL_KEYS.some(key => present(value[key])) ? { details: listingDetails(value) } : {})};
+    ...(editing || DETAIL_KEYS.some(key => present(value[key])) ? { details: listingDetails(value) } : {}),
+    // Languages are always sent: an empty list removes them. A client that does not know them omits both
+    // fields, and the server keeps the listing's current languages.
+    ...listingLanguages(value)};
 }
 
 export function listingDetails(value) {
