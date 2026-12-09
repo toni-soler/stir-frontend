@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCatalogClient, listingPayload, offerPayload } from '../src/catalog-client.js';
+import { createCatalogClient, listingPayload, offerPayload, listingLanguage, localizedListing, listingInLanguage } from '../src/catalog-client.js';
 
 function sdk(responses) {
   const calls = [];
@@ -38,7 +38,25 @@ test('catalog contract refuses demo and missing tenant, and excludes forged owne
   assert.throws(() => createCatalogClient({ demo: true, fetchWithAuth() {} }, 'tenant'), { message: 'stir.realSessionRequired' });
   assert.throws(() => createCatalogClient({ fetchWithAuth() {} }, ''), { message: 'stir.realSessionRequired' });
   assert.deepEqual(listingPayload({ direction: 'WANTED', title: 'Chair', description: 'Wood', category: 'home', resourceKind: 'physical', ownerId: 'forged', tenantId: 'wrong' }, false),
-    { direction: 'WANTED', title: 'Chair', description: 'Wood', category: 'home', resourceKind: 'physical', location: null });
+    { direction: 'WANTED', title: 'Chair', description: 'Wood', category: 'home', resourceKind: 'physical', location: null, defaultLocale: null, translations: [] });
+});
+
+test('a listing in several languages: payload, the reader\'s language, and the default text otherwise', () => {
+  const payload = listingPayload({ direction: 'OFFER', title: 'Invoicing', description: 'Monthly', category: 'home', resourceKind: 'service',
+    defaultLocale: 'en', translations: [{ locale: 'es', title: ' Facturación ', description: ' Mensual ' }, { locale: 'ca', title: '', description: '' }] }, false);
+  assert.equal(payload.defaultLocale, 'en');
+  assert.deepEqual(payload.translations, [{ locale: 'es', title: 'Facturación', description: 'Mensual' }]);
+  const listing = { title: 'Invoicing', description: 'Monthly', defaultLocale: 'en', translations: [{ locale: 'es', title: 'Facturación', description: 'Mensual' }] };
+  assert.equal(listingLanguage('pt-BR'), 'pt'); assert.equal(listingLanguage('jp'), 'ja'); assert.equal(listingLanguage('en-GB'), 'en');
+  assert.deepEqual([localizedListing(listing, 'es').title, localizedListing(listing, 'es').shownLanguage, localizedListing(listing, 'es').missingLanguage], ['Facturación', 'es', false]);
+  assert.deepEqual([localizedListing(listing, 'en-GB').title, localizedListing(listing, 'en-GB').missingLanguage], ['Invoicing', false]);
+  // A reader whose language is not there reads the default text, and is told so.
+  assert.deepEqual([localizedListing(listing, 'de').title, localizedListing(listing, 'de').shownLanguage, localizedListing(listing, 'de').missingLanguage], ['Invoicing', 'en', true]);
+  assert.deepEqual(localizedListing(listing, 'de').languages, ['en', 'es']);
+  assert.equal(listingInLanguage(listing, 'es').description, 'Mensual');
+  assert.equal(listingInLanguage(listing, 'en').title, 'Invoicing');
+  // A listing that never stated its language is shown as it is, without a missing-language notice.
+  assert.equal(localizedListing({ title: 'Chair', description: 'Wood' }, 'de').missingLanguage, false);
 });
 
 test('offerPayload only forwards an external contract commitment when a distribution supplies one', () => {

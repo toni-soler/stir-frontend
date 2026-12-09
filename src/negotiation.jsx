@@ -1,7 +1,7 @@
 import { ReferencePanel, ReferenceConsent } from './references.jsx';
 import { negotiationApi, participantApi, listingApi, offerPayload } from './api.js';
 import { StructuredTermsFields, StructuredTermsView, ListingDetailsView } from './terms.jsx';
-import { offerExpired } from './catalog-client.js';
+import { offerExpired, localizedListing } from './catalog-client.js';
 
 const React = window.__IDAX_MODULE_SDK__.React;
 const { useEffect, useState, useMemo } = React;
@@ -112,7 +112,7 @@ export function NegotiationDetail({ sdk, t, id, navigate }) {
   };
 
   return <section className="stir-panel">
-    {listing && <p><button type="button" className="stir-link" onClick={() => navigate('/stir/listing/' + listing.id)}>{listing.title}</button></p>}
+    {listing && <p><button type="button" className="stir-link" onClick={() => navigate('/stir/listing/' + listing.id)}>{localizedListing(listing, sdk.i18n?.language).title}</button></p>}
     {listing && <ListingDetailsView t={t} listing={listing} />}
     <span className={'stir-badge ' + negotiation.status}>{t(negotiation.status)}</span>
     <ReferencePanel sdk={sdk} t={t} definitionId={negotiation.referenceDefinitionId} offer={head}/>

@@ -1,7 +1,8 @@
 import { ReferencePanel, ReferenceConsent } from './references.jsx';
 import { EssentialBadge, EssentialClaimForm } from './essential-needs.jsx';
 import { essentialNeedsApi } from './api.js';
-import { createCatalogClient, offerPayload } from './catalog-client.js';
+import { createCatalogClient, offerPayload, localizedListing, listingInLanguage } from './catalog-client.js';
+import { ListingLanguagesView } from './listing-languages.jsx';
 import { AttachmentImage } from './attachments.jsx';
 import { ReportButton } from './moderation.jsx';
 import { ListingDetailsView, StructuredTermsFields } from './terms.jsx';
@@ -52,6 +53,7 @@ export function ListingDetail({ sdk, t, id, navigate }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [offering, setOffering] = useState(false);
+  const [language, setLanguage] = useState(null);
   const [busy, setBusy] = useState(false);
   useEffect(() => { setLoading(true); setError(''); api.read(id).then(setListing).catch(e => setError(e.message)).finally(() => setLoading(false)); }, [id]);
   const submitOffer = async (payload) => {
@@ -72,17 +74,20 @@ export function ListingDetail({ sdk, t, id, navigate }) {
   if (loading) return <p role="status">{t('loading')}</p>;
   if (error && !listing) return <p role="alert">{t(error.replace('stir.', ''))}</p>;
   const own = listing.ownerId === sdk.user?.id;
+  // The reader's language if the owner wrote it, the default text otherwise; the reader can switch to any of them.
+  const shown = language ? listingInLanguage(listing, language) : localizedListing(listing, sdk.i18n?.language);
   return <section className="stir-panel">
     <span className={'stir-badge ' + listing.direction}>{t(listing.direction)}</span>
     {listing.hidden && <p role="alert">{t('listingHiddenNotice')}</p>}
-    <h2>{listing.title}</h2>
+    <h2 lang={shown.shownLanguage || undefined}>{shown.title}</h2>
+    <ListingLanguagesView t={t} listing={shown} uiLocale={sdk.i18n?.language} onChoose={setLanguage} />
     <ReferencePanel sdk={sdk} t={t} definitionId={listing.referenceDefinitionId}/>
-    <PhotoGallery sdk={sdk} listingId={listing.id} title={listing.title} />
+    <PhotoGallery sdk={sdk} listingId={listing.id} title={shown.title} />
     <p>
       {t('listingBy')} <button type="button" className="stir-link" onClick={() => navigate('/stir/participants/' + listing.ownerId)}>{listing.ownerDisplayName || t('unknownParticipant')}</button>
     </p>
     <small>{t(listing.resourceKind)} · {t(listing.category)}</small>
-    <p className="stir-description">{listing.description}</p>
+    <p className="stir-description" lang={shown.shownLanguage || undefined}>{shown.description}</p>
     {listing.location && <p>⌖ {listing.location}</p>}
     <ListingDetailsView t={t} listing={listing} />
     <EssentialStatus sdk={sdk} t={t} listingId={listing.id} />
