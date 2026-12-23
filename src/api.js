@@ -285,6 +285,7 @@ export function ordinaryGovernanceApi(sdk,tenantId) {
     proposeRetentionPolicyChange:(communityId,r)=>request('/proposals/community/'+encodeURIComponent(communityId)+'/retention-policy',body('POST',r)),
     proposeCommunitySeed:(definitionId,r)=>request('/proposals/'+encodeURIComponent(definitionId)+'/seed',body('POST',r)),
     proposeEssentialNeedsChange:(communityId,r)=>request('/proposals/community/'+encodeURIComponent(communityId)+'/essential-needs',body('POST',r)),
+    proposeIdentityRequirementChange:(communityId,r)=>request('/proposals/community/'+encodeURIComponent(communityId)+'/identity-requirements',body('POST',r)),
     proposeCharterChange:(communityId,r)=>request('/proposals/community/'+encodeURIComponent(communityId)+'/charter',body('POST',r)),
     proposeCreditFloorChange:(communityId,r)=>request('/proposals/community/'+encodeURIComponent(communityId)+'/credit-floor',body('POST',r)),
     proposals:communityId=>request('/proposals/community/'+encodeURIComponent(communityId)),
@@ -294,6 +295,29 @@ export function ordinaryGovernanceApi(sdk,tenantId) {
     vote:(proposalId,choice)=>request('/proposal/'+encodeURIComponent(proposalId)+'/vote',body('POST',{choice})),
     close:proposalId=>request('/proposal/'+encodeURIComponent(proposalId)+'/close',{method:'POST'}),
     execute:proposalId=>request('/proposal/'+encodeURIComponent(proposalId)+'/execute',{method:'POST'}),
+  };
+}
+/** Identity verification (IDENTITY_VERIFICATION.md). The session and upload tokens travel in headers, never in a URL. */
+export function identityApi(sdk,tenantId) {
+  const {base,request,contentUrl}=apiClient(sdk,tenantId,'/identity/v1');
+  const id=encodeURIComponent, post=(path,value={},headers={})=>request(path,{...body('POST',value),headers});
+  return {
+    me:()=>request('/me'), erase:()=>request('/me',{method:'DELETE'}), badge:userId=>request('/participants/'+id(userId)),
+    start:r=>post('/verifications',r), cancel:v=>post('/verifications/'+id(v)+'/cancel'),
+    slot:(v,session,kind)=>post('/verifications/'+id(v)+'/uploads',{kind},{'X-Identity-Session':session}),
+    upload:async(v,slot,picture)=>{
+      const response=await sdk.fetchWithAuth(base+'/verifications/'+id(v)+'/uploads/'+id(slot.uploadId),{method:'PUT',body:picture,headers:{'Content-Type':'image/jpeg','X-Identity-Upload':slot.uploadToken}});
+      const text=await response.text(); let data=null; try { data=text?JSON.parse(text):null; } catch { /* a proxy's own error page */ }
+      if(!response.ok) throw httpError(response.status,data);
+      return data;
+    },
+    submit:(v,session)=>post('/verifications/'+id(v)+'/submit',{},{'X-Identity-Session':session}),
+    operators:()=>request('/operators'), setRoles:(userId,roles)=>request('/operators/'+id(userId),body('PUT',{roles})),
+    reviews:()=>request('/reviews'), take:v=>post('/reviews/'+id(v)+'/take'), picture:(v,p)=>contentUrl('/reviews/'+id(v)+'/pictures/'+id(p)), decide:(v,r)=>post('/reviews/'+id(v)+'/decision',r),
+    settings:()=>request('/admin/settings'), configure:r=>request('/admin/settings',body('PUT',r)), verifications:page=>request('/admin/verifications'+query({page})), revoke:c=>post('/admin/credentials/'+id(c)+'/revoke'),
+    dashboard:()=>request('/security/dashboard'), providerState:(p,state)=>request('/security/providers/'+id(p),body('PUT',{state})),
+    invalidateSessions:()=>post('/security/invalidate-sessions'), purgeEvidence:()=>post('/security/purge-evidence'), forceReverification:()=>post('/security/force-reverification'),
+    requirements:()=>request('/requirements'), setRequirements:r=>request('/requirements',body('PUT',r)),
   };
 }
 /** Essential needs (ESSENTIAL_NEEDS.md): the policy, private claims and their public status. */

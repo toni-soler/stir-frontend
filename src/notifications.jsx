@@ -34,6 +34,7 @@ export function NotificationList({ sdk, t, navigate }) {
 
   const open = async (notification) => {
     if (!notification.read) await api.markRead(notification.id).catch(() => {});
+    if (notification.referenceType === 'IDENTITY') return navigate('/stir/identity');
     navigate((REFERENCE_ROUTE[notification.referenceType] || '/stir/agreements/') + notification.referenceId);
   };
 

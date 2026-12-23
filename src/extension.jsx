@@ -1,3 +1,5 @@
+import { IdentityPage } from './identity.jsx';
+import { IdentityManagePage } from './identity-manage.jsx';
 import { EssentialNeedsPage } from './essential-needs.jsx';
 import { CharterPage } from './charter.jsx';
 import { CreditFloorPage } from './credit-floor.jsx';
@@ -177,6 +179,8 @@ function TermsRoute(){ const [sdk,t]=sdkAndT(); const {useNavigate}=sdk.router; 
 
 function ReferencesRoute(){const [sdk,t]=sdkAndT();const navigate=sdk.router.useNavigate();return withNav(t,navigate,<References sdk={sdk} t={t}/>,sdk);}
 function EssentialNeedsRoute(){const [sdk,t]=sdkAndT();const navigate=sdk.router.useNavigate();return withNav(t,navigate,<EssentialNeedsPage sdk={sdk} t={t} navigate={navigate}/>,sdk);}
+function IdentityRoute(){const [sdk,t]=sdkAndT();const navigate=sdk.router.useNavigate();return withNav(t,navigate,<IdentityPage sdk={sdk} t={t} navigate={navigate}/>,sdk);}
+function IdentityManageRoute(){const [sdk,t]=sdkAndT();const navigate=sdk.router.useNavigate();return withNav(t,navigate,<IdentityManagePage sdk={sdk} t={t}/>,sdk);}
 function CharterRoute(){const [sdk,t]=sdkAndT();const navigate=sdk.router.useNavigate();return withNav(t,navigate,<CharterPage sdk={sdk} t={t} navigate={navigate}/>,sdk);}
 function CreditFloorRoute(){const [sdk,t]=sdkAndT();const navigate=sdk.router.useNavigate();return withNav(t,navigate,<CreditFloorPage sdk={sdk} t={t}/>,sdk);}
 function GovernanceRoute(){const [sdk,t]=sdkAndT();const navigate=sdk.router.useNavigate();return withNav(t,navigate,<Governance sdk={sdk} t={t}/>,sdk);}
@@ -191,6 +195,8 @@ function StirRoot() {
     <Route path="/stir/credit-floor" element={<CreditFloorRoute/>}/>
     <Route path="/stir/charter" element={<CharterRoute/>}/>
     <Route path="/stir/essential-needs" element={<EssentialNeedsRoute/>}/>
+    <Route path="/stir/identity" element={<IdentityRoute/>}/>
+    <Route path="/stir/identity/manage" element={<IdentityManageRoute/>}/>
     <Route path="/stir/governance/sign" element={<GovernanceSignRoute/>}/>
     <Route path="/stir/listing/:id" element={<ListingDetailRoute/>}/>
     <Route path="/stir/negotiations" element={<NegotiationListRoute/>}/>

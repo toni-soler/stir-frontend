@@ -1,5 +1,13 @@
 # Changelog
 
+## Identity verification: reviewers are named by somebody else
+
+`errorIDENTITY_REVIEWER_SEPARATE` in 12 locales. The manual (es/en) says so, and no longer says that a copied picture is of no use when the head turn is asked for: it is harder to use.
+
+## Identity verification
+
+`/stir/identity` (consent, camera or file, result, erasure) and `/stir/identity/manage` (reviews, settings, security, roster, requirements), a "Verified identity" badge on profiles and nothing more, a new manual chapter (es/en), 12 locales. Pictures are redrawn in the browser before they are sent, so their metadata stays on the device. `tests/identity.test.mjs`.
+
 ## The platform administrator is told they cannot act inside STIR
 
 A notice under the STIR tabs, shown only to a platform superuser, says they can look and manage people and roles but not take part, and to sign in with a member account. A refused write reads as `errorPLATFORM_ADMIN_NOT_PARTICIPANT` instead of "service unavailable". 12 locales; manual troubleshooting row (es/en); `tests/platform-admin.test.mjs`.
