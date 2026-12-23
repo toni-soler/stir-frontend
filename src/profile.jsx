@@ -1,3 +1,4 @@
+import { VerifiedBadge } from './identity.jsx';
 import { participantApi, attachmentApi } from './api.js';
 import { FulfilmentHistory } from './fulfilment.jsx';
 import { AttachmentImage } from './attachments.jsx';
@@ -74,6 +75,7 @@ export function MyProfile({ sdk, t, navigate }) {
     {profile && <AvatarUploader sdk={sdk} t={t} profile={profile} onUploaded={() => api.me().then(setProfile)} />}
     <ProfileForm t={t} value={value} busy={busy} error={error} onChange={change} onSubmit={submit} />
     {profile && <FulfilmentHistory sdk={sdk} t={t} userId={profile.userId} own />}
+    <div className="stir-panel"><h3>{t('idTitle')}</h3><p>{t('idIntro')}</p><button type="button" onClick={() => navigate('/stir/identity')} data-testid="profile-identity">{t('idOpen')}</button></div>
     <MyConsentPanel sdk={sdk} t={t} />
   </section>;
 }
@@ -91,7 +93,7 @@ export function PublicProfile({ sdk, t, userId }) {
   if (error) return <p role="alert">{t(error.replace('stir.', ''))}</p>;
   return <section className="stir-panel">
     {profile.avatarAttachmentId && <AttachmentImage sdk={sdk} attachmentId={profile.avatarAttachmentId} alt={t('avatarOf') + ' ' + profile.displayName} className="stir-avatar" />}
-    <h2>{profile.displayName}</h2>
+    <h2>{profile.displayName} <VerifiedBadge sdk={sdk} t={t} userId={profile.userId} /></h2>
     {profile.location && <p>⌖ {profile.location}</p>}
     {profile.bio && <p className="stir-description">{profile.bio}</p>}
     <FulfilmentHistory sdk={sdk} t={t} userId={profile.userId} own={profile.userId === sdk.user?.id} />
