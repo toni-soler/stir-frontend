@@ -38,6 +38,7 @@
     <li><a href="#cases">When something was not fulfilled: cases</a></li>
     <li><a href="#reviewers">For case reviewers</a></li>
     <li><a href="#profile">Your profile, history and consents</a></li>
+    <li><a href="#identity">Verifying your identity</a></li>
     <li><a href="#references">Community references</a></li>
     <li><a href="#governance">Community governance</a></li>
     <li><a href="#seven-keys">The Seven Keys and the Guardian</a></li>
@@ -68,9 +69,9 @@
     <tr><th>Role</th><th>What they do</th><th>Where this guide explains it</th></tr>
     <tr><td>Participant</td><td>Publishes, negotiates, agrees, exchanges and declares what they did or received.</td><td>Chapters 2 to 13 and 15</td></tr>
     <tr><td>Case reviewer</td><td>A person named by the community who reviews cases they are not part of.</td><td><a href="#reviewers">Chapter 14</a></td></tr>
-    <tr><td>Reference publisher</td><td>Proposes and publishes value orientations for the community.</td><td><a href="#references">Chapter 16</a></td></tr>
-    <tr><td>Moderation</td><td>Reviews reports and can hide listings.</td><td><a href="#moderation">Chapter 18</a></td></tr>
-    <tr><td>Community administration</td><td>Registers people, assigns permissions, sets up the economic community and names the reviewers.</td><td><a href="#administration">Chapter 19</a></td></tr>
+    <tr><td>Reference publisher</td><td>Proposes and publishes value orientations for the community.</td><td><a href="#references">Chapter 17</a></td></tr>
+    <tr><td>Moderation</td><td>Reviews reports and can hide listings.</td><td><a href="#moderation">Chapter 19</a></td></tr>
+    <tr><td>Community administration</td><td>Registers people, assigns permissions, sets up the economic community and names the reviewers.</td><td><a href="#administration">Chapter 20</a></td></tr>
   </table></div>
   <p class="muted">What you see depends on the permissions your community gave you. If a tab or a button described here is missing, ask your community's administration to check it.</p>
 </section>
@@ -249,8 +250,8 @@
     <li>You will see «Your economic exchange is active», with your <span class="ui">Balance</span>, your <span class="ui">Credit floor</span> and your <span class="ui">Available capacity</span>.</li>
   </ol>
   <figure><img src="../img/en/stir-economic.jpg" alt="The economic activation page with balance, credit floor and available capacity"><figcaption>Balance, credit floor and available capacity, each with its meaning.</figcaption></figure>
-  <p>The credit floor says how low your balance may go. The community decides it, with an author, a reason and a review date; next to it you see which policy set it and, with <span class="ui">Who decides my credit limit?</span>, its whole history (see <a href="#credit-limit">«The credit limit»</a> in chapter 17). Until the community has decided it, you see «platform default». Available capacity is your balance minus that floor. <strong>Credit is not price</strong>: if an exchange is refused because it would exceed your floor, that says nothing about whether the price was right.</p>
-  <p class="muted">If you see «This marketplace is not yet linked to an economic community», your community's administration has to set it up first (see <a href="#administration">chapter 20</a>).</p>
+  <p>The credit floor says how low your balance may go. The community decides it, with an author, a reason and a review date; next to it you see which policy set it and, with <span class="ui">Who decides my credit limit?</span>, its whole history (see <a href="#credit-limit">«The credit limit»</a> in chapter 18). Until the community has decided it, you see «platform default». Available capacity is your balance minus that floor. <strong>Credit is not price</strong>: if an exchange is refused because it would exceed your floor, that says nothing about whether the price was right.</p>
+  <p class="muted">If you see «This marketplace is not yet linked to an economic community», your community's administration has to set it up first (see <a href="#administration">chapter 21</a>).</p>
   <h3>Authorized devices</h3>
   <p>Your signing key is in the browser where you activated exchanges. <span class="ui">Authorized devices</span> lists the devices you can sign with.</p>
   <ul>
@@ -401,8 +402,40 @@
   <p>Under <span class="ui">My consent to reference evidence</span> you see each agreement or indicative price you allowed to count in the community's statistics. With <span class="ui">Withdraw</span>, it stops being used for future references. What was already published, and your agreements, do not change.</p>
 </section>
 
+<section id="identity">
+  <h2>16. Verifying your identity</h2>
+  <p>Your community can offer a check that there is a real person behind your account. It is voluntary, except for the operations your community has decided to ask it for. Find it in <span class="ui">My profile</span>, button <span class="ui">Open identity verification</span>.</p>
+  <figure><img src="../img/en/stir-identity.jpg" alt="The identity verification page before starting, with what is kept and what is not"><figcaption>Before you start: which document you use and what happens to your pictures.</figcaption></figure>
+  <h3>How it is done</h3>
+  <ol class="steps">
+    <li>Choose your document, the <span class="ui">Country that issued it</span> and how: <span class="ui">Document and two pictures of my face</span> or <span class="ui">Document only</span>. The first gives more confidence.</li>
+    <li>Read what is done with your pictures, tick the box if you agree and press <span class="ui">Start verification</span>. You have 20 minutes.</li>
+    <li>Take the pictures with <span class="ui">Open the camera</span> and <span class="ui">Take the picture</span>. An identity card needs both sides; a passport, the page with your photograph. In the last picture we ask you to turn your head a little to one side: that way a copied picture of you is no use.</li>
+    <li>Wait for the result. It may be immediate, or a person on the team may have to review it. You will get a notification.</li>
+  </ol>
+  <h3>What happens to your pictures</h3>
+  <ul>
+    <li>They are kept encrypted only while they are checked and <strong>deleted as soon as there is a result</strong>. If nobody reviews them within three days, they are deleted anyway and you can start again.</li>
+    <li>What stays is the result, the type and country of the document, whether you are an adult, and a code whose only use is to notice the same document on another account. Your name, document number, birth date, address and face are <strong>not</strong> kept.</li>
+    <li>None of this is written to any public ledger.</li>
+  </ul>
+  <h3>What others see</h3>
+  <p>Your profile shows <span class="ui">Verified identity</span>, and nothing else. It means someone checked that you are a real person. <strong>It does not say you can be trusted</strong>, and it changes neither your credit nor your history.</p>
+  <h3>How long it lasts and how to erase it</h3>
+  <p>One year, or less if your document runs out before. <span class="ui">Verify again</span> renews it and <span class="ui">Erase my verified identity</span> removes it. For some months only the document's code is kept, with no link to your account, so that nobody gets around an exclusion by erasing and starting again.</p>
+  <h3>For whoever runs identity verification</h3>
+  <p>In <span class="ui">Manage identity verification</span> the community authority names the people for each role. They are separate jobs:</p>
+  <div class="table-wrap"><table><thead><tr><th>Role</th><th>What it does</th></tr></thead><tbody>
+    <tr><td><span class="ui">Reviewer</span></td><td>Takes a verification, looks at its pictures, compares and decides. Sees the pictures only while it is open, and every look is recorded. Never reviews themselves.</td></tr>
+    <tr><td><span class="ui">Administrator</span></td><td>Switches verification on or off, chooses whether clear results are approved without a reviewer, and can revoke. Sees no pictures.</td></tr>
+    <tr><td><span class="ui">Security</span></td><td>Watches that deletion is up to date and, if something goes wrong, can delete every picture, stop a provider or ask everyone to verify again. Sees no pictures.</td></tr>
+  </tbody></table></div>
+  <div class="attention">The automatic check reads the document and compares faces, but it <strong>cannot tell a good forgery</strong>. That is why, to begin with, a person confirms every result. Turn on <span class="ui">Approve clear results without a reviewer</span> only if your community accepts that risk.</div>
+  <p>Under <span class="ui">What needs a verified identity</span> the community decides which operations ask for one: publishing, making offers, activating credit or signing exchanges. Until it decides, none does. With ordinary governance on, it changes by vote.</p>
+</section>
+
 <section id="references">
-  <h2>16. Community references</h2>
+  <h2>17. Community references</h2>
   <p>A community reference is a value orientation the community decides to publish for a kind of resource. It can be a value, a band, an initial convention (when there are no agreements to learn from yet) or a description without a figure. It always shows who decided it, by what method and until when it is valid.</p>
   <p>Next to the reference, STIR can show what was observed in earlier agreements: the median and the middle half, how many agreements, distinct accounts and relationships, and over what period. If they are few, or very concentrated, STIR says so and hides the exact figures. Many distinct accounts do not prove they are independent people.</p>
   <div class="note">Publishing a reference is a community decision, never an automatic statistical result. And a reference never binds: you can agree something else.</div>
@@ -427,11 +460,11 @@
 </section>
 
 <section id="governance">
-  <h2>17. Community governance</h2>
+  <h2>18. Community governance</h2>
   <p>The <span class="ui">Governance</span> tab brings together two different levels:</p>
   <ul>
     <li><strong>Ordinary governance</strong>: if the community turns it on, publishing a reference or changing its policy requires an approved vote. There is a community-owned <span class="ui">Electorate</span> and a <span class="ui">Voting policy</span> (quorum, approval, window and abstentions). Members of the electorate can <span class="ui">Approve</span>, <span class="ui">Reject</span> or <span class="ui">Abstain</span>. When the vote closes, an approved proposal is carried out with <span class="ui">Execute the approved decision</span>. To turn it on, first add at least one person to the <span class="ui">Electorate</span>; until then the switch cannot be ticked.</li>
-    <li><strong>The Seven Keys</strong>: they protect the rules of the game (the limits ordinary governance cannot cross). They require the signatures of all seven constitutional seats, each from its holder's own device. The Guardian can suspend a credential in an emergency, but never governs or votes. <a href="#seven-keys">Chapter 18</a> explains them in plain words.</li>
+    <li><strong>The Seven Keys</strong>: they protect the rules of the game (the limits ordinary governance cannot cross). They require the signatures of all seven constitutional seats, each from its holder's own device. The Guardian can suspend a credential in an emergency, but never governs or votes. <a href="#seven-keys">Chapter 19</a> explains them in plain words.</li>
   </ul>
   <p>Being a platform administrator, the Guardian or a seat holder gives no ordinary vote by itself: only being in the electorate does.</p>
 
@@ -457,7 +490,7 @@
     <tr><th>Action</th><th>What it changes</th><th>Signatures</th></tr>
     <tr><td><span class="ui">Amend the constitution</span></td><td>The rules for references (<span class="ui">Minimum observations</span>, <span class="ui">Minimum participants</span>, <span class="ui">Independence checks required</span>, <span class="ui">Concentration checks required</span>) and the <span class="ui">Credit limit bounds</span>.</td><td>7 of 7</td></tr>
     <tr><td><span class="ui">Rotate a credential</span></td><td>Replaces the lost or compromised key of a suspended seat.</td><td>6 of 7</td></tr>
-    <tr><td><span class="ui">Replace a controller</span></td><td>Gives a suspended seat to a different person when its holder has left. It has 7 days of public notice and the person leaving can object. See <a href="#someone-leaves">chapter 18</a>.</td><td>6 of 7 + Guardian + 7 days</td></tr>
+    <tr><td><span class="ui">Replace a controller</span></td><td>Gives a suspended seat to a different person when its holder has left. It has 7 days of public notice and the person leaving can object. See <a href="#someone-leaves">chapter 19</a>.</td><td>6 of 7 + Guardian + 7 days</td></tr>
     <tr><td><span class="ui">Remove the guardian</span></td><td>Removes the Guardian.</td><td>5 of 7</td></tr>
     <tr><td><span class="ui">Appoint a guardian</span></td><td>Appoints a new Guardian, after the previous one was removed.</td><td>7 of 7</td></tr>
   </table></div>
@@ -485,7 +518,7 @@
 </section>
 
 <section id="seven-keys">
-  <h2>18. The Seven Keys and the Guardian, in plain words</h2>
+  <h2>19. The Seven Keys and the Guardian, in plain words</h2>
   <p>This chapter is for everyone, whether or not you know about computers. It explains what the Seven Keys are, what is expected of someone who looks after one, and what happens when someone loses their key or leaves.</p>
 
   <h3 id="what-the-keys-are">What they are and what they stand for</h3>
@@ -550,7 +583,7 @@
     <li><strong>Activation.</strong> If nobody objects within the 7 days, someone with permission (or the Guardian) presses <span class="ui">Activate</span>. STIR checks everything again, cancels the old key, gives the seat to the new person, records it for good in the audit log and, once all seven seats are active again, unfreezes the constitution.</li>
   </ol>
   <div class="example"><strong>Example.</strong> Joan held seat 4 and moved abroad without leaving any contact. The Guardian suspends his key. The assembly agrees that Lucía will take the seat. The other six sign, the Guardian starts the notice and the community can see it for a week. Joan does not turn up, so on the eighth day it is activated and Lucía now holds seat 4. Had Joan turned up and disagreed, his old key alone would have been enough to cancel it.</div>
-  <div class="attention">STIR does not check people's identity in the real world. The six signatures of the other seats are what vouch that the new person is who they say they are and that the change is legitimate. That is why each keyholder should only sign once they have checked it for themselves.</div>
+  <div class="attention">STIR does not check people's identity in the real world for this change, nor does it use <a href="#identity">identity verification</a> here. The six signatures of the other seats are what vouch that the new person is who they say they are and that the change is legitimate. That is why each keyholder should only sign once they have checked it for themselves.</div>
   <p>While a replacement is in its notice period, no other replacement can be proposed. If the Guardian changes during those days, the replacement can no longer be activated and has to start again.</p>
 
   <h3 id="before-the-ceremony">Before the key ceremony: checklist</h3>
@@ -572,13 +605,13 @@
 </section>
 
 <section id="moderation">
-  <h2>19. Reporting and moderation</h2>
+  <h2>20. Reporting and moderation</h2>
   <p>If a listing or a profile breaks your community's rules, press <span class="ui">Report</span>, give the <span class="ui">Reason</span> and press <span class="ui">Submit report</span>.</p>
   <p>Moderators see reports in the <span class="ui">Moderation queue</span>, with a link to what was reported, and can <span class="ui">Hide listing</span> or <span class="ui">Dismiss</span> the report. A hidden listing tells its author it was hidden by moderation.</p>
 </section>
 
 <section id="administration">
-  <h2>20. Administering the community</h2>
+  <h2>21. Administering the community</h2>
   <h3>People and permissions</h3>
   <p>The administration registers people from the platform's <span class="ui">Users</span> screen. What each person can do is decided by their roles, and each role is a list of permissions.</p>
   <p><strong>STIR's roles do not need to be set up by hand.</strong> Every workspace already has these roles, which the platform itself creates and keeps up to date; on the <span class="ui">Roles</span> screen their origin is <span class="ui">Module template</span>:</p>
@@ -614,13 +647,13 @@
 </section>
 
 <section id="troubleshooting">
-  <h2>21. Troubleshooting</h2>
+  <h2>22. Troubleshooting</h2>
   <div class="table-wrap"><table>
     <tr><th>Message</th><th>What it means and what to do</th></tr>
     <tr><td>Sign in with a real account and select a tenant to use STIR.</td><td>Sign in with your account and choose your community under <span class="ui">Current workspace</span>.</td></tr>
     <tr><td>Your session has expired.</td><td>Sign in again.</td></tr>
     <tr><td>The platform administration account cannot act inside STIR.</td><td>That account manages workspaces, people and roles; it does not take part. Sign in with your member account of the community. If you run the community, ask for (or create from <span class="ui">Users</span>) your own workspace administration account.</td></tr>
-    <tr><td>You do not have permission for this operation.</td><td>Your role does not include that feature. Ask the administration to check that you have <em>STIR participant</em> or the role it needs (see <a href="#administration">chapter 20</a>).</td></tr>
+    <tr><td>You do not have permission for this operation.</td><td>Your role does not include that feature. Ask the administration to check that you have <em>STIR participant</em> or the role it needs (see <a href="#administration">chapter 21</a>).</td></tr>
     <tr><td>This has changed or no longer applies. Reload and try again.</td><td>Someone else acted at the same time (for example, answered the negotiation). Reload the page and check the new state.</td></tr>
     <tr><td>Set up your marketplace profile before activating exchanges.</td><td>Complete <span class="ui">My profile</span> first.</td></tr>
     <tr><td>This exchange currently exceeds your credit floor.</td><td>Your balance does not allow it now. It is not a judgement on the price; the agreement still stands.</td></tr>
@@ -633,7 +666,7 @@
 </section>
 
 <section id="screens">
-  <h2>22. Screen index</h2>
+  <h2>23. Screen index</h2>
   <div class="table-wrap"><table>
     <tr><th>Screen</th><th>Address</th><th>What it is for</th></tr>
     <tr><td>Dashboard</td><td><code>/stir/home</code></td><td>What is pending and recent activity.</td></tr>
@@ -655,6 +688,8 @@
     <tr><td>Community reference</td><td><code>/stir/references</code></td><td>Published references and, for publishers, proposals, policy, evidence and integrity.</td></tr>
     <tr><td>Governance</td><td><code>/stir/governance</code></td><td>Ordinary governance and the Seven Keys.</td></tr>
     <tr><td>Essential needs</td><td><code>/stir/essential-needs</code></td><td>The needs the community treats as essential, how access works, and requests to verify.</td></tr>
+    <tr><td>Identity verification</td><td><code>/stir/identity</code></td><td>Verify your identity, see the result, cancel it or erase it.</td></tr>
+    <tr><td>Manage identity verification</td><td><code>/stir/identity/manage</code></td><td>Reviews, settings, security, who runs it and which operations ask for it.</td></tr>
     <tr><td>Who decides what</td><td><code>/stir/charter</code></td><td>The community's statement, who decides each thing, and what is known, proposed and pending.</td></tr>
     <tr><td>Credit limit</td><td><code>/stir/credit-floor</code></td><td>The credit limit in force, who decided it and why, its bounds, proposals and history.</td></tr>
     <tr><td>Governance signing tool</td><td><code>/stir/governance/sign</code></td><td>Sign a governance task you received, on your own device.</td></tr>
